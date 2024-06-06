@@ -1,0 +1,165 @@
+<div class="header-data-with-actions">
+    <app-header [breadcrumbdata]="breadcrumbData"></app-header>
+    <div class="action-buttons">
+        <button class="Circular_Button_Delete save_button " matTooltipClass="tooltip-custom bottom"
+            matTooltipPosition="below" matTooltip="Save">
+
+            <img src="../../../assets/icons/icon-daily-report.svg" alt="">
+
+        </button>
+        <button class="Circular_Button_Delete delete_discard" matTooltipClass="tooltip-custom bottom" matTooltipPosition="below"
+            matTooltip="Save">
+
+            <img src="../../../assets/icons/discard.svg" alt="">
+
+        </button>
+
+
+    </div>
+
+</div>
+
+
+
+<div class="launchSettings-container">
+    <div>
+        <h2 class="lauch-frequency-tittle" style="margin: 0px;"> Select the launch frequency</h2>
+        <p>To keep your account safe, spread your actions across multiple launches throughout the day, during office
+            hours.</p>
+    </div>
+    <div class="buttons-section">
+        <button class="Selection-buttons "
+            [ngClass]="!button.active?'secondary_Normal_Button_Blue ':'primary_Normal_Button_Blue'"
+            (click)="SelectSection(button)" *ngFor="let button of buttonsList">{{button.name}}</button>
+
+    </div>
+    
+
+    <div class="outer-container" *ngIf="ActiveTab == 'Repeatedly'">
+
+        <form [formGroup]="frequencyController" class="seetingsform frequency-form " id=settings>
+            <div>
+                <div class="first-name">
+                    <h5> Frequency</h5>
+                </div>
+
+                <mat-select style="width: 96% !important;" #timezoneInput placeholder="Select a frequency"
+                    class="timeZoneDropDown" name="item" >
+
+                    <mat-option class="Select Frequency" *ngFor="let item of options" [value]="item">
+                        {{ item }}
+                    </mat-option>
+                </mat-select>
+            </div>
+            <button class="primary_Normal_Button_Blue width_ex_sml margin_Top_10px" (click)="GotoLaunchPage()"
+                >save</button>
+        </form>
+
+    </div>
+    <div class="outer-container" *ngIf="ActiveTab == 'Once'">
+        <form [formGroup]="frequencyController" class="seetingsform lauch-options-form" id=settings>
+            <div>
+                <div class="first-name">
+                    <h5> Launch Options</h5>
+                </div>
+
+                <section class="radio_Section">
+
+                    <div class="medium_Radio_Div">
+                        <mat-radio-button class="radio_Medium_button" [checked]="true"
+                            (click)="SelectingLaunchScheduling('Launch-Manually')">
+                            <p class="text-label">Launch Manually</p>
+                        </mat-radio-button>
+                        <mat-radio-button class="radio_Medium_button"
+                            (click)="SelectingLaunchScheduling('Launch-at-specific-time')">
+                            <p class="text-label">Launch at specific time</p>
+                        </mat-radio-button>
+
+                    </div>
+
+                </section>
+            </div>
+        </form>
+
+        <button class="primary_Normal_Button_Blue margin_Top_10px" *ngIf="!showDataTimePicker"
+            (click)="GotoLaunchPage()">Save</button>
+
+    </div>
+    <div class="date-time-picker" *ngIf="showDataTimePicker">
+        <div>
+            <div class="first-name">
+                <h5> Select a date and time</h5>
+            </div>
+
+            <mat-form-field floatLabel="auto" class="search-user" appearance="outline"
+                [matMenuTriggerFor]="dateRangePicker">
+
+                <input readonly matInput placeholder="select date and time to launch" [(ngModel)]="datetimeResult"
+                    aria-label="State">
+
+
+            </mat-form-field>
+
+
+            <button class="primary_Normal_Button_Blue width_ex_sml margin_Top_10px" (click)="GotoLaunchPage()"
+                [disabled]="datetimeResult == ''">save</button>
+
+
+        </div>
+
+
+
+
+
+
+
+
+
+    </div>
+
+
+</div>
+
+<mat-menu #dateRangePicker="matMenu">
+    <div class="main-af-data-picker-container">
+        <div class="date-picker-container">
+            <div (click)="$event.stopPropagation()" class="calendar-wrapper">
+                <mat-calendar [selected]="selectedDate" (selectedChange)="_onSelectedChange($event)">
+                </mat-calendar>
+            </div>
+
+
+            <div class="action-button">
+                <button (click)="applyDateTime()" class="popup_Primary_Extra_Small_Button width_ex_sm">
+                    Apply
+                </button>
+                <button class="popup_Secondary_Extra_Small_Button width_ex_sm">
+                    Cancel
+                </button>
+            </div>
+        </div>
+
+
+        <div class="option-action-buttons" style="font-family:'Inter'">
+
+
+
+            <div class="buttons-container" (click)="$event.stopPropagation()">
+
+                <button class="time-button" [ngClass]="time.active? 'active-timer':'time-button'"
+                    *ngFor="let time of times" (click)="selectTime(time)">
+                    <span>
+                        {{time.time}}
+                    </span>
+                </button>
+
+
+
+            </div>
+
+
+        </div>
+    </div>
+
+
+</mat-menu>

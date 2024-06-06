@@ -1,0 +1,23 @@
+.Scrapper-detailsOuterContainer {
+    font-family: "Inter";
+
+    .header {
+        .tittlesection {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            
+
+            svg {
+                margin-top: -13px;
+                margin-left: 14px;
+            }
+
+        }
+
+        .tittlesection :hover{
+            color: var(--alore-main-blue);
+           
+        }
+    }
+}

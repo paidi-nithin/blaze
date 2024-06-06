@@ -1,0 +1,21 @@
+<div [style.width.px]="width" class="main-sidebar">
+    <div class="header">
+      <p>Scrapper</p>
+      <button class="menu_Collapse_Button_Large display_Flex item_Center content_Center button-collapse"
+        (click)="layoutService.updateSidebarStatus(!getNavStatus)">
+        <mat-icon class="icon-arrow-back" [ngStyle]="{'color':'#334bfa !important'}">arrow_back</mat-icon>
+      </button>
+    </div>
+    <div class="data">
+      <div class="sources-data-triggers" *ngFor="let source of sourcesList">
+        <div class="source">
+          <img src="../../../assets/icons/linkedin-app-icon.svg"/>
+          <h3>{{ source.name }}</h3> <!-- Adjusted to display the source's name -->
+        </div>
+      </div>
+    </div>
+    <div>
+      <!-- Any additional content goes here -->
+    </div>
+  </div>
+  

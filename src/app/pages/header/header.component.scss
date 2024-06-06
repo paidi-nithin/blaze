@@ -1,0 +1,57 @@
+.Scrapper-detailsOuterContainer {
+    font-family: "Inter";
+
+    .header {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        .twister{
+            width: 60%;
+        }
+        .tittlesection {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            width: 514px;
+            
+
+            svg {
+                margin-top: -13px;
+                margin-left: 14px;
+            }
+
+        }
+
+        .tittlesection :hover{
+            color: var(--alore-main-blue);
+           
+        }
+    }
+    .Circular_Button_Delete {
+        border: 2px solid #fa336f;
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+       
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: white;
+        
+
+    }
+    .save_button{
+        border: 2px solid var(--alore-main-blue)
+
+    }
+
+    .action-buttons{
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+
+        
+    }
+}

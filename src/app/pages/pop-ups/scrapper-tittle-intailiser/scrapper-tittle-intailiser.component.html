@@ -1,0 +1,48 @@
+<div class="main_Container_Tag">
+
+    <div>
+        <section class="header_Tag_Modal">
+            <section class="header_Img_Tag_Modal">
+                <div class="icon_Div_Tag_Modal">
+                    <img src="../../../../../assets/icons/edit-details.svg" alt="" />
+                </div>
+                <div class="header_Div_Tag_Modal">
+                    <h2 class="top_Header_On_Tag_Modal" style="margin: 0px;">Rename Scrapper</h2>
+                    <p>Edit the Scrapper name</p>
+                </div>
+            </section>
+            <button class="alore_blue_Close_Button" style="margin-top: -75px;" (click)="dialogRef.close()">
+                <img src='../../../../../assets/icons/alore_Blue_Close.svg' alt="" />
+            </button>
+        </section>
+    </div>
+    <form [formGroup]="formControl">
+
+        <div class="first-name">
+            <h5> Scrapper Tittle</h5>
+        </div>
+
+        <mat-form-field floatLabel="auto" class="search-user" appearance="outline">
+
+
+            <input matInput placeholder="Enter your Scrapper Name" formControlName="Name" aria-label="State">
+            <mat-error>
+                Enter name
+            </mat-error>
+
+        </mat-form-field>
+       
+    </form>
+    <div class="button_Div_Tag_Modal">
+        <button class="popup_Primary_Extra_Small_Button width_ex_sm"  [disabled]="!formControl.valid" >
+            Save
+        </button>
+
+        <button class="popup_Secondary_Extra_Small_Button width_ex_sm"  (click)="dialogRef.close()">
+            Close
+        </button>
+    </div>
+
+
+
+</div>

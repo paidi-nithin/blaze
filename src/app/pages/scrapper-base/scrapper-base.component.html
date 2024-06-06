@@ -1,0 +1,34 @@
+<div class="scrap-base-container">
+    <div class="top-header">
+        <div class="header">
+            <h1>Scrap Base</h1>
+            <app-breadcrumb [data]="breadcrumbData"></app-breadcrumb>
+        </div>
+        <button class="alt_Button_Blue_With_Icon_Left" (click)="GotoDashBoard()">Dashboard</button>
+
+
+    </div>
+
+    <div class="scrapbasedata-container">
+        <div class="scrap-card" *ngFor="let card of scrapbaseData">
+            <div class="header-card">
+                <img src="../../../assets/icons/linkedin-app-icon.svg" />
+
+            </div>
+            <div>
+            <h1 class="heading">{{card.name}}</h1>
+            <span class="categorystatus">{{card.categoryStatus}}</span>
+        </div>
+            <p>{{card.description}}</p>
+
+            <button class="secondary_Normal_Button_Blue use-button" (click)="navigateToDetils(card.id,card.categoryStatus)"> use this
+                Scraper</button>
+
+        </div>
+
+
+    </div>
+
+
+
+</div>

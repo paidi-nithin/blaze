@@ -1,0 +1,64 @@
+<div class="scrap-base-container">
+    <div class="top-header">
+        <div class="header">
+            <h1>Dashboard</h1>
+            <app-breadcrumb [data]="breadcrumbData"></app-breadcrumb>
+        </div>
+        
+    </div>
+    <div class = "dashboard-data" *ngFor="let eachcard of dashboardData">
+        <div class = "dashboard-card-header">
+            <img src = {{eachcard.imgUrl}}/>
+            <div class = "status-section">
+                <div class = "success-status" *ngIf="eachcard.status == 'Success'">
+                    <span>{{eachcard.status}}</span>
+
+                </div>
+                <div class = "error-status" *ngIf="eachcard.status == 'Error'">
+                    <span>{{eachcard.status}}</span>
+
+                </div>
+                <button class = "three-dots" [matMenuTriggerFor]="moreOption">
+                    <img src = "../../../assets/icons/three-dots.svg"/>
+                </button>
+
+            </div>
+
+        </div>
+        <div class = "description-container">
+            <p>{{eachcard.scrapperUsed}}</p>
+            <h2 style="margin: 0px;">{{eachcard.Tittle}}</h2>
+            <form  class = "toggle-button">
+                <label class="toggle_Primary_Medium_Label media-mt-30 medail-label-30">
+                  <input type="checkbox"  class="toggle_Primary_Medium_Input"
+                   />
+                  <span class="toggle_Primary_Medium_Inner round"></span>
+                </label>
+                <p>{{eachcard.FrequencyType}}</p>
+              </form>
+            
+
+        </div>
+
+    </div>
+    <mat-menu class="moreOption" #moreOption="matMenu">
+        
+        <button style="margin: 0px 0px 4px 0px;" >
+            <img src = "../../../assets/mat-icons/mat-edit-icon.svg"/>
+            <span>Edit</span>
+        </button >
+        <button   style="margin: 0px 0px 4px 0px;" (click)="RenameScrapper()"  >
+            <img src = "../../../assets/mat-icons/mat-rename-icon.svg"/>
+            <span>Rename</span>
+        </button>
+        <button style="margin: 0px 0px 4px 0px;"  (click)="DeleteScrapper()"  >
+            <img src = "../../../assets/mat-icons/mat-delete-icon.svg"/>
+            <span>Delete</span>
+        </button>
+      </mat-menu>
+
+    
+
+
+
+</div>

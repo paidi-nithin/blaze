@@ -1,0 +1,119 @@
+.ag-theme-alpine {
+    --ag-odd-row-background-color: white;
+
+    &.hide {
+      position: absolute;
+      bottom: 99999px;
+    }
+
+    ::ng-deep {
+      .ag-root-wrapper {
+        border: none;
+      }
+
+      .ag-header {
+        border-bottom: none;
+      }
+
+      .ag-row {
+        border-bottom: none;
+      }
+
+      .ag-header-row {
+        height: 57px !important;
+      }
+
+      .ag-cell-label-container {
+        padding: 20px 0px 5px 0px;
+      }
+
+      .ag-header-cell {
+        background-color: rgba(24, 24, 24, 0.05) !important;
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 600;
+        font-size: 12px;
+        line-height: 16px;
+        color: #181818b3;
+        border-width: 1px 0px 1px 1px;
+        border-style: solid;
+        border-color: rgba(24, 24, 24, 0.1);
+
+        .ag-header-cell-resize {
+          &::after {
+            width: 1px !important;
+            left: 4px !important;
+          }
+        }
+      }
+
+      .ag-cell-value {
+        border: 1px solid #f0f1f3;
+        color: #181818;
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 400;
+        font-size: 12px;
+      }
+
+      .ag-cell-focus {
+        border-width: 2px;
+        border-color: var(--alore-main-blue);
+        overflow-x: auto;
+        overflow-y: clip;
+        scrollbar-width: thin !important;
+      }
+
+      .ag-cell-focus::-webkit-scrollbar {
+        width: 2px;
+        /* Set the width of the scrollbar */
+        height: 2px;
+      }
+
+      .ag-cell-focus::-webkit-scrollbar-thumb {
+        background-color: #a0a0a0;
+        /* Set the color of the thumb */
+      }
+
+      .ag-cell-focus::-moz-scrollbar-thumb {
+        background-color: #a0a0a0;
+        /* Set the color of the thumb */
+      }
+
+      .ag-header-cell-comp-wrapper {
+        .ag-cell-label-container {
+          padding: 0 !important;
+        }
+      }
+    }
+  }
+
+  ::ng-deep {
+
+    // spinner
+    .mat-progress-spinner circle,
+    .mat-spinner circle {
+      stroke: red;
+    }
+
+    //checkbox
+    .mat-checkbox {
+      &.large {
+        .mat-checkbox-inner-container {
+          width: 100px;
+        }
+      }
+
+      &.medium {
+        .mat-checkbox-inner-container {
+          width: 50px;
+        }
+      }
+
+      &.small {
+        .mat-checkbox-inner-container {
+          width: 10px;
+        }
+      }
+    }
+  }

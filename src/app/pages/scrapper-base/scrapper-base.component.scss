@@ -1,0 +1,57 @@
+.scrap-base-container{
+    font-family: "Inter";
+    
+    .scrapbasedata-container{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 19px;
+        margin-top: 30px;
+        .scrap-card{
+            display: flex;
+            width: 100%;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+            min-height: 230px;
+            width: 250px;
+            .heading{
+                margin-bottom: none !important;
+            }
+            .categorystatus{
+                font-family: Inter;
+                font-weight: 600;
+                font-size: 13px;
+                display: block;
+                line-height: 130%;
+                color: #18181866;
+            }
+            
+            .header-card{
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+
+            }
+            h1{
+                font-family: 'Inter';
+                line-height: 32px;
+                font-weight: 600;
+            }
+        }
+
+        .use-button{
+            width: 100%;
+            align-self: center;
+            font-family: "Inter";
+        }
+        
+    }
+    .top-header{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        
+    }
+}

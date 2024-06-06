@@ -1,0 +1,23 @@
+.main_Container_Tag{
+    height: 280px;
+    width: 521px;
+    display:flex ;
+    flex-direction: column;
+    row-gap: 26px;
+    .header_Tag_Modal{
+        width: 100%;
+    }
+    h5{
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 112%;
+        letter-spacing: 0.02em;
+        color: #181818;
+        margin-bottom: 8px;
+        font-family: "Inter";
+    }
+    .button_Div_Tag_Modal{
+        padding-top: 12px;
+    }
+    
+}

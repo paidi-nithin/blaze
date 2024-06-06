@@ -1,0 +1,55 @@
+.main_Container_Tag{
+    height: 280px;
+    width: 521px;
+    display:flex ;
+    flex-direction: column;
+    row-gap: 26px;
+    .header_Tag_Modal{
+        width: 100%;
+    }
+    h5{
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 112%;
+        letter-spacing: 0.02em;
+        color: #181818;
+        margin-bottom: 8px;
+        font-family: "Inter";
+    }
+    .button_Div_Tag_Modal{
+        padding-top: 12px;
+    }
+    .format-containre{
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid grey;
+        padding: 11px;
+        border-radius: 10px;
+    }
+    .download-button{
+        background-color: white;
+        border-radius: 62%;
+        height: 37px;
+        border: 1px solid var(--alore-main-blue);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        
+    }
+    
+    .dscritpion{
+        display: flex;
+        gap: 10px;
+    }
+    .alternateText{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    .csv-image{
+        margin-left: -10px;
+    }
+    
+}

@@ -1,0 +1,26 @@
+<!-- profile-menu.component.html -->
+<div [style.width.px]="width" class="main-sidebar">
+    <div class="header">
+      <p>Scrapper set up</p>
+      <button class="menu_Collapse_Button_Large display_Flex item_Center content_Center button-collapse"
+        (click)="layoutService.updateSidebarStatus(!getNavStatus)">
+        <mat-icon class="icon-arrow-back">arrow_back</mat-icon>
+      </button>
+    </div>
+    <div class="data">
+        <ul class="menu-list">
+            <li *ngFor="let item of menuItems; let i = index" [class.active]="item.active" (click) = "GotoSection(item )"
+                [class.completed]="item.completed">
+                <span class="pipe" *ngIf="i > 0"></span>
+                <span class="icon" *ngIf="item.completed">&#10003;</span>
+                <span class="dot" *ngIf="!item.completed"></span>
+                 <span> {{ item.name }}</span>
+            </li>
+        </ul>
+    </div>
+    <div>
+      <!-- Any additional content goes here -->
+    </div>
+  </div>
+  
+

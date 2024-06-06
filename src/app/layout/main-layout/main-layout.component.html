@@ -1,0 +1,43 @@
+<div class="main-container">
+
+    <!-- sidebar layout -->
+    <div id="side-item" class="side-item">
+        <app-sidemenu></app-sidemenu>
+        <div style="display: contents;">
+
+            <app-side-bar *ngIf="sidebarstatus && !WindowUrl.includes('scrapper-setup') && !WindowUrl.includes('launchingSection')" >
+            </app-side-bar>
+            <app-details-progress-bar *ngIf="sidebarstatus && WindowUrl.includes('scrapper-setup') && !WindowUrl.includes('launchingSection')" ></app-details-progress-bar>
+
+       
+
+        </div>
+
+        
+    </div>
+
+    <!-- main container -->
+    <div class="content-container">
+        <!-- <app-header></app-header> -->
+        <div  class="router-outlet-container">
+            <router-outlet></router-outlet>
+        </div>
+
+    </div>
+
+ 
+   
+
+   
+    
+
+    <!-- custom alert toastr -->
+    <div class="float-notification-container">
+        <div class="flex-container">
+            <app-toast-notification style="display: contents;">
+            </app-toast-notification>
+        </div>
+    </div>
+</div>
+
+

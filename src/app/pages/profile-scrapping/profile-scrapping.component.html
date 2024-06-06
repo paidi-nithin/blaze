@@ -1,0 +1,99 @@
+<div class="header-data-with-actions">
+    <app-header [breadcrumbdata]="breadcrumbData"></app-header>
+    <div class="action-buttons">
+        <button class="Circular_Button_Delete save_button " matTooltipClass="tooltip-custom bottom"
+            matTooltipPosition="below" matTooltip="Save">
+
+            <img src="../../../assets/icons/icon-daily-report.svg" alt="">
+
+        </button>
+        <button class="Circular_Button_Delete delete_discard" matTooltipClass="tooltip-custom bottom" matTooltipPosition="below"
+            matTooltip="Save">
+
+            <img src="../../../assets/icons/discard.svg" alt="">
+
+        </button>
+
+
+    </div>
+
+</div>
+<div class="profile-scrapiing-section" style="font-family: 'Inter' !important;">
+    <h2>Spreadsheet settings</h2>
+
+    <form [formGroup]="formControl" class="url-form">
+        <div class="first-name">
+            <h5> Spread sheet Url *</h5>
+        </div>
+
+        <mat-form-field floatLabel="auto" class="search-user" appearance="outline" style="width: 98.5%;">
+
+
+            <input matInput placeholder="https://docs.google.com/spreadsheets/d/(...)" formControlName="Url"
+                aria-label="State">
+                <mat-error *ngIf="formControl.get('Url')?.hasError('required') && !patternMistamtch">
+                    * URL is required
+                </mat-error>
+                <mat-error *ngIf="patternMistamtch">
+                    * Invalid Spreadsheet URL
+                </mat-error>
+
+        </mat-form-field>
+
+
+        <!-- <button class="primary_Normal_Button_Blue width_ex_sml" [disabled]="!formControl.valid"
+            (click)="saveandopenSettings()">save</button> -->
+
+    </form>
+    
+    <form [formGroup]="columnselectControl" class="seetingsform" *ngIf="opensettings" id=settings>
+
+
+       
+        <div>
+            <div class="first-name">
+                <h5> Name of column containing profile URLs</h5>
+            </div>
+
+            <mat-select #timezoneInput placeholder="Select a column" class="timeZoneDropDown"
+                formControlName="selectedOption" name="item">
+
+                <mat-option class="Select column" *ngFor="let item of options" [value]="item">
+                    {{ item }}
+                </mat-option>
+            </mat-select>
+        </div>
+
+       
+        <form class="check-box-continer" style="margin-top: 10px;">
+            <div class="first-name">
+                <h5> Names of the columns to keep in the result file</h5>
+            </div>
+            <mat-checkbox class="example-margin" *ngFor="let item of options">
+                <p class="check-boxitem">
+                <p class="descript">{{ item }}</p>
+            </mat-checkbox>
+            <!-- <mat-checkbox class="example-margin" >Disabled</mat-checkbox> -->
+        </form>
+
+        <button class="primary_Normal_Button_Blue width_ex_sml" [disabled]="!columnselectControl.valid"
+            (click)="naviagetetoLaunchSettings()"> save        
+        </button>
+
+    </form>
+    
+    <div class="container" style="margin-top: 10px;">
+        <h2>Spreadsheet Submission Instructions</h2>
+        <p>Give your profiles in one of the following formats:</p>
+        <ul>
+            <li>The URL of a single LinkedIn profile.</li>
+            <li>The URL of a <a href="https://docs.google.com/">Google Sheet</a> containing a list of LinkedIn profile
+                URLs.</li>
+            <li>The URL of a CSV file.</li>
+        </ul>
+        <p>Make sure that the CSV and Google Sheets are publicly accessible.</p>
+    </div>
+
+
+
+</div>

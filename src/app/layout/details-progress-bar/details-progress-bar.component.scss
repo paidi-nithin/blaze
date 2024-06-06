@@ -1,0 +1,108 @@
+/* profile-menu.component.scss */
+.menu-list {
+    list-style-type: none;
+    padding: 0;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+  }
+  
+  .menu-list li {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    font-size: 16px;
+    position: relative;
+    margin-bottom: 35px;
+    cursor: pointer;
+  }
+  .menu-list li :hover {
+    font-weight: 500;
+    .dot{
+        background-color: var(--alore-main-blue);
+    }
+    
+  }
+
+   
+  
+  .menu-list li .pipe {
+    position: absolute;
+    left: 5px;
+    top: -37px;
+    height: 30px;
+    width: 1px;
+    background-color: lightgrey;
+  }
+  
+  .menu-list li .dot {
+    height: 10px;
+    width: 10px;
+    background-color: lightgrey;
+    border-radius: 50%;
+    display: inline-block;
+    margin-right: 10px;
+  }
+  
+  .menu-list li .icon {
+    height: 10px;
+    width: 10px;
+    margin-bottom: 9px;
+    color: green;
+    display: inline-block;
+    margin-right: 10px;
+    font-size: 14px;
+  }
+  
+  .menu-list li.completed .dot {
+    display: none;
+  }
+  
+  .menu-list li.active .dot {
+    background-color: blue;
+  }
+  
+  .menu-list li.active {
+    font-weight: bold;
+  }
+  
+  .menu-list li.completed {
+    font-weight: bold;
+    color: green;
+  }
+  
+.main-sidebar{
+    overflow: hidden;
+    display: flex;
+    border-right: 1px solid var(--alore-light-black);
+    height: 100%;
+    flex-direction: column;
+    height: 100%;
+    background-color: #ffffff;
+    left: 70px;
+    z-index: 3;
+    font-family: 'Inter';
+    .header {
+        align-items: center;
+        display: flex;
+        margin-bottom: 30px;
+        padding: 19px 15px 0 15px;
+        flex: 0;
+    
+        p {
+          flex: auto;
+          margin: 0;
+          font-family: 'Inter';
+          font-style: normal;
+          font-weight: 600;
+          font-size: 24px;
+          line-height: 29px;
+          display: flex;
+          align-items: center;
+    
+          color: #181818;
+    
+        }
+      }
+ }
