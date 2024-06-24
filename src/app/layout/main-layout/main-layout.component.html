@@ -5,9 +5,9 @@
         <app-sidemenu></app-sidemenu>
         <div style="display: contents;">
 
-            <app-side-bar *ngIf="sidebarstatus && !WindowUrl.includes('scrapper-setup')  && !WindowUrl.includes('scrapbase')" >
+            <app-side-bar *ngIf="sidebarstatus && !WindowUrl.includes('scrapper-setup') && !WindowUrl.includes('launching-section') && !WindowUrl.includes('scrapbase')" >
             </app-side-bar>
-            <app-details-progress-bar *ngIf="sidebarstatus && WindowUrl.includes('scrapper-setup')  && !WindowUrl.includes('scrapbase')" ></app-details-progress-bar>
+            <app-details-progress-bar *ngIf="sidebarstatus && WindowUrl.includes('scrapper-setup') && !WindowUrl.includes('launching-section') && !WindowUrl.includes('scrapbase')" ></app-details-progress-bar>
             <app-category-sidebar *ngIf="sidebarstatus && !WindowUrl.includes('scrapper-setup') && WindowUrl.includes('scrapbase')"></app-category-sidebar>
        
 

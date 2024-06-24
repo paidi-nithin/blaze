@@ -112,7 +112,7 @@ export class ProfileScrappingComponent implements OnInit {
 
     });
 
-    this.columnsSelectControl()
+    
 
 
   }
@@ -125,6 +125,9 @@ export class ProfileScrappingComponent implements OnInit {
         if (res.object) {
           this.sheetDetails = res.object
           this.formControl.controls['Url'].setValue(res.object.sheetUrl);
+          this.selectedIndex = res.object.columnIndex
+          console.log('this.selectedIndex',this.selectedIndex)
+          // console.log(res.object.columnIndex)
           // this.formControl.controls['selectedOption'].setValue(res.object.columnName)
           // this.retriveColumns()
         }
@@ -148,7 +151,9 @@ export class ProfileScrappingComponent implements OnInit {
   columnsSelectControl() {
     this.columnselectControl.get('selectedOption')!.valueChanges.subscribe((selectedValue) => {
       this.selectedIndex = this.options.findIndex((option: any) => option === selectedValue);
-      this.stateService.setSelectedColumn(this.selectedIndex, this.options)
+      console.log(this.options)
+      console.log(this.selectedIndex)
+      // this.stateService.setSelectedColumn(this.selectedIndex, this.options)
     });
   }
 
@@ -175,6 +180,7 @@ export class ProfileScrappingComponent implements OnInit {
 
           }
           this.options = list;
+          this.columnsSelectControl()
         } else {
           console.error('Unexpected response code:', res.responseCodeJson.code);
         }
@@ -214,6 +220,8 @@ export class ProfileScrappingComponent implements OnInit {
   naviagetetoLaunchSettings() {
     this.saveSheetUrl()
     this.savespinner = true;
+
+    console.log('this.selectedIndex',this.selectedIndex)
     this.sheetService.selectcolumns(this.selectedIndex, this.sheetId).subscribe((res: any) => {
       this.savespinner = false
       if (res.responseCodeJson.code == 200) {

@@ -165,6 +165,10 @@
       overflow-x: hidden;
       scrollbar-color: var(--alore-main-blue) #e4e4e4 !important;
       scrollbar-width: thin !important;
+      @media screen and (max-width:1366px) {
+        gap: 6px;
+        
+      }
      
     }
 
@@ -223,6 +227,10 @@
 
         @media screen and (min-width:1367px) {
         width: 239px;
+          
+        }
+        @media screen and (max-width:1366px) {
+          height: 31px;
           
         }
         

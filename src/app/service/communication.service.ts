@@ -30,11 +30,13 @@ export class CommunicationService {
   private aggridSkeletonLoader =new Subject<any>()
   callaggridSkeletonLoader$ = this.aggridSkeletonLoader.asObservable()
 
+  private calllDataFromSidebarsubject =new Subject<any>()
+  calllDataFromSidebarObservable$ = this.calllDataFromSidebarsubject.asObservable()
+
   
 
 
   setcoldefsList(profiles: any[]) {
-    console.log("triggered")
     this.setColDefsObject.next(profiles);
   }
 
@@ -65,6 +67,12 @@ export class CommunicationService {
   setAggridSkeletonLoader(status:any){
     console.log(status)
   this.aggridSkeletonLoader.next(status)
+
+  }
+
+  callingdataFromSidebar(status:any){
+    this.calllDataFromSidebarsubject.next(status)
+
 
   }
 

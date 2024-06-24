@@ -52,6 +52,7 @@ export class SideBarComponent implements OnInit,OnDestroy {
     },
     
   ]
+  
 
   constructor(
     public layoutService: LayoutService,
@@ -67,23 +68,25 @@ export class SideBarComponent implements OnInit,OnDestroy {
 
   get getNavStatus(): Boolean {
     let bool = this.layoutService.getSidebarStatus;
-    console.log(bool)
     return bool;
   }
 
   ngOnInit(): void {
     this.dataRetrivecall = this.communicationService.callRetriveAllDasboarddata$.subscribe((res:any) =>{
-      console.log(res)
       if(res){
         this.retriveAllJobs(res)
       }
     })
-
+    localStorage.setItem('sidebarData',JSON.stringify(this.sourcesList))
     this.SetActiveSourceProperty()
 
     
 
+    
+
   }
+  
+
   ngOnDestroy(): void {
     this.dataRetrivecall?.unsubscribe()
     
@@ -91,13 +94,18 @@ export class SideBarComponent implements OnInit,OnDestroy {
 
   SetActiveSourceProperty() {
     const route = window.location.href;
+    const sidebarDataString = localStorage.getItem('sidebarData');
+    
+    const sidebarData = sidebarDataString ? JSON.parse(sidebarDataString) : '';
+    this.sourcesList = sidebarData
+     
   
     if (route.includes('linkedin-company-scraper')) {
-      console.log('scraper');
       this.sourcesList.forEach((source: any) => {
         source.active = source.type === 2;
       });
     } else {
+      
       this.sourcesList.forEach((source: any) => {
         source.active = source.type === 1;
       });
@@ -122,6 +130,7 @@ export class SideBarComponent implements OnInit,OnDestroy {
       } else{
         this.empty = true
       }
+      localStorage.setItem('sidebarData',JSON.stringify(this.sourcesList))
     })
 
   }
@@ -163,6 +172,7 @@ export class SideBarComponent implements OnInit,OnDestroy {
         }
       }
     });
+    localStorage.setItem('sidebarData',JSON.stringify(this.sourcesList))
   }
   
 

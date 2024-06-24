@@ -112,30 +112,34 @@ export class CompanyScraperComponent {
     this.router.navigateByUrl('/scrapbase')
   }
   navigetToScraperdetailsPage(id:any,step:any){
-    this.router.navigateByUrl(`scrapper-setup/profilestoscrape/${id}`);
+    
 
-    // switch (step){
-    //   case 0:
-    //     this.router.navigateByUrl(`scrapper-setup/profilestoscrape/${id}`);
-    //   break;
-    //   case 1:
-    //     this.router.navigateByUrl(`scrapper-setup/profilestoscrape/${id}`);
-    //   break;
-    //   case 2:
-    //     this.router.navigateByUrl(`scrapper-setup/launchsettings/${id}`);
-    //   break;
-    //   case 3:
-    //     this.router.navigateByUrl(`launchingSection/${id}`);
-    //   break;
-    //   default:
-    //     this.router.navigateByUrl(`scrapper-setup/profilestoscrape/${id}`);
-    //     break
+    switch (step){
+      case 0:
+        this.router.navigateByUrl(`scrapper-setup/profilestoscrape/${id}`);
+      break;
+      case 1:
+        this.router.navigateByUrl(`scrapper-setup/profilestoscrape/${id}`);
+      break;
+      case 2:
+        this.router.navigateByUrl(`scrapper-setup/launchsettings/${id}`);
+      break;
+      case 3:
+        this.router.navigateByUrl(`launching-section/${id}`);
+      break;
+      default:
+        this.router.navigateByUrl(`scrapper-setup/profilestoscrape/${id}`);
+        break
         
-    // }
+    }
     
 
 
    
+  }
+
+  gotoscraper(id:any,step:any){
+    this.router.navigateByUrl(`scrapper-setup/profilestoscrape/${id}`);
   }
 
   getClassForJobStatus(statusType:any){

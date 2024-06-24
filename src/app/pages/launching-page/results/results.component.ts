@@ -6,135 +6,164 @@ import { StateService } from 'src/app/service/state.service';
 import { NgxCsvParser } from 'ngx-csv-parser';
 import { ColDef } from 'ag-grid-community';
 import { LaunchService } from 'src/app/service/launch.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 
 @Component({
   selector: 'app-results',
   templateUrl: './results.component.html',
   styleUrls: ['./results.component.scss']
 })
-export class ResultsComponent implements OnInit,OnDestroy,AfterViewInit  {
-    // List of fields to ignore
-  fieldsToIgnore: string[] = ['subComponents','publicIdentifier','companyId','companyUrn','urn','breakdown','addressWithoutCountry','addressCountryOnly','similarOrganizations'];
-  JobId:any
-  Errormsg:any = 'Empty';
-  loader:any = true;
-  
+export class ResultsComponent implements OnInit, OnDestroy, AfterViewInit {
+  @Input() jobdetails: any;
+  @Input() launchAggridattributes:any;
+  @Input() launchrowdata:any
+  fieldsToIgnore: string[] = ['subComponents', 'publicIdentifier', 'companyId', 'companyUrn', 'urn', 'breakdown', 'addressWithoutCountry', 'addressCountryOnly', 'similarOrganizations', 'affiliatedOrganizationsByEmployees', 'affiliatedOrganizationsByShowcases', 'employeeCountRange', 'callToAction', 'locations', 'headquarter_line1', 'headquarter_line2'];
+
+  // Map to maintain current and replaceable header values
+  headerReplacementMap: { [key: string]: string } = {
+    'addressWithCountry': 'address'
+  };
+
+  JobId: any;
+  Errormsg: any = 'Empty';
+  loader: any = true;
+  jobtype: any;
+
   gridOptions = {
     defaultColDef: {
       resizable: true,
     },
     autoSizeColumns: 'all',
     enableBrowserTooltips: true,
-    
   };
-  
-   columnDefs:any = []
-   rowData:any = []
-   subscription:Subscription|any
-   rowSubscription:Subscription|any
-   excelSubscription:Subscription|any
-   csvSubscription:Subscription|any
-   loaderSubscription:Subscription|any
 
-  
+  columnDefs: any = [];
+  rowData: any[] = [];
+  subscription: Subscription | any;
+  rowSubscription: Subscription | any;
+  excelSubscription: Subscription | any;
+  csvSubscription: Subscription | any;
+  loaderSubscription: Subscription | any;
+  routeSubscription: any;
 
-  constructor( 
-    private communicationService:CommunicationService,
-    private stateService:StateService,
-    private launchService:LaunchService,
+  constructor(
+    private communicationService: CommunicationService,
+    private stateService: StateService,
+    private launchService: LaunchService,
     private excelExportService: ExcelExportService,
     private ngxCsvParser: NgxCsvParser,
     private activateRoute: ActivatedRoute,
-  ){
-    
+    private router: Router,
+  ) { }
 
-  }
   ngAfterViewInit(): void {
     // throw new Error('Method not implemented.');
   }
-  
-  
 
   ngOnInit(): void {
-    this.JobId = this.activateRoute.snapshot.params['id']
-    this.subscription = this.communicationService.callcoldefs$.subscribe((profiles: any[]) => {
-      this.columnDefs = profiles
-      if(profiles){
-      this.updateColumnDefs(profiles);
-
-
-      }
-      
-    });
-    this.rowSubscription = this.communicationService.callrowdefs$.subscribe((list:any)=>{
-        this.rowData = list
-        this.updateColumnDefs();
-    })
-
-    this.excelSubscription = this.communicationService.callExcelSheet$.subscribe((status:any) =>{
-        if(status){
-            this.exportToExcel()
-        }
-    })
-
-    this.csvSubscription = this.communicationService.callcsvSheet$.subscribe((status:any) =>{
-        if(status){
-            this.exportToCsv()
-        }
-    })
-
-    this.loaderSubscription = this.communicationService.callaggridSkeletonLoader$.subscribe((status:any) =>{
-      this.loader = false
-    })
+    console.log('coldefs from the luach component',this.launchAggridattributes)
+    this.jobtype = this.jobdetails.jobs.jobType;
+    this.JobId = this.activateRoute.snapshot.params['id'];
+    this.subscriptions()
     this.updateColumnDefs();
   }
 
-  ngOnDestroy(){
-    this.subscription?.unsubscribe()
-    this.rowSubscription?.unsubscribe()
-    this.excelSubscription?.unsubscribe()
-    this.csvSubscription?.unsubscribe()
-    this.loaderSubscription?.unsubscribe()
+  
 
+  ngOnDestroy() {
+    this.subscription?.unsubscribe();
+    this.rowSubscription?.unsubscribe();
+    this.excelSubscription?.unsubscribe();
+    this.csvSubscription?.unsubscribe();
+    this.loaderSubscription?.unsubscribe();
   }
 
   @ViewChild('agGrid') agGrid: ElementRef | any;
-
-  
 
   setGridHeight() {
     const availableHeight = window.innerHeight; // Calculate the available height
     this.agGrid.nativeElement.style.height = `${availableHeight}px`;
   }
-  
+
+
+  subscriptions() {
+    this.subscription = this.communicationService.callcoldefs$.subscribe((profiles: any[]) => {
+      this.columnDefs = profiles;
+      console.log(this.columnDefs)
+      this.updateColumnDefs(profiles);
+      
+    });
+    this.rowSubscription = this.communicationService.callrowdefs$.subscribe((list: any) => {
+      this.rowData = list;
+      this.updateColumnDefs();
+    });
+    
+
+
+    this.excelSubscription = this.communicationService.callExcelSheet$.subscribe((status: any) => {
+      if (status) {
+        this.exportToExcel();
+      }
+    });
+
+    this.csvSubscription = this.communicationService.callcsvSheet$.subscribe((status: any) => {
+      if (status) {
+        this.exportToCsv();
+      }
+    });
+
+    this.loaderSubscription = this.communicationService.callaggridSkeletonLoader$.subscribe((status: any) => {
+      this.loader = false;
+    });
+
+  }
+
   updateColumnDefs(profiles?: any[]) {
-    console.log("profiles dat descriptions",profiles)
-    const predefinedCols: ColDef[] = [
-      { headerName: 'First Name', field: 'firstName' },
-      { headerName: 'Last Name', field: 'lastName' }
-    ];
+    let predefinedCols: ColDef[];
+    if (this.jobtype == 2) {
+      predefinedCols = [
+        { headerName: 'Company Name', field: 'companyName' },
+        { headerName: 'Specialities', field: 'specialities' },
+        // Add other specific columns for jobtype 2 if needed
+      ];
+    } else {
+      predefinedCols = [
+        { headerName: 'First Name', field: 'firstName' },
+        { headerName: 'Last Name', field: 'lastName' },
+        // Add other generic columns for other jobtypes
+      ];
+    }
+
+    // Initialize new column definitions with predefined columns
     const newColumnDefs: ColDef[] = [...predefinedCols];
 
-    if (this.rowData.length) {
+    // Set to keep track of unique header names
+    const headerNamesSet = new Set();
+
+    if (this.rowData && this.rowData.length) {
       const firstRow = this.rowData[0];
 
       Object.keys(firstRow).forEach(key => {
-        if (this.fieldsToIgnore.includes(key) || key === 'firstName' || key === 'lastName') {
+        if (this.fieldsToIgnore.includes(key) || key === 'firstName' || key === 'lastName' || key === 'specialities' || key === 'companyName') {
           return; // Skip keys in the ignore list or predefined columns
         }
 
-        const value = (firstRow as any)[key];
+        const value = firstRow[key];
         if (Array.isArray(value)) {
           value.forEach((subItem: any, index: number) => {
             Object.keys(subItem).forEach(subKey => {
               if (this.fieldsToIgnore.includes(subKey)) {
                 return; // Skip sub-keys in the ignore list
               }
-              newColumnDefs.push({
-                headerName: `${key} ${subKey} ${index + 1}`,
-                field: `${key}${index + 1}_${subKey}`
-              });
+              const headerName = `${key} ${subKey} ${index + 1}`;
+              const finalHeaderName = this.headerReplacementMap[headerName] || headerName;
+              if (!headerNamesSet.has(finalHeaderName)) {
+                newColumnDefs.push({
+                  headerName: finalHeaderName,
+                  field: `${key}${index + 1}_${subKey}`
+                });
+                headerNamesSet.add(finalHeaderName);
+              }
             });
           });
         } else if (typeof value === 'object' && value !== null) {
@@ -143,32 +172,35 @@ export class ResultsComponent implements OnInit,OnDestroy,AfterViewInit  {
               return; // Skip sub-keys in the ignore list
             }
             const headerName = `${key}_${subKey}`;
-            const headerCount = newColumnDefs.filter(col => col.headerName === headerName).length + 1;
-            newColumnDefs.push({
-              headerName: headerCount > 1 ? `${headerName} ${headerCount}` : headerName, // Append count if headerName already exists
-              field: `${key}_${subKey}`
-            });
+            const finalHeaderName = this.headerReplacementMap[headerName] || headerName;
+            if (!headerNamesSet.has(finalHeaderName)) {
+              newColumnDefs.push({
+                headerName: finalHeaderName,
+                field: `${key}_${subKey}`
+              });
+              headerNamesSet.add(finalHeaderName);
+            }
           });
         } else {
-          if (this.fieldsToIgnore.includes(key) || key === 'firstName' || key === 'lastName') {
-            return; // Skip keys in the ignore list or predefined columns
+          const headerName = key;
+          const finalHeaderName = this.headerReplacementMap[headerName] || headerName;
+          if (!headerNamesSet.has(finalHeaderName)) {
+            newColumnDefs.push({
+              headerName: finalHeaderName,
+              field: key
+            });
+            headerNamesSet.add(finalHeaderName);
           }
-          newColumnDefs.push({
-            headerName: key,
-            field: key
-          });
         }
       });
 
       this.columnDefs = newColumnDefs;
       this.rowData = this.formatRowData(this.rowData);
+      console.log("this.rowdata from the code", this.rowData);
     }
   }
 
-
-
   formatRowData(data: any[]): any[] {
-   console.log("data.triggeretd",data)
     return data.map(item => {
       const formattedItem: any = {};
       Object.keys(item).forEach(key => {
@@ -176,25 +208,33 @@ export class ResultsComponent implements OnInit,OnDestroy,AfterViewInit  {
           return; // Skip keys in the ignore list
         }
 
-        const value: any = (item as any)[key];
+        const value = item[key];
         if (Array.isArray(value)) {
-          value.forEach((subItem: any, index: number) => {
-            Object.keys(subItem).forEach(subKey => {
-              formattedItem[`${key}${index + 1}_${subKey}`] = subItem[subKey];
+          if (key === 'specialities') {
+            formattedItem[key] = value.join(', '); // Join specialities with comma and space
+          } else {
+            value.forEach((subItem: any, index: number) => {
+              Object.keys(subItem).forEach(subKey => {
+                formattedItem[`${key}${index + 1}_${subKey}`] = subItem[subKey] !== undefined ? subItem[subKey] : null;
+              });
             });
-          });
+          }
         } else if (typeof value === 'object' && value !== null) {
-          Object.keys(value).forEach(subKey => {
-            formattedItem[`${key}_${subKey}`] = value[subKey];
-          });
+          // Handle the specific case for foundedOn
+          if (key === 'foundedOn') {
+            formattedItem[key] = value.year !== undefined ? value.year : null;
+          } else {
+            Object.keys(value).forEach(subKey => {
+              formattedItem[`${key}_${subKey}`] = value[subKey] !== undefined ? value[subKey] : null;
+            });
+          }
         } else {
-          formattedItem[key] = value;
+          formattedItem[key] = value !== undefined ? value : null;
         }
       });
       return formattedItem;
     });
   }
-
 
   formatExportData(data: any[]): any[] {
     const formattedData: any[] = [];
@@ -207,21 +247,18 @@ export class ResultsComponent implements OnInit,OnDestroy,AfterViewInit  {
         keys.forEach((key: string | number) => {
           value = value[key];
         });
-        formattedItem[colDef.headerName] = value;
+        formattedItem[colDef.headerName] = value !== undefined ? value : null;
       });
       formattedData.push(formattedItem);
     });
     return formattedData;
   }
 
-
-
   exportToExcel(): void {
     const formattedData = this.formatExportData(this.rowData);
     const boldStyle = { font: { bold: true } };
     this.excelExportService.exportJsonToExcel(formattedData, 'Results', { headerStyle: boldStyle });
-}
-
+  }
 
   exportToCsv(): void {
     const formattedData = this.formatExportData(this.rowData);
@@ -239,13 +276,7 @@ export class ResultsComponent implements OnInit,OnDestroy,AfterViewInit  {
 
   convertToCsv(data: any[]): string {
     const header = Object.keys(data[0]).join(',');
-    const rows = data.map(obj => Object.values(obj).join(','));
+    const rows = data.map(obj => Object.values(obj).map(value => value !== null ? value : '').join(','));
     return `${header}\n${rows.join('\n')}`;
   }
-
-
-
-  
-  
-
 }

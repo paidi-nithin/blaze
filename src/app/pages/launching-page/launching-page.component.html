@@ -3,12 +3,12 @@
   <button class="alt_Button_Blue_With_Icon_Left" (click)="GotoscrapBase()">List of scrappers</button>
 
 </div>
-<div class="launch-page-outer-container">
+<div class="launch-page-outer-container" *ngIf="Jobdetails">
   <div style="margin-bottom: 36px;">
     <div class="launcher-container">
       <div class="linkedin-Icon">
         <img class="icon-data" src="../../../assets/icons/linkedin-app-icon.svg" />
-        <p class="tittle-section">LinkedIn Profile Scraper</p>
+        <p class="tittle-section">{{getscrapertitle()}}</p>
 
       </div>
 
@@ -62,7 +62,7 @@
   </div>
 
   <div class="data-container">
-    <app-results *ngIf="activeTab == 'Results'"></app-results>
+    <app-results *ngIf="activeTab == 'Results'&& Jobdetails" [jobdetails]="Jobdetails" ></app-results>
     <app-activity *ngIf="activeTab=='Activity'"></app-activity>
 
   </div>
