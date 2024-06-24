@@ -22,7 +22,7 @@ export class MainLayoutComponent implements OnInit {
   }
   ngOnInit(): void {
     this.subscription = this.layoutservice.sidebarstatusdata$.subscribe((res:any) =>{
-      this.sidebarstatus = res
+      this.sidebarstatus = JSON.parse(localStorage.getItem('sidebar') || res)    
       this.setUrl()
     })
     this.sidebarSubscirption = this.Communicationsevice.buttonClick$.subscribe((res:any) =>{

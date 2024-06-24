@@ -1,62 +1,245 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
-import { Router } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
+import { data } from 'jquery';
+import { Subscription } from 'rxjs';
+import { CreateScraperIntialiserComponent } from 'src/app/pages/pop-ups/create-scraper-intialiser/create-scraper-intialiser.component';
+import { DeleteAlertComponent } from 'src/app/pages/pop-ups/delete-alert/delete-alert.component';
+import { SearchScraperComponent } from 'src/app/pages/pop-ups/search-scraper/search-scraper.component';
 import { CommonService } from 'src/app/service/common.service';
+import { CommunicationService } from 'src/app/service/communication.service';
+import { JobService } from 'src/app/service/job-service.service';
 import { LayoutService } from 'src/app/service/layout.service';
 
 @Component({
   selector: 'app-side-bar',
   templateUrl: './side-bar.component.html',
-  styleUrls: ['./side-bar.component.scss']
+  styleUrls: ['./side-bar.component.scss','../../../assets/styles/default-modal-style.scss']
 })
-export class SideBarComponent implements OnInit {
+export class SideBarComponent implements OnInit,OnDestroy {
   
   oldX = 0;
-  width = 250;
-  treeLoader: boolean = false;
+  dataRetrivecall:Subscription|any;
+  expanded: boolean = true;
+  width = 240;
+  jobsList:any = [];
+  empty:any = true;
+  treeloader:any =false;
+  jobId:any;
+  
   sourcesList:any = [
     {
-      name:'LinkedIn',
-      img: 'linkedin-app-icon.svg'
+      name:'LinkedIn Profile Scraper',
+      img: 'linkedin-app-icon.svg',
+      active:false,
+      expand:false,
+      scrappersList:[],
+      loader:false,
+      type:1,
+      errorMsg:'You haven’t added any scrapers'
+      
+    },
+    {
+      name:'LinkedIn Company Scraper',
+      img: 'linkedin-app-icon.svg',
+      active:false,
+      expand:false,
+      loader:false,
+      scrappersList:[],
+      type:2,
+      errorMsg:'You haven’t added any scrapers'
+      
     },
     
   ]
 
   constructor(
     public layoutService: LayoutService,
-    
     private commonService: CommonService,
+    private jobService:JobService,
     private dialog: MatDialog,
-    private router: Router
+    private router: Router,
+    private activateRoute: ActivatedRoute,
+    private communicationService:CommunicationService
   ) {
-    this.layoutService.sidebar.next(false);
   }
+  
 
   get getNavStatus(): Boolean {
     let bool = this.layoutService.getSidebarStatus;
+    console.log(bool)
     return bool;
   }
 
   ngOnInit(): void {
+    this.dataRetrivecall = this.communicationService.callRetriveAllDasboarddata$.subscribe((res:any) =>{
+      console.log(res)
+      if(res){
+        this.retriveAllJobs(res)
+      }
+    })
+
+    this.SetActiveSourceProperty()
+
     
+
+  }
+  ngOnDestroy(): void {
+    this.dataRetrivecall?.unsubscribe()
+    
+  }
+
+  SetActiveSourceProperty() {
+    const route = window.location.href;
+  
+    if (route.includes('linkedin-company-scraper')) {
+      console.log('scraper');
+      this.sourcesList.forEach((source: any) => {
+        source.active = source.type === 2;
+      });
+    } else {
+      this.sourcesList.forEach((source: any) => {
+        source.active = source.type === 1;
+      });
+    }
+  }
+  
+
+
+  retriveAllJobs(type:any){
+    this.sourcesList[type-1].loader = true
+    this.jobService.retriveAllJobs(type).subscribe((res:any) =>{
+      this.empty = false
+      // this.treeloader =false
+      this.sourcesList[type-1].loader = false
+      if(res.responseCodeJson.code ==200){
+        this.jobsList = res.list
+        this.jobsList = res.list.map((job: any) => ({
+          ...job,
+          active: false
+        }));
+        this.sourcesList[type-1].scrappersList = this.jobsList
+      } else{
+        this.empty = true
+      }
+    })
+
   }
 
   getIcon(type: string): string {
     return this.commonService.getIcon(type);
   }
-  openArchive() {
-    this.router.navigateByUrl('archive');
+
+ 
+
+  openNewScrapperDialog(status:any,type?:any){
+    const dialog = this.dialog.open(CreateScraperIntialiserComponent, {
+
+      data:{
+        activechooseBox:status,
+        type:type
+
+      },
+      backdropClass: 'backdrop-background',
+    });
+    dialog.afterClosed().subscribe(result =>{
+      if(result){
+        this.retriveAllJobs(result.type)
+      }
+    })
   }
 
-  openTrash() {
-    this.router.navigateByUrl('trash');
+  toggle(name: string,event?:any) {
+    if (event) {
+      event.stopPropagation();
+    }
+    this.sourcesList.forEach((source:any) => {
+      if (source.name === name) {
+        source.expand = !source.expand;
+        if(source.expand){
+        this.retriveAllJobs(source.type)
+
+
+        }
+      }
+    });
+  }
+  
+
+  navigtetoTheScraper(id:any,step:any){
+    for (let eachjobscrapper of this.sourcesList[0].scrappersList){
+      if(eachjobscrapper.jobId == id){
+        eachjobscrapper.active = true
+      } else{
+        eachjobscrapper.active = false
+      }
+
+    }
+    switch (step){
+      case 0:
+        this.router.navigateByUrl(`scrapper-setup/profilestoscrape/${id}`);
+      break;
+      case 1:
+        this.router.navigateByUrl(`scrapper-setup/profilestoscrape/${id}`);
+      break;
+      case 2:
+        this.router.navigateByUrl(`scrapper-setup/launchsettings/${id}`);
+      break;
+      case 3:
+        this.router.navigateByUrl(`launching-section/${id}`);
+      break;
+      default:
+        this.router.navigateByUrl(`scrapper-setup/profilestoscrape/${id}`);
+        break
+        
+    }
+
+  }
+
+  callindashboard(name:any,type:any){
+    this.sourcesList.forEach((source:any) => {
+      if (source.name === name) {
+        source.active = true;
+        
+      } else{
+        source.active = false
+      }
+    });
+    switch (type){
+      case 1:
+        this.router.navigateByUrl(``);
+        break;
+      case 2:
+        this.router.navigateByUrl(`/linkedin-company-scraper`);
+        break;
+    }
+
+   
+    
+
+
+  }
+  
+
+  addScrapperinaCatregory(event:any,type:any){
+    event?.stopPropagation()
+    this.openNewScrapperDialog(false,type)
+
   }
 
   
 
-  
+openSearchCampaign(){
+  const dialog = this.dialog.open(SearchScraperComponent, {
+    backdropClass: 'backdrop-background',
+  });
+  dialog.afterClosed().subscribe(result =>{
+   
+  })
 
 
+
+}
 
   
 

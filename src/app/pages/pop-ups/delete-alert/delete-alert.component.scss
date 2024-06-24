@@ -80,6 +80,9 @@
     .primary_Normal_Button_Blue{
         width: 100px;
         background-color: #F01875;
+        display: flex;
+        justify-content: center;
+        align-items: center;
     }
 
     .secondary_Normal_Button_Blue {
@@ -101,4 +104,10 @@
 }
 .hidebtn{
 display: none;
+}
+
+.localSpinner{
+  width: 25px;
+  height: 25px;
+  
 }

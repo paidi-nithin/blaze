@@ -6,14 +6,27 @@ export const environment = {
   production: false,
   redirectLoginUrl: 'https://accounts.alore.io/#/login?returnto=scrapper.alore.io',
   // coreBackendUrl:'https://scrapper.alore.io:9098',
-  coreBackendUrl:'https://blaze-test.alore.io:9090',
+  coreBackendUrl:'https://camp-test.alore.io:9092',
   accountsBaseUrl : 'https://accounts.alore.io:8081',
   loginPageUrl: 'http://localhost:4200',
   baseUrl: '/app/',
   clientID:'920341227171-8jbqm3n48ie3ha9ov9eo9slsvh5jmli1.apps.googleusercontent.com', 
-  returnUrl :'blaze-test.alore.io',
-  assetIcons: '../../../../../assets/icon'
-  // used while integrating through the google
+  returnUrl :'camp-test.alore.io',
+  assetIcons: '../../../../../assets/icon',
+  profilestocrape:1, //step
+  launchSettings:2, //step
+  luanchproperresponse:3, // step
+  launcherror:4, //step
+  lauchManully:1, //launch options
+  launchatspecifictime:2, // launchoptions
+  once:1, //lauchType
+  repeatedly:2, //launch type
+
+  // scraper types
+  profilescrapaer:1,
+  companyScraper:2,
+
+  
 };
 
 /*

@@ -1,6 +1,8 @@
 import { HttpHeaders, HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
+import { UserDetails } from '../model/user-comp-obj';
+import { environment } from 'src/environments/environment';
 
 @Injectable({
   providedIn: 'root'
@@ -13,6 +15,7 @@ export class UserInfoService {
     
     
     token = JSON.parse(localStorage.getItem('usrCompObj') || '{}')?.token;
+    
     
     customHeader = {
         headers: new HttpHeaders().set(
@@ -55,5 +58,11 @@ export class UserInfoService {
     }
     getUserProfileImage(){
         return this.httpClient.get("https://auth.alore.io:9090/user/getUserImage",this.customHeader )
+      }
+
+      getUserList(payload: UserDetails[]) {
+        return this.httpClient.post(
+          environment.coreBackendUrl + '/user/getUserList',  payload
+        );
       }
 }

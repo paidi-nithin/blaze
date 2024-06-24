@@ -1,0 +1,118 @@
+<div class="scrap-base-container">
+    <div class="top-header">
+        <div class="header">
+            <h1 class="base-heading">LinkedIn Company Scraper</h1>
+            <app-breadcrumb [data]="breadcrumbData"></app-breadcrumb>
+        </div>
+
+        <button class="alt_Button_Blue_With_Icon_Left" (click)="gotoScrapBase()">List of scrapers</button>
+
+    </div>
+    <div class="data-base-holder" *ngIf="!emptyJob" >
+        <div class="data-container" *ngFor="let scrapper of dashboardData"
+            (click)="navigetToScraperdetailsPage(scrapper.jobId,scrapper.step)">
+            <div class="outer-container">
+                <div class="upper-section" [ngStyle]="{'background-color': scrapper.color}">
+                    <button class="three-dots" [matMenuTriggerFor]="moreOption" (click)="$event.stopPropagation()">
+                        <img src="../../../assets/icons/three-dots.svg" />
+                    </button>
+                    <mat-menu class="moreOption" #moreOption="matMenu">
+
+                        <button style="margin: 0px 0px 4px 0px;"  (click)="navigetToScraperdetailsPage(scrapper.jobId,scrapper.step)">
+                            <img src="../../../assets/mat-icons/mat-edit-icon.svg" />
+                            <span>Set up</span>
+                        </button>
+                        <button style="margin: 0px 0px 4px 0px;"
+                            (click)="RenameScrapper(scrapper.jobId,scrapper.jobTitle)">
+                            <img src="../../../assets/mat-icons/mat-rename-icon.svg" />
+                            <span>Rename</span>
+                        </button>
+                        <button style="margin: 0px 0px 4px 0px;" (click)="DeleteScrapper(scrapper.jobId)">
+                            <img src="../../../assets/mat-icons/mat-delete-icon.svg" />
+                            <span>Delete</span>
+                        </button>
+                    </mat-menu>
+
+                    <div [ngStyle]="{'background-color': scrapper.color}" class="emoji-container">
+
+
+                        <ngx-emoji input [size]="50" [emoji]=scrapper.emoji [set]="'google'"
+                            style="margin-top: 9px; margin-left: 3px;">
+                        </ngx-emoji>
+                    </div>
+
+                </div>
+                <div class="lower-section">
+                    <div class="first-row">
+                        <h3 class="scraper-title">{{scrapper.jobTitle}}</h3>
+                        <div  [ngClass]="getClassForJobStatus(scrapper.jobStatus)">
+                            <span>{{scrapper.jobStatus}}</span>
+
+                        </div>
+
+
+
+                    </div>
+                    <div class="first-row">
+                        <h3 class="scraper-title-sub">Created Date</h3>
+                        <div>
+                            <span class="sub-description">{{formatDate(scrapper.createDate)}}</span>
+
+                        </div>
+
+
+
+                    </div>
+                    <div class="first-row">
+                        <h3 class="scraper-title-sub">Launching Status</h3>
+                        <div>
+                            <span class="sub-description">Launched Manually</span>
+
+                        </div>
+
+
+
+                    </div>
+                    <div class="first-row">
+                        <h3 class="scraper-title-sub">Automatic Launches</h3>
+                        <div>
+                            <form class="toggle-button" (click)="$event.stopPropagation()">
+                                <label class="toggle_Primary_Medium_Label media-mt-30 medail-label-30">
+                                    <input type="checkbox" class="toggle_Primary_Medium_Input" />
+                                    <span class="toggle_Primary_Medium_Inner round"></span>
+                                </label>
+
+                            </form>
+
+                        </div>
+
+
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+        <div *ngIf="dashboardLoader" class = "loading-items">
+            <div *ngFor="let item of [1, 2, 3, 4, 5,6,7]" class="dash-skeleton-board-box skeleton-box">
+            </div>
+
+        </div>
+        
+        
+
+    </div>
+    <div class = "empty-screen under-development-container" *ngIf="emptyJob">
+        <img src = "../../../assets/empty-states-imgaes/emptyStateIlustration.svg"/>
+        <p class = "empty-message">You haven’t added any scrapers</p>
+    </div>
+
+
+
+
+
+
+</div>

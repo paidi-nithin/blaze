@@ -1,59 +1,262 @@
-.dashboard-card-header{
+.dashboard-card-header {
     display: flex;
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
 }
-.top-header{
+
+.top-header {
     margin-bottom: 20px;
-}
-.dashboard-data{
     display: flex;
-    flex-direction: column;
-    gap: 14px;
-    border-radius: 10px;
-    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
-    padding: 22px;
-    font-family: 'Inter';
-    margin-bottom: 18px;
-    cursor: pointer;
+
+    justify-content: space-between;
+
+    @media (min-width:1367px) {
+        margin-top: 14px;
+        margin-bottom: 6px;
+
+
+    }
+
+    @media screen and (max-width:1366px) {
+        margin-top: 5px;
+        
+    }
+}
+
+
+
+
+
+.Incomplete-setup {
+    border: 1px solid #fa7f33;
+    box-sizing: border-box;
+    border-radius: 7px;
+    width: 82px;
+    height: 34px;
+    background: #fa7f331a;
+    height: 23px;
+    border-radius: 5px;
+    color: #fa7f33;
+    width: fit-content;
+    padding: 0px;
+    font-size: 11px;
+    padding-right: 6px;
+    padding-left: 6px;
 }
 .success-status{
-    height: 19px !important;
-    border-radius: 5px !important;
+    border: 1px solid #24ca49;
+    box-sizing: border-box;
+    border-radius: 7px;
+    width: 82px;
+    height: 34px;
+    height: 23px;
+    border-radius: 5px;
     color: #1bd2a4;
     background: #24ca491a;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid #24ca49;
-    padding: 6px;
+    width: fit-content;
+    padding: 0px;
+    font-size: 11px;
+    padding-right: 6px;
+    padding-left: 6px;
+
 }
 .error-status{
-    height: 19px !important;
-    border-radius: 5px !important;
+    border: 1px solid #F01875;
+    box-sizing: border-box;
+    border-radius: 7px;
+    width: 82px;
+    height: 34px;
+    height: 23px;
+    border-radius: 5px;
     color: #F01875;
     background: rgba(240, 24, 117, 0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid #F01875;
-    padding: 6px;
-    width: 57.6px;
+    width: fit-content;
+    padding: 0px;
+    font-size: 11px;
+    padding-right: 6px;
+    padding-left: 6px;
+    
 
 }
-.description-container{
+
+
+.toggle-button {
+    display: flex;
+    gap: 10px;
+    
+}
+
+.status-section {
+    display: flex;
+    gap: 10px;
+}
+.base-heading{
+    font-family: "Inter" !important;
+    font-size: 26px !important;
+    font-weight: 600 !important;
+    line-height: 31.47px !important;
+    text-align: left !important;
+    margin-top: 5px;
+}
+
+.data-base-holder {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 12px;
+    row-gap: 100px;
+    // overflow-y: auto;
+    max-height: 80vh;
+    @media screen and (max-width:1367px) {
+        margin-top: 31px;
+        row-gap: 20px !important;
+        
+    }
+
+    .data-container {
+        border: 1px solid #1818181a;
+        border-radius: 10px;
+        cursor: pointer;
+        width: 250px;
+        height: 265px;
+
+        @media screen and (max-width:1366px) {
+            width: 235px;
+        }
+
+        &:hover {
+            border: 1px solid var(--alore-main-blue);
+        }
+
+        .outer-container {
+            height: 100%;
+        }
+
+        .upper-section {
+            display: flex;
+            flex-direction: column;
+
+            border-radius: 10px 10px 0 0;
+            height: 50%;
+
+            .emoji-container {
+                display: flex;
+                flex-direction: row;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .three-dots {
+                align-self: flex-end;
+                background-color: transparent;
+                margin: 9px 11px 0px 0px;
+                padding: 4px;
+            }
+        }
+
+        .lower-section {
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .first-row {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            align-items: center;
+            .scraper-title-sub{
+                font-size: 10px;
+                color: #181818;
+                font-weight: bold;
+            }
+            .sub-description{
+                font-size: 10px;
+                color: #18181880;
+            }
+
+            .scraper-title {
+                overflow: hidden;
+                white-space: nowrap;
+                text-overflow: ellipsis;
+                width: 96px;
+                display: inline-block;
+                vertical-align: middle;
+                font-size: 14px;
+                font-weight: bold;
+                unicode-bidi: isolate;
+                @media screen and (max-width:1366px) {
+                    font-size: 12px;
+                    
+                }
+            }
+
+        }
+
+    }
+
+}
+
+.data-base-holder::-webkit-scrollbar {
+    width: 5px;
+    padding-left: 10px;
+    border-radius: 50px;
+    background-color: #acacac;
+}
+.data-base-holder::-webkit-scrollbar-thumb {
+  padding-left: 10px;
+  background-color: #334bfa;
+}
+.data-base-holder::-webkit-scrollbar-track {
+  border-radius: 50px;
+  padding-left: 10px;
+  background-color: #e4e4e4;
+}
+.data-base-holder::-webkit-scrollbar-track {
+  border-radius: 50px;
+  padding-left: 10px;
+  background-color: #e4e4e4;
+}
+.dash-skeleton-board-box{
+    border-radius: 10px;
+    cursor: pointer;
+    width: 250px;
+    height: 265px;
+    @media screen and (max-width: 1366px) {
+        
+            width: 235px;
+        
+    }
+
+}
+.loading-items{
+    display: flex;
+    gap: 17px;
+    flex-wrap: wrap;
+}
+.empty-screen{
     display: flex;
     flex-direction: column;
-    gap: 3px;
-}
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    img{
+        width: 400px;
+        height: 400px;
+    }
 
-.toggle-button{
-    display: flex;
-    gap: 10px;
-    margin-top: 12px;
-}
-.status-section{
-    display: flex;
-    gap: 10px;
+    .empty-message{
+        color: #fa336f;
+        font-family: "Inter";
+        font-style: normal;
+        margin-left: -19px !important;
+        font-weight: 600;
+        font-size: 16px;
+        line-height: 130%;
+        text-align: center;
+    }
+
 }

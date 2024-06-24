@@ -4606,16 +4606,17 @@
 .medium_Primary_TooltipText::before {
   content: "";
   position: absolute;
-  left: 50%;
-  top: 99%;
+  left: 76%;
+    top: -15px;
   transform: translateX(-500%);
+  transform: rotate(181deg);
   border: 8px solid;
   border-color: #334bfa #0000 #0000 #0000;
 }
 
 .medium_Primary_Tooltip:hover .medium_Primary_TooltipText {
-  left: 0;
-  top: 0;
+  left: -129px;
+  top: 105px;
   transform: translateY(-100%);
   visibility: visible;
   opacity: 1;
@@ -4779,16 +4780,17 @@
 .medium_Alert_TooltipText::before {
   content: "";
   position: absolute;
-  left: 50%;
-  top: 99%;
-  transform: translateX(-500%);
+  left: 77%;
+  top: -15px;
+  transform: translate(-507%);
+  transform: rotate(181deg);
   border: 8px solid;
   border-color: #fa336f #0000 #0000 #0000;
 }
 
 .medium_Alert_Tooltip:hover .medium_Alert_TooltipText {
-  left: 0;
-  top: 0;
+  left: -129px;
+  top: 106px;
   transform: translateY(-100%);
   visibility: visible;
   opacity: 1;
@@ -13167,14 +13169,50 @@ input[type=number] {
   background-color: white;
   border: none;
   border-radius: 4px;
+  width: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
 
 }
 .three-dots:active{
   background-color: var(--alore-main-blue) !important;
 }
-.save_button:active{
-  background-color: var(--alore-main-blue) !important;
+
+.save_button:hover {
+  background-color: var(--alore-light-blue) !important;
+
 }
-.delete_discard:active{
+
+.save_button:active {
+  background-color: var(--alore-main-blue) !important;
+  svg{
+      fill: #ffffff;
+  }
+
+}
+
+.delete_discard:hover {
+  background-color: rgba(240, 24, 117, 0.2) !important;
+  
+
+}
+
+.delete_discard:active {
   background-color: #F01875 !important;
+  svg{
+      fill: #ffffff;
+  }
+
+}
+.mat-error-msg{
+    color: #FA336F;
+    font-family: "Inter";
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 15.68px;
+    letter-spacing: 0.02em;
+    text-align: left;
+    margin-top: 4px;
 }

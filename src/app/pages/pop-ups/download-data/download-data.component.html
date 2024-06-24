@@ -18,12 +18,12 @@
     </div>
     <div class="alternateText ">
         <div class="download- files-outer-container">
-            <div class="excelformat format-containre">
+            <div class="excelformat format-containre" (click)="downloadExcel()">
                 <div class="dscritpion">
                     <img src =" ../../../../../../assets/icons/excel-icon.svg"/>
-                    <div style="height: 53px;">
-                        <h2 style="margin: 0px;">Result.xlsx</h2>
-                        <p>24MB</p>
+                    <div style="height: 53px; margin-top: 10px;">
+                        <h2 style="margin-top: 5px;">Result.xlsx</h2>
+                        <!-- <p>24MB</p> -->
                     </div>
 
                 </div>
@@ -36,13 +36,13 @@
 
             </div>
             <br>
-            <div class="csvformat format-containre">
-                <div class="dscritpion" style="gap: 1px;">
+            <div class="csvformat format-containre" (click)="downloadCsv()">
+                <div class="dscritpion" style="gap: 1px;" >
                     <img src =" ../../../../../../assets/icons/CSV File Format.svg" class ="csv-image"/>
                     
-                    <div style="height: 53px;">
-                        <h2 style="margin: 0px;">Result.csv</h2>
-                        <p>24MB</p>
+                    <div style="height: 53px; margin-top: 10px;">
+                        <h2 style="margin-top: 5px;">Result.csv</h2>
+                        <!-- <p>24MB</p> -->
                     </div>
 
                 </div>

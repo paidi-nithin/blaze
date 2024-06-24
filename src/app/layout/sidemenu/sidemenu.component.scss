@@ -15,7 +15,7 @@
       
   
       .burger_Icon {
-        margin-top: 20px;
+        margin-top: 27px;
         width: 28px;
         height: 28px;
         background-color: #FFF;
@@ -224,3 +224,39 @@
 
     }
     
+    // tootl tips
+    .medium_Primary_Tooltip:hover .medium_Primary_TooltipText {
+      left: -4px;
+    top: -7px;
+    transform: translateY(-100%);
+    visibility: visible;
+    opacity: 1;
+    width: 53px;
+    min-height: 24px;
+    border-radius: 10px;
+  }
+  .medium_Primary_TooltipText::before {
+    content: "";
+    position: absolute;
+    left: 21%;
+    top: 38px;
+    transform: translateX(-500%);
+    transform: rotate(361deg);
+    border: 8px solid;
+    border-color: #334bfa #0000 #0000 #0000;
+}
+.footer{
+  .medium_Primary_TooltipText::before {
+    
+    top: 40px;
+    left: 34px;
+    
+}
+.medium_Primary_TooltipText{
+  left: -3px !important;
+  top: -1px !important;
+  
+}
+  
+
+}

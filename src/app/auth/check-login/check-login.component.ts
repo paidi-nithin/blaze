@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { UserCompObj } from 'src/app/model/user-comp-obj';
+import { UserCompObj, userLocal } from 'src/app/model/user-comp-obj';
 import { AuthService } from 'src/app/service/auth.service';
+import { environment } from 'src/environments/environment';
 
 @Component({
   selector: 'app-check-login',
@@ -9,7 +10,7 @@ import { AuthService } from 'src/app/service/auth.service';
   styleUrls: ['./check-login.component.scss']
 })
 export class CheckLoginComponent implements OnInit {
-
+  userlist: any[] = [];
 
   constructor(
     private router: Router,
@@ -33,6 +34,12 @@ export class CheckLoginComponent implements OnInit {
   }
 
   verifyUser(token:any){
+    if (localStorage.getItem("userAccountLists")) {
+      this.userlist = JSON.parse(localStorage.getItem("userAccountLists")!);
+      this.userlist = [...new Set(this.userlist)];
+    } else {
+      this.userlist = [];
+    }
     this.authService.validateUser(token).subscribe((resp:any) =>{
       if (resp.object.userId && resp.object.companyId) {
         const usrCompObj: UserCompObj = {
@@ -40,14 +47,47 @@ export class CheckLoginComponent implements OnInit {
           userId: resp.object.userId,
           token: token
         }
+        const userCompTemp: userLocal = {
+          companyId: resp.object.companyId,
+          userId: resp.object.userId,
+          token: token
+        }
+
+        if (this.userlist.length == 0) {
+          this.userlist.push(userCompTemp); 
+          this.userlist = [...new Set(this.userlist)];
+        } else {
+          this.userlist.forEach((obj: any) => {
+            if (obj.userId == userCompTemp.userId) {
+              this.userlist = [...new Set(this.userlist)];
+            } else {
+              this.userlist.push(userCompTemp);
+              // this.userlist = [...new Set(this.userlist)];
+              this.userlist = [...new Set(this.userlist)];
+         
+            }
+          });
+        }
+        this.setUserList();
+        let userList = localStorage.getItem('userAccountLists') ? JSON.parse(localStorage.getItem('userAccountLists') || '') : '';
         localStorage.setItem('usrCompObj', JSON.stringify(usrCompObj));
         this.router.navigateByUrl('');
+      }
+      else {
+        this.redirectToLogin('User not verified')
       }
       
     })
 
 
 
+  }
+  setUserList(){
+    localStorage.setItem('userAccountLists', JSON.stringify(this.userlist));
+  }
+  redirectToLogin(message: string) {
+    localStorage.removeItem('usrCompObj');
+    this.router.navigateByUrl(environment.loginPageUrl);
   }
   
 

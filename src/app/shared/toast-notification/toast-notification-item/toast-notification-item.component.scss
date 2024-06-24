@@ -21,8 +21,12 @@
 
             &:hover,
             &:active {
-                color: #1BD2A4;
+                color: #1BD2A4 !important;
                 background-color: #ffffff;
+                mat-icon{
+                    color: #1BD2A4 !important;
+
+                }
             }
         }
     }
@@ -34,8 +38,15 @@
 
             &:hover,
             &:active {
+               
                 color: #FA7F33;
                 background-color: #ffffff;
+                mat-icon{
+                    border-radius: 40%;
+                    color: #FA7F33 !important;
+                    background-color: #ffffff;
+
+                }
             }
         }
     }
@@ -49,6 +60,13 @@
             &:active {
                 color: #FA336F;
                 background-color: #ffffff;
+                
+                mat-icon{
+                    border-radius: 40%;
+                    color: #FA336F !important;
+                    background-color: #ffffff;
+
+                }
             }
         }
     }
@@ -62,6 +80,12 @@
             &:active {
                 color: #334BFA;
                 background-color: #ffffff;
+                border-radius: 40%;
+                mat-icon{
+                    border-radius: 40%;
+                    color: #334BFA !important;
+
+                }
             }
         }
     }
@@ -102,7 +126,7 @@
     .close-icon {
         color: #ffffff;
         display: flex;
-        align-items: end;
+        align-items: flex-end;
         cursor: pointer;
         font-size: 18px;
         border-radius: 20px;
@@ -113,6 +137,7 @@
 
         mat-icon {
             line-height: 17px;
+            color: white !important;
         }
     }
 }

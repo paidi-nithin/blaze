@@ -4,19 +4,19 @@
     margin-top: 20px;
 
     .Selection-buttons {
-        width: 49%;
-        margin: 20px 20px 20px 0px;
+        width: 50%;
         height: 55px;
     }
 
     form {
         h5 {
-            font-weight: 550;
-            font-size: 14px;
-            line-height: 112%;
-            letter-spacing: 0.02em;
-            color: #181818;
-            margin-bottom: 8px;
+          font-weight: 550;
+          font-size: 14px;
+          line-height: 112%;
+          letter-spacing: 0.02em;
+          color: #181818;
+          margin-bottom: 8px;
+          font-family: "Inter";
         }
     }
 
@@ -24,18 +24,33 @@
         background: #ffffff;
         border: 1px solid rgba(24, 24, 24, .4);
         border-radius: 5px;
-        height: 56px;
-        width: 93% !important;
+        height: 53px;
+        
         display: flex !important;
         align-items: center;
         padding-left: 16px;
         padding-right: 16px;
+
+        width: 96.5%;
+
+        @media screen and (min-width:1400px) {
+            width: 96.5%;
+            
+        }
+        @media screen and (min-width:1660px) {
+            width: 97.5%;
+            
+        }
+        @media screen and (min-width:1900px) {
+            width: 97.8%;
+            
+        }
     }
 
     .timeZoneDropDown:hover {
         border: 1px solid var(--alore-main-blue);
         height: 54px;
-        width: 93% !important;
+        // width: 93% !important;
         padding-left: 15px !important;
         padding-right: 15px !important;
     }
@@ -66,8 +81,14 @@
     gap: 13px;
 }
 .text-label{
-    font-size: 16px;
-    font-family: "Inter";
+  font-family: Inter;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 16.8px;
+  text-align: left;
+  color: #181818;
+
+  
 }
 .date-time-picker{
     margin-top: 20px;
@@ -88,13 +109,11 @@
         max-width: fit-content !important;
         overflow: hidden !important;
         overflow: auto;
-        border: 1px solid var(--alore-main-blue);
+        // border: 1px solid var(--alore-main-blue);
         border-radius: 9px;
-        padding: 10px;
+        // padding: 10px;
     }
-    .mat-mdc-text-field-wrapper {
-      width: 99% !important;
-  }
+    
     
     
 
@@ -145,176 +164,7 @@
     height: 100%;
     flex-direction: column;
   
-    .calendar-wrapper {
-      //   width: 255.21px;
-  
-      ::ng-deep {
-        mat-month-view {
-          .mat-calendar-body-selected {
-            background-color: #fa7f33;
-            border-radius: 8px;
-            height: 40px;
-            width: 36px;
-            top: 0px;
-            color: white !important;
-  
-          }
-  
-          .mat-calendar-body-today {
-           
-          }
-  
-          .mat-calendar-body-cell-content {
-            letter-spacing: 0.02em;
-            color: #181818;
-            font-weight: 500;
-            font-size: 14px;
-            line-height: 112%;
-          }
-  
-          .mat-calendar-body-cell {
-    
-            &:hover:not(.mat-calendar-body-range-start):not(.mat-calendar-body-range-end) {
-              .mat-calendar-body-cell-content {
-                background-color: rgba(250, 127, 51, 0.4);
-              
-                border-radius: 8px;
-                color: #181818;
-              }
-            }
-          }
-  
-          .mat-calendar-body-in-preview:not(.mat-calendar-body-preview-start) {
-            background-color: rgba(250, 127, 51, 0.4);
-            width: 100% !important;
-            height: 80% !important;
-            .mat-calendar-body-preview-start {
-              height: 100% !important;
-              top: 0% !important;
-            }
-            .mat-calendar-body-preview-end {
-              height: 100% !important;
-              top: 0% !important;
-              background-color: rgba(250, 127, 51, 0.4) !important;
-            }
-  
-            .mat-calendar-body-cell-preview {
-              border: none;
-            }
-          }
-  
-          .mat-calendar-body-in-range {
-            .mat-calendar-body-cell-preview {
-              background-color: rgba(250, 127, 51, 0.4);
-              width: 100% !important;
-              height: 70% !important;
-              // &::before{
-              //     width: 74% !important;
-              // }
-            }
-            &::before {
-              background-color: transparent;
-              // width: 74% !important;
-            }
-          }
-  
-          .mat-calendar-body-range-start,
-          .mat-calendar-body-range-end {
-            width: 10px;
-  
-            .mat-calendar-body-cell-content {
-              width: 36px;
-              background: #fa7f33;
-              // box-shadow: inset 0px 4px 4px rgba(0, 0, 0, 0.25);
-              color: white;
-            }
-            .mat-calendar-body-cell-preview {
-              width: 10px;
-            }
-          }
-  
-          .mat-calendar-body-range-start {
-            .mat-calendar-body-cell-preview {
-              margin-left: 10px;
-            }
-          }
-          .mat-calendar-body-range-end {
-            .mat-calendar-body-cell-preview {
-              margin-right: 10px;
-            }
-          }
-        }
-  
-        .mat-calendar-controls {
-          justify-content: space-between;
-          position: relative;
-          border-bottom: 1px solid #18181833;
-          padding-bottom: 16px;
-          margin-bottom: 16px;
-  
-          .mat-calendar-spacer {
-            display: none;
-          }
-  
-          .mat-calendar-period-button {
-            position: absolute;
-            width: 250px;
-            left: 14px;
-  
-            .mat-button-wrapper {
-              font-style: normal;
-              font-weight: 700;
-              font-size: 18px;
-              // line-height: 135%;
-            }
-  
-            &:hover {
-              background-color: transparent;
-  
-              .mat-button-focus-overlay {
-                display: none;
-              }
-              .mat-ripple {
-                display: none;
-              }
-            }
-          }
-  
-          .mat-calendar-previous-button {
-            // border: 1px solid var(--alore-main-blue);
-            // color: var(--alore-main-blue);
-             background-image: url('../../../assets/lefttArrowCal.svg');
-            background-color: white;
-            background-repeat: no-repeat;
-  
-            // &:hover {
-            //   background-image: url("../../../assets/icon/menu_Collapse_Button_Hover.svg");
-            // }
-            // &:active {
-            //   background-image: url("../../../assets/icon/menu_Collapse_Button_Pressed.svg");
-              
-            // }
-            &::after {
-              display: none;
-            }
-          }
-          .mat-calendar-next-button {
-               background-image: url('../../../assets/rightArrowCal.svg');
-            background-color: white;
-            background-repeat: no-repeat;
-           
-           
-            &::after {
-              display: none;
-            }
-          }
-        }
-        .mat-calendar-header {
-          //   border-bottom: 2px dashed rgba(24, 24, 24, 0.2);
-          padding: 0px;
-        }
-      }
-    }
+   
   
     .action-button {
       display: flex;
@@ -381,9 +231,7 @@
   //     }
   // }
   
-  ::ng-deep .mat-calendar-body-cell-content {
-    left: 0%;
-  }
+  
   
   ::ng-deep .mat-calendar-content {
     padding: 0;
@@ -580,7 +428,7 @@ button.active-btn:active{
 
 @media screen and (max-width:2000px){
   .Selection-buttons {
-    width: 47% !important;
+    width: 50% !important;
   }
 }
 ::ng-deep{
@@ -600,6 +448,11 @@ button.active-btn:active{
   align-items: center;
   justify-content: center;
   background-color: white;
+  @media only screen and (max-width: 1366px) {
+
+    height: 45px;
+    width: 45px;
+}
   
 
 }
@@ -611,7 +464,12 @@ button.active-btn:active{
 .action-buttons{
   display: flex;
   justify-content: space-between;
-  gap: 10px;
+  gap: 20px;
+
+  @media screen and (max-width:1000px) {
+    width: 100%;
+    
+  }
 
   
 }
@@ -620,5 +478,149 @@ button.active-btn:active{
   flex-direction: row;
   justify-content: space-between;
   flex-wrap: wrap;
-  width: 99%;
+  margin-top: 6px;
+    @media screen and (min-width:1367px) {
+        margin-top: 16px;
+        
+    }
+  // width: 99%;
+}
+.buttons-section{
+  display: flex;
+  flex-direction: column;
+ 
+  margin-top: 20px;
+  margin-bottom: 20px;
+  // width: 99%;
+}
+.search-user{
+  max-width: 4863px;
+}
+@media screen and (max-width:1400px) {
+ 
+
+  .medium_Alert_TooltipText {
+      min-height: 20px;
+      top: 88px !important;
+  }
+
+  .medium_Primary_TooltipText {
+      min-height: 20px;
+      top: 88px !important;
+  }
+  h2 {
+    font-family: 'Inter';
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 31.47px;
+    text-align: left;
+    margin-top: 27px;
+    margin-bottom: 5.5px;
+
+}
+
+
+ 
+ 
+}
+.medium_Primary_TooltipText::before {
+  content: "";
+  position: absolute;
+  left: 76%;
+  top: -14px;
+  transform: translateX(-500%);
+  transform: rotate(181deg);
+  border: 8px solid;
+  border-color: #334bfa #0000 #0000 #0000;
+}
+
+
+
+
+@media screen and (min-width:1401px) {
+  // .search-user {
+  //     width: 99%;
+  // }
+
+  h2 {
+      font-family: 'Inter';
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 31.47px;
+      text-align: left;
+
+  }
+
+
+}
+
+// mat-radio buttons
+
+::ng-deep .mdc-radio__inner-circle::before {
+  transform: scale(0.5) !important;
+  opacity: 1 !important;
+  transition: transform ease 280ms, background-color ease 280ms !important;
+}
+
+
+.radio_Medium_button{
+  display: inline-block;
+  -webkit-tap-highlight-color: transparent;
+  outline: 0;
+  cursor: pointer !important;
+    
+
+}
+
+
+
+::ng-deep.mat-mdc-radio-button .mdc-radio .mdc-radio__native-control:enabled:checked+.mdc-radio__background .mdc-radio__outer-circle {
+  box-sizing: border-box !important;
+  display: block !important;
+  height: 20px !important;
+  left: 0 !important;
+  position: absolute !important;
+  top: 0 !important;
+  transition: border-color ease 280ms !important;
+  width: 20px !important;
+  border-color: #334bfa !important;
+  border-width: 5px !important;
+  border-style: solid !important;
+  border-radius: 50% !important;
+}
+
+
+::ng-deep.mat-mdc-radio-button .mdc-radio .mdc-radio__native-control:enabled+.mdc-radio__background .mdc-radio__inner-circle {
+  border-color: white !important;
+}
+.sub-text{
+  font-family: "Inter";
+    border-radius: 8px;
+   
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 132%;
+    letter-spacing: 0.01em;
+    color: #181818;
+    @media screen  and (max-width:1370px) {
+      font-size: 14px;
+
+      
+    }
+}
+
+.skeleton-button{
+  width: 50%;
+  height: 50px;
+  border-radius: 5px;
+}
+.launch-options{
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  .heading{
+    height: 17px;
+    width: 500px;
+  }
 }

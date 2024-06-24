@@ -9,6 +9,7 @@ import { LaunchSettingsComponent } from './launch-settings/launch-settings.compo
 import { LaunchingPageComponent } from './launching-page/launching-page.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import { ConnectToLinkedInComponent } from './connect-to-linked-in/connect-to-linked-in.component';
+import { CompanyScraperComponent } from './company-scraper/company-scraper.component';
 
 
 
@@ -19,7 +20,13 @@ const routes: Routes = [
     children: [
       {
         path: '',
-        component: ScrapperBaseComponent ,
+        // component: ScrapperBaseComponent ,
+        component:DashboardComponent
+      },
+      {
+        path:'linkedin-company-scraper',
+        component:CompanyScraperComponent
+
       },
       {
         path:"scrapper-setup/:id",
@@ -43,12 +50,13 @@ const routes: Routes = [
         component: ProfileComponent
       },
       {
-        path:'launchingSection',
+        path:'launching-section/:id',
         component: LaunchingPageComponent
       },
       {
-        path:'dashboard',
-        component: DashboardComponent
+        path:'scrapbase',
+        component:ScrapperBaseComponent
+        // component: DashboardComponent
       },
       
       

@@ -12,13 +12,14 @@ export class AuthService {
     private customHttpClient: HttpClient
   ) { }
 
-  validateUser(token : string): Observable<any> {
-    const customHeader = {
-      headers: new HttpHeaders().set('Authorization', 'Bearer ' + token),
-    };
+  validateUser(token: string): Observable<any> {
+    const headers = new HttpHeaders()
+      .set('Authorization', 'Bearer ' + token)
+      .set('X-Skip-Interceptor', 'true'); // Add the custom header
+
     return this.customHttpClient.get(
-      environment.coreBackendUrl + `/user/validate`,
-      customHeader
+      environment.coreBackendUrl + '/user/validate',
+      { headers }
     );
   }
 }

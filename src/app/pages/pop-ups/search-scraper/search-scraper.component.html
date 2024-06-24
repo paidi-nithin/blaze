@@ -1,0 +1,72 @@
+<div class="search-scraper-container">
+
+    <div class="header">
+      <div class="icon_Inside_Header">
+        <img src="../../../../assets/icons/setting_Icon_Popup_Modal.svg" />
+      </div>
+      <div class="desc">
+        <h3>
+          <span>
+            Search
+          </span>
+  
+        </h3>
+        <p>
+          Search by a scraper name 
+        </p>
+  
+      </div>
+      <div class="close_Button_Div">
+        <button (click)="dialogRef.close()" class="alore_blue_Close_Button">
+          <img src="../../../../assets/icons/alore_Blue_Close.svg" alt="" />
+        </button>
+      </div>
+    </div>
+  
+    <section class="search-field">
+      <button 
+      ngClass="remove-border-search-input"
+      class="text_Input_Extra_Small">
+        <input  type="search" placeholder="Search by a scraper name" id="input-field"
+          (click)="$event.stopPropagation()"  />
+        <img src="../../../../assets/icons/search_icon.svg" alt="" />
+  
+        <!-- <span  >
+              <img (click)="clearSearchResult($event); $event.stopPropagation()" src="../assets/alore_Blue_Close.svg" alt="" />
+          </span> -->
+      </button>
+     
+    </section>
+    <section class="scraper-list-container scroll-vertical">
+
+        <div class="empty-msg">
+          <img src="../../../../assets/empty-states-imgaes/shared-empty.svg" alt="">
+          
+           
+          <span  style="color: #fa336f; font-family: 'Inter'; margin-top: 6px;">
+            Please enter more than 3 characters for search
+          </span>
+        
+        </div>
+    
+        <!-- <section class="spinner-loader">
+          <div
+          *ngIf="loader == true" 
+          class="spinner"></div>
+        </section> -->
+      
+    
+        
+    
+      </section>
+  
+  
+    
+  
+    
+  
+  </div>
+  
+  
+  
+  

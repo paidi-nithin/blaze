@@ -4,6 +4,9 @@
 @import "node_modules/@angular/material/theming";
 @import "~ag-grid-community/styles//ag-grid.css";
 @import "~ag-grid-community/styles//ag-theme-alpine.css";
+@import 'node_modules/@ctrl/ngx-emoji-mart/picker';
+
+
 
 :root {
   font-family: 'Inter', sans-serif;
@@ -372,6 +375,14 @@ h1{
 }
 h2{
   font-family: "Inter";
+  display: block;
+  font-size: 1.5em;
+  margin-block-start: 0.83em;
+  margin-block-end: 0.83em;
+  margin-inline-start: 0px;
+  margin-inline-end: 0px;
+  font-weight: bold;
+  unicode-bidi: isolate;
 }
 p{
   font-family: 'Inter';
@@ -397,22 +408,31 @@ p{
   border-radius: 8px !important;
   color: blue !important;
 }
+.mat-mdc-option:active:not(.mdc-list-item--disabled) {
+  background-color:var(--alore-main-blue) !important;
+  border-radius: 8px !important;
+  color: white !important;
+}
 .mat-mdc-option{
   margin: 5px 5px 5px 5px;
 }
 .cdk-overlay-pane{
-  left: 373px !important;
-  margin-top: 17px;
+  // left: 343px !important;
+  // left: 25% !important;
+  margin-top: 14px;
 
 }
 @media screen  and (min-width:1367px) {
   .cdk-overlay-pane{
-    left: 363px !important;
-    margin-top: 17px;
+    // left: 345px !important;
+    // left: 25% !important;
+    margin-top: 16px;
   
   }
   
 }
+
+
 
 // for three dot options start
 .moreOption {
@@ -456,7 +476,7 @@ p{
 }
 .moreOption .mat-mdc-menu-content button:active {
   background-color: #334bfa;
-  color: white;
+  color: white !important;
   box-shadow: inset 0px 4px 4px rgba(0, 23, 187, 0.25);
 }
 // for three dot options end
@@ -465,20 +485,119 @@ p{
 
 .mat-mdc-select-panel {
   border: 2px solid var(--alore-main-blue);
-  border-radius: 10px !important;
+  border-radius: 5px !important;
   box-shadow: 0 8px 12px #00000014, 0 4px 48px #00000014;
   margin-top: 2px;
-  margin-left: -1px;
+  margin-left: -16px;
   padding: 10px 0 !important;
+  scrollbar-color: var(--alore-main-blue) #e4e4e4;
+  scrollbar-width: thin;
+}
+.mdc-notched-outline__leading{
+  border-radius: 10px 0px 0px 10px;
+
+}
+.mat-mdc-select-panel-above div.mat-mdc-select-panel {
+ 
+  margin-bottom: 15px;
 }
 // for the mat-selct panel end
 
-.mat-mdc-progress-bar {
-  
-  --mdc-linear-progress-track-color: #c2c1be !important;
-}
+
 
 //mat-icon
 .mat-icon, mat-icon.mat-primary, mat-icon.mat-accent, mat-icon.mat-warn {
-  color:#334BFA !important ;
+  color:#334BFA  ;
+}
+
+// mat-form-field
+.mdc-text-field--outlined .mdc-notched-outline .mdc-notched-outline__leading {
+  border-top-left-radius: 5px !important;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-bottom-left-radius: 5px !important;
+}
+.mdc-text-field--outlined .mdc-notched-outline .mdc-notched-outline__trailing {
+  border-top-right-radius: 5px !important;
+  border-bottom-right-radius: 5px !important;
+ 
+}
+.mat-mdc-text-field-wrapper {
+  width: 100% !important;
+  height: 52px !important;
+  @media screen and (min-width:1400px) and (max-width:1800px) {
+    width: 100% !important;
+    
+  }
+}
+.mdc-text-field--outlined.mdc-text-field--invalid:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline .mdc-notched-outline__leading, .mdc-text-field--outlined.mdc-text-field--invalid:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline .mdc-notched-outline__notch, .mdc-text-field--outlined.mdc-text-field--invalid:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline .mdc-notched-outline__trailing {
+  border-color:#FA336F !important;
+  
+}
+
+.mdc-text-field--outlined.mdc-text-field--invalid:not(.mdc-text-field--disabled) .mdc-notched-outline__leading, .mdc-text-field--outlined.mdc-text-field--invalid:not(.mdc-text-field--disabled) .mdc-notched-outline__notch, .mdc-text-field--outlined.mdc-text-field--invalid:not(.mdc-text-field--disabled) .mdc-notched-outline__trailing{
+  border-color:#FA336F !important;
+ 
+}
+.mat-mdc-form-field-error {
+  display: block;
+  color: #FA336F;
+  font-family: "Inter";
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 15.68px;
+  letter-spacing: 0.02em;
+  text-align: left;
+  margin-top: 4px;
+}
+.mdc-text-field--outlined:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline .mdc-notched-outline__leading, .mdc-text-field--outlined:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline .mdc-notched-outline__notch, .mdc-text-field--outlined:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline .mdc-notched-outline__trailing {
+  border-color: var(--alore-main-blue) !important;
+}
+
+.mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
+  padding-top: 14px !important;
+  padding-bottom: 16px;
+}
+.mat-mdc-select-placeholder {
+  /* transition: color 400ms 133.3333333333ms cubic-bezier(0.25, 0.8, 0.25, 1); */
+  /* color: var(--mat-select-placeholder-text-color); */
+  font-family: "Inter";
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 16.24px;
+  text-align: left;
+  color: #18181866 !important;
+}.mat-mdc-select-arrow svg {
+  display: none;
+}
+
+.mat-mdc-select-arrow {
+  background-image: url('../src/assets/icons/drop-down.svg');
+  background-size: cover;
+  width: 21px !important;
+  height: 12px !important;
+  transition: transform 0.3s ease; // Smooth rotation transition
+}
+
+ mat-select[aria-expanded="true"] .mat-mdc-select-trigger .mat-mdc-select-arrow-wrapper .mat-mdc-select-arrow {
+  transform: rotate(360deg) !important; // Rotates the arrow
+  background-image: url('../src/assets/icons/drop-blue-Down.svg');
+  transition: transform 0.3s ease; // Smooth rotation transition
+  
+  width: 21px !important;
+  height: 12px !important;
+}
+ mat-select[aria-expanded="true"] {
+  border: 1px solid var(--alore-main-blue);
+}
+
+// mat- progress-bar
+.mat-mdc-progress-bar{
+  --mdc-linear-progress-track-color: rgba(24, 24, 24, 0.1);
+}
+// mat radio buttons
+mat-radio-button {
+  display: inline-block;
+  -webkit-tap-highlight-color: transparent;
+  outline: 0;
 }

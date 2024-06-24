@@ -34,11 +34,6 @@ export class ToastNotificationService {
   }
 
 
-  hardreload() {
-    
-    return this.httpClient.post(
-      `${environment.coreBackendUrl}/version/getVersionHistory` , {}
-    );
-  }
+ 
   
 }

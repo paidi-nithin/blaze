@@ -6,6 +6,7 @@ import { DateTimePickerComponent } from './date-time-picker/date-time-picker.com
 import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatDatepickerModule } from '@angular/material/datepicker';
+import { LogoutAddNewProfileComponent } from './logout-add-new-profile/logout-add-new-profile.component';
 
 let components = [
   BreadcrumbComponent
@@ -14,7 +15,8 @@ let components = [
 @NgModule({
   declarations: [
     BreadcrumbComponent,
-    DateTimePickerComponent
+    DateTimePickerComponent,
+    LogoutAddNewProfileComponent,
   ],
 
   

@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
+import { CreateScraperIntialiserComponent } from 'src/app/pages/pop-ups/create-scraper-intialiser/create-scraper-intialiser.component';
 import { CommunicationService } from 'src/app/service/communication.service';
 import { LayoutService } from 'src/app/service/layout.service';
 
@@ -10,14 +12,14 @@ import { LayoutService } from 'src/app/service/layout.service';
   styleUrls: ['./details-progress-bar.component.scss']
 })
 export class DetailsProgressBarComponent implements OnInit {
-  menuItems = [
-    { name: 'Profiles to scrape', active: true, completed: false },
-    { name: 'Connect to LinkedIn', active: false, completed: false },
+  menuItems:any = [
+    { name: 'Profiles to scrape', backgroundColor:'#334BFA33',color:'#334BFA', active: true, completed: false },
+    // { name: 'Connect to LinkedIn', active: false, completed: false },
     // { name: 'Email discovery', active: false, completed: false },
     // { name: 'Behavior', active: false, completed: false },
-    { name: 'Launch settings', active: false, completed: false },
+    { name: 'Launch settings', backgroundColor:'#20D9D233', color:'#20D9D2', active: false, completed: false },
   ];
-  width = 275;
+  width = 257;
   scrapperId:any;
   routerSegments:any;
   category:any
@@ -26,6 +28,7 @@ export class DetailsProgressBarComponent implements OnInit {
     public layoutService: LayoutService,
     private router: Router,
     private activateRoute: ActivatedRoute,
+    private dialog: MatDialog,
     private CommunicationService:CommunicationService
   ){
     
@@ -97,6 +100,22 @@ export class DetailsProgressBarComponent implements OnInit {
       menu.active = (menu.name === tab.name);
     } 
 
+  }
+
+  openNewScrapperDialog(status:any){
+    const dialog = this.dialog.open(CreateScraperIntialiserComponent, {
+
+      data:{
+        activechooseBox:status
+
+      },
+      backdropClass: 'backdrop-background',
+    });
+    dialog.afterClosed().subscribe(result =>{
+      if(result){
+        
+      }
+    })
   }
 
 }

@@ -30,9 +30,10 @@
 <!-- only for save template popup  -->
 
 <div class="actionButtons">
-  <button
+  <button (click)="deleteScraper()"
       class="primary_Normal_Button_Blue">
-          Delete
+      <div class="spinner localSpinner" *ngIf="loader"></div>
+          <span *ngIf="!loader"> Delete</span>
   </button>
   <button
       class="secondary_Normal_Button_Blue cancel-button" (click)="dialogRef.close()">

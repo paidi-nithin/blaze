@@ -1,0 +1,208 @@
+.profileContainer {
+    left: 0px;
+    height: inherit;
+  
+    .proPhotoSection {
+      height: 217px;
+      row-gap: 15px;
+      margin-top: 50px;
+  
+      .photo {
+        .uploadImageContainer {
+          padding: 0px;
+          right: -11px;
+          bottom: -5px;
+        }
+      }
+  
+      .proName {
+        margin: 0px !important;
+        width: 100% !important;
+        height: 16px !important;
+        font-family: Inter;
+        font-style: normal;
+        font-weight: 500;
+        font-size: 16px;
+        line-height: 20px;
+        margin: 15px 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #181818 !important;
+    
+      }
+      .proEmail{
+        height: 16px;
+        justify-content: center;
+        width: 100%;
+        font-style: normal;
+        font-weight: 300;
+        font-size: 14px;
+        line-height: 16px;
+        display: flex;
+        letter-spacing: .35px;
+        color: #181818;
+      }
+  
+      .secondary_Normal_Button_Blue {
+        width: 250px !important;
+        padding: 0px 15px !important;
+        height: 38px !important;
+      }
+    }
+  
+    .divider {
+      margin-top: 10px !important;
+      height: 3px !important;
+    }
+  
+    .proCardsContainer {
+      border: none !important;
+      max-height: 92px !important;
+      min-height: auto !important;
+      overflow-y: scroll;
+  
+      .proFlexContainer {
+        .proCard {
+          cursor: pointer;
+          &:hover {
+            .signoutButton {
+              background: #334bfa11 !important;
+              z-index: 9999;
+            }
+          }
+  
+          &:active {
+            background-color: #334bfa;
+  
+            .cardDetails {
+              .proCardName {
+                color: #fff !important;
+              }
+              .proCardEmail {
+                color: #fff !important;
+              }
+            }
+  
+            .signoutButton {
+              color: #fff !important;
+  
+            }
+  
+            .addNewAccountCard {
+              justify-content: flex-start;
+  
+              img {
+                margin-right: 10px;
+              }
+            }
+          }
+  
+          justify-content: flex-start !important;
+          .small_Avatar_No_Image_Not_Online {
+            width: 32px !important;
+            height: 32px !important;
+            border-radius: 12px !important;
+            margin-left: 12px;
+            margin-right: 5px;
+  
+            .small_Avatar_No_Image_Not_Online_Initial {
+              font-size: 14px !important;
+            }
+          }
+        }
+      }
+    }
+  
+    .profooter {
+      .secondary_Normal_Button_Blue {
+        width: 250px !important;
+        padding: 0px 15px !important;
+        height: 38px !important;
+        margin: 20px 0px 0px 0px !important;
+      }
+  
+      .secondary_Normal_Button_Purple {
+        width: 250px !important;
+        padding: 0px 15px !important;
+        height: 38px !important;
+      }
+  
+      .privacy {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+  
+        .privacyButton {
+          width: 113px;
+          height: 24px;
+          padding: 5px;
+          border-radius: 5px;
+  
+          &:hover {
+            background-color: #334bfa33;
+            color: #334bfa;
+          }
+          &:active {
+            background-color: #334bfa;
+            color: #fff;
+          }
+        }
+  
+        .termButton {
+          width: 113px;
+          height: 24px;
+          padding: 5px;
+          border-radius: 5px;
+  
+          &:hover {
+            background-color: #334bfa33;
+            color: #334bfa;
+          }
+          &:active {
+            background-color: #334bfa;
+            color: #fff;
+          }
+        }
+      }
+    }
+  }
+  
+  ::ng-deep .mat-dialog-container {
+    border-radius: 5px !important;
+  }
+  
+  .profooter {
+    height: 200px;
+    padding-bottom: 25px;
+  }
+  
+  .signoutButton {
+    padding: 0px;
+  }
+  .proCardName {
+    width: 100%;
+    margin: 0;
+    height: 50%;
+    display: flex;
+    align-items: center;
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 16px;
+    color: #181818;
+}
+.proCardEmail {
+  width: 100%;
+  margin: 0;
+  height: 50%;
+  display: flex;
+  align-items: center;
+  color: #18181899;
+  font-family: Inter;
+  font-style: normal;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 14px;
+}

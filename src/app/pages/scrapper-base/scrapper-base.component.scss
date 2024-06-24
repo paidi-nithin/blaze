@@ -1,57 +1,109 @@
-.scrap-base-container{
+.scrap-base-container {
     font-family: "Inter";
     
-    .scrapbasedata-container{
-        display: flex;
-        flex-wrap: wrap;
-        gap: 19px;
-        margin-top: 30px;
-        .scrap-card{
-            display: flex;
-            width: 100%;
-            flex-direction: column;
-            gap: 20px;
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
-            min-height: 230px;
-            width: 250px;
-            .heading{
-                margin-bottom: none !important;
-            }
-            .categorystatus{
-                font-family: Inter;
-                font-weight: 600;
-                font-size: 13px;
-                display: block;
-                line-height: 130%;
-                color: #18181866;
-            }
-            
-            .header-card{
-                display: flex;
-                flex-direction: row;
-                justify-content: space-between;
-
-            }
-            h1{
-                font-family: 'Inter';
-                line-height: 32px;
-                font-weight: 600;
-            }
-        }
-
-        .use-button{
-            width: 100%;
-            align-self: center;
-            font-family: "Inter";
-        }
-        
+    .base-heading {
+      font-family: 'Inter' !important;
+      font-size: 26px !important;
+      font-weight: 600 !important;
+      line-height: 31.47px !important;
+      text-align: left !important;
+      margin: 0px;
     }
-    .top-header{
-        display: flex;
-        flex-direction: row;
-        justify-content: space-between;
-        
+  
+    .header {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
     }
-}
+  
+    .scrapbasedata-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 19px;
+      margin-top: 30px;
+      
+      .scrap-card {
+        display: flex;
+        flex-direction: column;
+        cursor: pointer;
+        gap: 20px;
+        padding: 15px;
+        border-radius: 8px;
+        border: 1px solid #1818181a;
+        width: calc((100% - 38px) / 3); // Default width for three cards per row
+        box-sizing: border-box;
+  
+        &:hover {
+          border: 1px solid var(--alore-main-blue);
+        }
+  
+        .heading {
+          margin-bottom: 0px !important;
+        }
+  
+        .categorystatus {
+          font-family: Inter;
+          font-weight: 600;
+          font-size: 13px;
+          display: block;
+          line-height: 130%;
+          color: #18181866;
+        }
+  
+        .header-card {
+          display: flex;
+          flex-direction: row;
+          gap: 10px;
+          align-items: center;
+        }
+  
+        h1 {
+          font-family: 'Inter' !important;
+          font-size: 26px !important;
+          font-weight: 600 !important;
+          line-height: 31.47px !important;
+          text-align: left !important;
+        }
+      }
+  
+      .use-button {
+        width: 100%;
+        align-self: center;
+        font-family: "Inter";
+      }
+    }
+  
+    @media screen and (min-width: 1400px) {
+      .scrapbasedata-container {
+        .scrap-card {
+          width: calc((100% - 57px) / 4); // Width for four cards per row when screen width is greater than 1400px
+        }
+      }
+    }
+    @media screen and (min-width: 2000px) and (max-width:2500px) {
+        .scrapbasedata-container {
+          .scrap-card {
+            width: calc((100% - 57px) / 5); // Width for four cards per row when screen width is greater than 1400px
+          }
+          
+        }
+      }
+      @media screen and (min-width: 2500px)  {
+        .scrapbasedata-container {
+          flex-wrap: wrap;
+         
+          
+        }
+      }
+  
+    @media screen and (min-width: 1367px) {
+      .top-header {
+        margin-top: 10px;
+      }
+    }
+  }
+  .icon{
+    width: 26px;
+    height: 26px;
+  }

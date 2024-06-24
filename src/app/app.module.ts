@@ -25,6 +25,9 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
 import { DetailsProgressBarComponent } from './layout/details-progress-bar/details-progress-bar.component';
 import { HttpConfigInterceptor } from './service/interceptor/http-interceptor';
+import { PickerModule } from '@ctrl/ngx-emoji-mart';
+import { EmojiModule } from '@ctrl/ngx-emoji-mart/ngx-emoji';
+import { CategorySidebarComponent } from './layout/category-sidebar/category-sidebar.component';
 
 
 let materialModule = [
@@ -55,18 +58,29 @@ let materialModule = [
     ToastNotificationComponent,
     ToastNotificationItemComponent,
     AlertComponent,
-    DetailsProgressBarComponent
+    DetailsProgressBarComponent,
+    CategorySidebarComponent
+    
+    
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
     BrowserAnimationsModule,
     HttpClientModule,
+    PickerModule,
+    EmojiModule,
     ...materialModule
     
   
   ],
-  providers: [],
+  providers: [
+    {
+      provide: HTTP_INTERCEPTORS,
+      useClass: HttpConfigInterceptor,
+      multi: true
+    }
+  ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }

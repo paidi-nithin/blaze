@@ -43,7 +43,7 @@ export class LayoutService {
   }
 
   get getSidebarStatus(): boolean {
-    if (localStorage.getItem('sidebar')) {
+    if (localStorage.getItem('sidebar')) {      
       return JSON.parse(localStorage.getItem('sidebar') || '{}')
     } else {
       return false
@@ -90,11 +90,30 @@ export class LayoutService {
   }
 
   doLogout(redirectToHome: boolean = false) {
-   const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '');
-   localStorage.clear()
-   this.router.navigate(['login'])
-  
+    const usrCompObj = JSON.parse(localStorage.getItem('usrCompObj') || '');
+     let usrList = JSON.parse(localStorage.getItem('userAccountLists') || '');
+     usrList = usrList.filter((data: any) => data.userId !== usrCompObj.userId);
+     localStorage.setItem('userAccountLists', JSON.stringify(usrList));
    
+     if (usrList.length >= 1) {
+       this.changeUser(usrList[0]);
+       if (redirectToHome) {
+         this.router.navigate(['']);
+       }
+     } else {
+       localStorage.clear();
+       this.router.navigate(['login']);
+     }
+   }
+
+   changeUser(userData: any) {
+    const usrCompObj = {
+      companyId: userData.companyId,
+      token: userData.token,
+      userId: userData.userId,
+    }
+    localStorage.setItem('usrCompObj', JSON.stringify(usrCompObj));
+    // const userName = this.uppercaseFirstLetter(userData.firstName) + ' ' + this.uppercaseFirstLetter(userData.lastName)
   }
 
   uppercaseFirstLetter(str: string) {

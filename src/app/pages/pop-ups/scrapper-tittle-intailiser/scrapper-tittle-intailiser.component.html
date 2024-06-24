@@ -19,23 +19,24 @@
     <form [formGroup]="formControl">
 
         <div class="first-name">
-            <h5> Scrapper Tittle</h5>
+            <h5> Scrapper Name</h5>
         </div>
 
         <mat-form-field floatLabel="auto" class="search-user" appearance="outline">
 
 
-            <input matInput placeholder="Enter your Scrapper Name" formControlName="Name" aria-label="State">
+            <input matInput placeholder="Enter your scraper name" formControlName="Name" aria-label="State">
             <mat-error>
-                Enter name
+                Please insert a text
             </mat-error>
 
         </mat-form-field>
        
     </form>
     <div class="button_Div_Tag_Modal">
-        <button class="popup_Primary_Extra_Small_Button width_ex_sm"  [disabled]="!formControl.valid" >
-            Save
+        <button class="popup_Primary_Extra_Small_Button width_ex_sm localprimary"  [disabled]="!formControl.valid" (click)="submit()">
+            <div class = "spinner loaclspinner" *ngIf="loader"></div>
+             <span *ngIf="!loader">Save</span>
         </button>
 
         <button class="popup_Secondary_Extra_Small_Button width_ex_sm"  (click)="dialogRef.close()">

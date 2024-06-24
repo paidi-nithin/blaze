@@ -43,6 +43,16 @@ import {MatSlideToggleModule} from '@angular/material/slide-toggle';
 import { DeleteAlertComponent } from './pop-ups/delete-alert/delete-alert.component';
 import { DownloadDataComponent } from './pop-ups/download-data/download-data.component';
 import { ConnectToLinkedInComponent } from './connect-to-linked-in/connect-to-linked-in.component';
+import { ActivityComponent } from './launching-page/activity/activity.component';
+import { DatetimeComponent } from './pop-ups/datetime/datetime.component';
+import { CreateScraperIntialiserComponent } from './pop-ups/create-scraper-intialiser/create-scraper-intialiser.component';
+import { PickerModule } from '@ctrl/ngx-emoji-mart';
+import { EmojiModule } from '@ctrl/ngx-emoji-mart/ngx-emoji';
+import { ScraperSetupLoaderComponent } from './scraper-setup-loader/scraper-setup-loader.component';
+import { IncompleteDetailsComponent } from './pop-ups/incomplete-details/incomplete-details.component';
+import { SearchScraperComponent } from './pop-ups/search-scraper/search-scraper.component';
+import { InfiniteScrollModule } from 'ngx-infinite-scroll';
+import { CompanyScraperComponent } from './company-scraper/company-scraper.component';
 
 let materialModule = [
   MatDialogModule,
@@ -96,11 +106,21 @@ let materialModule = [
     DeleteAlertComponent,
     DownloadDataComponent,
     ConnectToLinkedInComponent,
+    ActivityComponent,
+    DatetimeComponent,
+    CreateScraperIntialiserComponent,
+    ScraperSetupLoaderComponent,
+    IncompleteDetailsComponent,
+    SearchScraperComponent,
+    CompanyScraperComponent,
   ],
   imports: [
     CommonModule,
     PagesRoutingModule,
     SharedModule,
+    PickerModule,
+    EmojiModule,
+    InfiniteScrollModule,
     ...materialModule,
   ],
   providers: [

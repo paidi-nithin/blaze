@@ -18,9 +18,16 @@
       overflow-y: scroll;
       width: 100%;
       overflow-x: hidden;
-      margin-right: 70px;
-      padding: 15px;
+      margin-right: 26px;
+      padding: 15px 15px 15px 15px;
+      @media screen and (min-width:1366px) {
+        padding: 7px 15px 15px 15px;
+
+        
+      }
     }
+
+
   
     .right_SideBar_Div {
       height: 100%;
@@ -215,7 +222,7 @@
     .content-container{
         
     .router-outlet-container {
-      padding: 10px 10px !important;
+      padding: 10px 0px !important;
   }
     }
   }
@@ -240,3 +247,27 @@
       margin: 2px !important;
   }
   }
+ 
+.content-container::-webkit-scrollbar {
+    width: 5px;
+    padding-left: 10px;
+    border-radius: 50px;
+    background-color: #acacac;
+}
+.content-container::-webkit-scrollbar-thumb {
+  padding-left: 10px;
+  background-color: #334bfa;
+}
+.content-container::-webkit-scrollbar-track {
+  border-radius: 50px;
+  padding-left: 10px;
+  background-color: #e4e4e4;
+}
+.content-container::-webkit-scrollbar-track {
+  border-radius: 50px;
+  padding-left: 10px;
+  background-color: #e4e4e4;
+}
+// .router-outlet-container {
+//   padding: 10px 0px !important;
+// }

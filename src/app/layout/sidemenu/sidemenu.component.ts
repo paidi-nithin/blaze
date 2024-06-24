@@ -6,6 +6,7 @@ import { LayoutService } from 'src/app/service/layout.service';
 import { CommonService } from 'src/app/service/common.service';
 import { UserInfoService } from 'src/app/service/user-info.service';
 import { ProfileComponent } from 'src/app/pages/profile/profile.component';
+import { LogoutAddNewProfileComponent } from 'src/app/shared/logout-add-new-profile/logout-add-new-profile.component';
 
 @Component({
   selector: 'app-sidemenu',
@@ -19,6 +20,7 @@ export class SidemenuComponent {
    userInitials = "";
    userImage =  "";
    isProfileLoaded: boolean = false;
+   windowurl:any;
 
    userObj = localStorage.getItem('usrCompObj') ?JSON.parse(localStorage.getItem('usrCompObj') || '') : '';
    token = this.userObj.token;
@@ -66,14 +68,13 @@ export class SidemenuComponent {
   ) {}
 
   ngOnInit(): void {
-
-    if(this.router.url.toString().includes('objectives')){
-      this.layoutService.updateSidebarStatus(true);
-    }
+    
+    
 
     this.subscription = this.userInfoService.methodCalled$.subscribe(() => {
       this.getuserprofileimage();
     });
+    this.screenurl()
 
     this.getuserprofileimage()
 
@@ -97,6 +98,10 @@ export class SidemenuComponent {
         this.isProfileLoaded = true;
       }
     })
+  }
+
+  screenurl(){
+    this.windowurl = this.router.url.toString()
   }
 
 
@@ -136,19 +141,24 @@ export class SidemenuComponent {
   }
 
   doLogout() {
-    const alert = this.layoutService.openAlertDialog(
-      'You are attempting to log out of Scrapper',
-      'Are you sure want to logout ?',
-      true,
-      'number_Mail_Icon',
-      'Log out',
-      false
-    );
-    alert.afterClosed().subscribe((result: any) => {
-      if (result) {
-        this.layoutService.doLogout();
-      }
-    });
+
+    const dialogRef = this.dialog.open(LogoutAddNewProfileComponent, {
+      backdropClass: 'backdrop-background',
+  
+    })
+    // const alert = this.layoutService.openAlertDialog(
+    //   'You are attempting to log out of Scrapper',
+    //   'Are you sure want to logout ?',
+    //   true,
+    //   'number_Mail_Icon',
+    //   'Log out',
+    //   false
+    // );
+    // alert.afterClosed().subscribe((result: any) => {
+    //   if (result) {
+    //     this.layoutService.doLogout();
+    //   }
+    // });
   }
 
   redirectToUrl(url : string) {

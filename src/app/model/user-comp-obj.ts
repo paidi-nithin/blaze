@@ -11,7 +11,7 @@ export interface userLocal {
 }
 
 export interface UserDetails {
-  companyId: string;
+  companyId?: string;
   userId: string;
   // token: string;
 }
