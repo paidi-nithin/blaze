@@ -20,8 +20,14 @@
     .scrapbasedata-container {
       display: flex;
       flex-wrap: wrap;
-      gap: 19px;
+      gap: 15px;
       margin-top: 30px;
+      row-gap: 100px;
+      @media screen and (max-width:1367px) {
+        margin-top: 31px;
+        row-gap: 20px !important;
+        
+    }
       
       .scrap-card {
         display: flex;
@@ -31,8 +37,13 @@
         padding: 15px;
         border-radius: 8px;
         border: 1px solid #1818181a;
-        width: calc((100% - 38px) / 3); // Default width for three cards per row
+        // width: calc((100% - 38px) / 3); // Default width for three cards per row
         box-sizing: border-box;
+        width: 249px;
+        height: 226px;
+        @media screen and (max-width: 1366px) {
+          width: 234px;
+        }
   
         &:hover {
           border: 1px solid var(--alore-main-blue);
@@ -59,10 +70,10 @@
         }
   
         h1 {
-          font-family: 'Inter' !important;
-          font-size: 26px !important;
+          font-family: Inter !important;
+          font-size: 19px !important;
           font-weight: 600 !important;
-          line-height: 31.47px !important;
+          line-height: 23.47px !important;
           text-align: left !important;
         }
       }
@@ -74,28 +85,28 @@
       }
     }
   
-    @media screen and (min-width: 1400px) {
-      .scrapbasedata-container {
-        .scrap-card {
-          width: calc((100% - 57px) / 4); // Width for four cards per row when screen width is greater than 1400px
-        }
-      }
-    }
-    @media screen and (min-width: 2000px) and (max-width:2500px) {
-        .scrapbasedata-container {
-          .scrap-card {
-            width: calc((100% - 57px) / 5); // Width for four cards per row when screen width is greater than 1400px
-          }
+    // @media screen and (min-width: 1400px) {
+    //   .scrapbasedata-container {
+    //     .scrap-card {
+    //       width: calc((100% - 57px) / 4); // Width for four cards per row when screen width is greater than 1400px
+    //     }
+    //   }
+    // }
+    // @media screen and (min-width: 2000px) and (max-width:2500px) {
+    //     .scrapbasedata-container {
+    //       .scrap-card {
+    //         width: calc((100% - 57px) / 5); // Width for four cards per row when screen width is greater than 1400px
+    //       }
           
-        }
-      }
-      @media screen and (min-width: 2500px)  {
-        .scrapbasedata-container {
-          flex-wrap: wrap;
+    //     }
+    //   }
+    //   @media screen and (min-width: 2500px)  {
+    //     .scrapbasedata-container {
+    //       flex-wrap: wrap;
          
           
-        }
-      }
+    //     }
+    //   }
   
     @media screen and (min-width: 1367px) {
       .top-header {
@@ -103,7 +114,11 @@
       }
     }
   }
-  .icon{
-    width: 26px;
-    height: 26px;
-  }
+ .card-description{
+  color: rgba(24, 24, 24, 0.5019607843);
+  font-size: 13px;
+ }
+
+ 
+  
+ 

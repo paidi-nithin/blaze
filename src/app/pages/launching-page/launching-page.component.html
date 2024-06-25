@@ -62,8 +62,41 @@
   </div>
 
   <div class="data-container">
-    <app-results *ngIf="activeTab == 'Results'&& Jobdetails" [jobdetails]="Jobdetails" ></app-results>
+    <app-results *ngIf="activeTab == 'Results'&& Jobdetails &&attributes && rowData && !resultsloader" [jobdetails]="Jobdetails" [launchAggridattributes] = "attributes" [launchrowdata] = 'rowData' ></app-results>
     <app-activity *ngIf="activeTab=='Activity'"></app-activity>
+    <table  class="item-tab-database-loader" *ngIf="resultsloader">
+      <tr>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+      </tr>
+      <tr>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+      </tr>
+      <tr>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+        <td class="skeleton-box"></td>
+      </tr>
+    </table>
+
 
   </div>
 

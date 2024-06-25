@@ -173,6 +173,15 @@ export class LogoutAddNewProfileComponent implements OnInit {
 
 
   getPresentUserData(index: number) {
+      const sidebarDataString = localStorage.getItem('sidebarData');
+      if (sidebarDataString) {
+        let sourcesList = JSON.parse(sidebarDataString);
+        sourcesList = sourcesList.map((source: any) => ({
+          ...source,
+          expand: false  // Set expand to false for each object
+        }));
+        localStorage.setItem('sidebarData', JSON.stringify(sourcesList));
+      }
     this.list.forEach((obj: any) => {
       if (obj.userId == this.userListData[index].userId) {
         localStorage.setItem('usrCompObj', JSON.stringify(obj));

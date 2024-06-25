@@ -15,9 +15,9 @@
   
     .content-container {
       flex: auto;
-      overflow-y: scroll;
+      // overflow-y: scroll;
       width: 100%;
-      overflow-x: hidden;
+      // overflow-x: hidden;
       margin-right: 26px;
       padding: 15px 15px 15px 15px;
       @media screen and (min-width:1366px) {

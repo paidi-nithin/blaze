@@ -7,6 +7,7 @@ import { JobService } from 'src/app/service/job-service.service';
 import { CommunicationService } from 'src/app/service/communication.service';
 import { Subscription } from 'rxjs';
 import { LaunchService } from 'src/app/service/launch.service';
+import { CreateScraperIntialiserComponent } from '../pop-ups/create-scraper-intialiser/create-scraper-intialiser.component';
 
 @Component({
   selector: 'app-dashboard',
@@ -204,5 +205,19 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   //   }
   // }
+  openNewScrapperDialog(status: any, type?: any) {
+    const dialog = this.dialog.open(CreateScraperIntialiserComponent, {
+      data: {
+        activechooseBox: status,
+        type: type
+      },
+      backdropClass: 'backdrop-background',
+    });
+    dialog.afterClosed().subscribe(result => {
+      if (result) {
+        this.retriveallScrappers()
+      }
+    });
+  }
 
 }

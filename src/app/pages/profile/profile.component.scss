@@ -8,18 +8,25 @@
         width: 100%;
         display:  flex;
         justify-content: space-between;
+        @media screen and (min-width:1400px) {
+          margin-top: 20px;
+          
+        }
       }
       .header {
         display: flex;
         flex-direction: column;
+        @media screen and (max-width:1366px) {
+          margin-top: 10px;
+          
+        }
         p{
-          font-family: 'Inter';
-          font-style: normal;
-          font-weight: 700;
-          font-size: 30px;
-          line-height: 36px;
-          color: #181818;
-          margin-bottom: 12px;
+          font-family: "Inter" !important;
+          font-size: 26px !important;
+          font-weight: 600 !important;
+          line-height: 31.47px !important;
+          text-align: left !important;
+          margin-top: 5px;
       }
       }
     .button-Div {

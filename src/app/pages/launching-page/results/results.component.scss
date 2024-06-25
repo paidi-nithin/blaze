@@ -151,25 +151,6 @@
     }
 }
 
-.item-tab-database-loader {
-  width: 100%;
-  border: none;
-  table-layout: fixed;
-  border-collapse: collapse;
-
-  tr,
-  td {
-    border: 1px solid #ffffff;
-  }
-
-  td {
-    height: 34px;
-  }
-
-  .skeleton-box {
-    display: table-cell;
-  }
-}
 
 :host {
   display: flex;

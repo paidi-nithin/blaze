@@ -70,7 +70,7 @@
             border-radius: 5px;
             height: 50px;
             cursor: pointer;
-            border: 1px solid #FA336F;
+            // border: 1px solid #FA336F;
         }
 
         .text_Input_Extra_Small:disabled {
@@ -134,14 +134,7 @@
             }
         }
 
-        .team-space-container {
-
-            .important {
-                position: absolute;
-                transform: translate(50%, -68%);
-                color: red;
-            }
-        }
+        
     }
 
     .scraper-list-container {
@@ -149,97 +142,7 @@
         overflow-y: scroll;
         height: 360px;
 
-        .empty-msg {
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            margin: 80px 0px;
-        }
-
-        .scraper-details {
-            border-top: 1px solid rgba(24, 24, 24, 0.2);
-            display: flex;
-            padding: 10px 0;
-            cursor: pointer;
-
-            .emoji-div {
-                display: flex;
-                justify-content: center;
-                align-items: center;
-                margin-right: 10px;
-            }
-
-
-            .particular-scraper-detail {
-
-
-
-                .scraper-name {
-                    font-family: 'Inter';
-                    font-style: normal;
-                    font-weight: 600;
-                    font-size: 14px;
-                    line-height: 135%;
-                    color: #181818;
-                }
-
-                .scraper-data {
-                    span {
-                        color: rgba(24, 24, 24, 0.5);
-                        font-family: 'Inter';
-                        font-style: normal;
-                        font-weight: 400;
-                        font-size: 14px;
-                        line-height: 135%;
-                    }
-
-                    .content-divider {
-                        margin: 0 5px;
-                    }
-
-                }
-            }
-
-            &:hover {
-                background: rgba(51, 75, 250, 0.2);
-
-                .scraper-name {
-                    color: #334bfa !important;
-                }
-
-                .scraper-data {
-                    span {
-                        color: #334bfa !important;
-                    }
-
-                }
-
-            }
-
-            &:active {
-                background: #334bfa;
-
-                .scraper-name {
-                    color: #fff !important;
-                }
-
-                .scraper-data {
-                    span {
-                        color: #fff !important;
-                    }
-
-                }
-
-            }
-
-        }
-
-        .spinner-loader {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+       
     }
 
     .count-section {
@@ -256,290 +159,130 @@
         }
     }
 }
+.scraper-result-list{
+    min-height: 370px;
+    max-height: 370px;
+    overflow: hidden;
+    overflow: auto;
+
+}
 
 
-/*  mat-menu ui for sender  */
+.empty-msg {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 80px 0px;
+}
 
-::ng-deep {
-    .sender-mat-menu {
-        margin-top: 4px;
-        min-width: auto;
-        max-height: 400px;
-        height: auto;
-        position: absolute;
-        left: 0px;
+.scraper-details {
+    border-top: 1px solid rgba(24, 24, 24, 0.2);
+    display: flex;
+    padding: 10px 0;
+    cursor: pointer;
+    padding-bottom: 2px;
 
-        button {
-            width: 230px;
-
-            &:nth-of-type(1) {
-                text-align: left;
-            }
-
-            &:active {
-                img {
-                    filter: invert(100%) sepia(100%) saturate(2%) hue-rotate(230deg) brightness(212%) contrast(100%) !important;
-                }
-            }
-        }
+    .emoji-div {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        margin-right: 10px;
     }
 
-    .more-option-sender {
-        border: 1px solid #334bfa !important;
-        border-radius: 5px;
 
-        .mat-menu-content {
-            display: flex !important;
-            flex-direction: column !important;
-            padding: 10px 5px !important;
+    .particular-scraper-detail {
 
-            .baseEditButton {
-                border: none;
-                border-radius: 5px;
-                background-color: white;
-                color: #181818;
-                justify-content: center;
-                height: 40px;
-                width: 310px !important;
-                font-family: "Inter";
+
+
+        .scraper-name {
+            font-family: 'Inter';
+            font-style: normal;
+            font-weight: 600;
+            font-size: 14px;
+            line-height: 135%;
+            color: #181818;
+        }
+
+        .scraper-data {
+            span {
+                color: rgba(24, 24, 24, 0.5);
+                font-family: 'Inter';
                 font-style: normal;
-                font-weight: 600;
+                font-weight: 400;
                 font-size: 14px;
-                line-height: 112%;
-                display: flex;
-                align-items: flex-start;
-                flex-direction: column;
-                letter-spacing: 0.02em;
-                padding: 0px 10px;
-
-
-                &:hover {
-                    background-color: rgba(51, 75, 250, 0.2);
-                    color: #334bfa;
-                }
-
-                &:active {
-                    background-color: #334bfa;
-                    color: white;
-                    box-shadow: inset 0px 4px 4px rgba(0, 23, 187, 0.25);
-                }
-            }
-        }
-    }
-}
-
-
-/*  mat-menu ui for createdBy  */
-
-::ng-deep {
-    .createdby-mat-menu {
-        margin-top: 4px;
-        min-width: 240px;
-        max-height: 400px;
-        height: auto;
-        // position: absolute;
-        // left: 14px;
-        // position: absolute;
-        // transform: translate(6%, 1%);
-
-        button {
-            width: 230px;
-
-            &:nth-of-type(1) {
-                text-align: left;
+                line-height: 135%;
             }
 
-            &:active {
-                img {
-                    filter: invert(100%) sepia(100%) saturate(2%) hue-rotate(230deg) brightness(212%) contrast(100%) !important;
-                }
+            .content-divider {
+                margin: 0 5px;
             }
+
         }
     }
 
-    .more-option-createdby {
-        border: 1px solid #334bfa !important;
-        border-radius: 5px;
+    &:hover {
+        background: rgba(51, 75, 250, 0.2);
 
-        .mat-menu-content {
-
-            display: flex !important;
-            flex-direction: column !important;
-            padding: 10px 5px !important;
-            overflow-x: auto;
-
-            .baseEditButton {
-                border: none;
-                border-radius: 5px;
-                background-color: white;
-                color: #181818;
-                justify-content: center;
-                height: 40px;
-                width: 220px !important;
-                font-family: "Inter";
-                font-style: normal;
-                font-weight: 600;
-                font-size: 14px;
-                line-height: 112%;
-                display: flex;
-                align-items: flex-start;
-                flex-direction: column;
-                letter-spacing: 0.02em;
-                padding: 0px 10px;
-
-                &:hover {
-                    background-color: rgba(51, 75, 250, 0.2);
-                    color: #334bfa;
-                }
-
-                &:active {
-                    background-color: #334bfa;
-                    color: white;
-                    box-shadow: inset 0px 4px 4px rgba(0, 23, 187, 0.25);
-                }
-            }
+        .scraper-name {
+            color: #334bfa !important;
         }
-    }
-}
 
-
-
-/* Small checkbox button class ends  */
-
-::ng-deep {
-    .moreOptionBase {
-        margin-top: 4px;
-        min-width: 240px;
-        max-height: 400px;
-        height: auto;
-        // position: absolute;
-        // left: 14px;
-
-        button {
-            width: 230px;
-
-            &:nth-of-type(1) {
-                text-align: left;
+        .scraper-data {
+            span {
+                color: #334bfa !important;
             }
 
-            &:active {
-                img {
-                    filter: invert(100%) sepia(100%) saturate(2%) hue-rotate(230deg) brightness(212%) contrast(100%) !important;
-                }
-            }
         }
+
     }
 
-    .moreOption {
-        border: 1px solid #334bfa !important;
-        border-radius: 5px;
+    &:active {
+        background: #334bfa;
 
-        .mat-menu-content {
-            display: flex !important;
-            flex-direction: column !important;
-            padding: 10px 5px !important;
-
-            .baseEditButton {
-                border: none;
-                border-radius: 5px;
-                background-color: white;
-                color: #181818;
-                justify-content: center;
-                height: 40px !important;
-                width: 220px !important;
-                font-family: "Inter";
-                font-style: normal;
-                font-weight: 600;
-                font-size: 14px;
-                line-height: 112%;
-                display: flex;
-                align-items: flex-start;
-                flex-direction: column;
-                letter-spacing: 0.02em;
-                padding: 0px 10px;
-
-                &:hover {
-                    background-color: rgba(51, 75, 250, 0.2);
-                    color: #334bfa;
-                }
-
-                &:active {
-                    background-color: #334bfa;
-                    color: white;
-                    box-shadow: inset 0px 4px 4px rgba(0, 23, 187, 0.25);
-                }
-            }
+        .scraper-name {
+            color: #fff !important;
         }
+
+        .scraper-data {
+            span {
+                color: #fff !important;
+            }
+
+        }
+
     }
+
 }
 
-
-.disable-selector-button {
-    background: rgba(24, 24, 24, 0.05) !important;
-    border: 1px solid rgba(24, 24, 24, 0.5) !important;
-    cursor: not-allowed !important;
-    pointer-events: none !important;
-
-    input {
-        cursor: not-allowed !important;
-        pointer-events: none !important;
-        background: rgba(24, 24, 24, -0.95);
-    }
-
-    .alore_blue_Close_Button {
-        background: rgba(24, 24, 24, -0.95);
-        filter: invert(92%) sepia(17%) saturate(240%) hue-rotate(10deg) brightness(95%) contrast(15%);
-        border: none;
-        cursor: not-allowed;
-        pointer-events: none !important;
+.spinner-loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.scraper-name{
+    font-family: Inter;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 135%;
+    color: #181818;
+}
+.scraper-data{
+    span{
+        color: #18181880;
+        font-family: Inter;
+        font-style: normal;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 135%
     }
 }
-.disable-selector-button-archive {
-    background: rgba(24, 24, 24, 0.05) !important;
-    border: 1px solid rgba(24, 24, 24, 0.5) !important;
-    cursor: not-allowed !important;
-    pointer-events: none !important;
-
-    input {
-        cursor: not-allowed !important;
-        pointer-events: none !important;
-        background: rgba(24, 24, 24, -0.95);
+.skeleton-box-container{
+    min-height: 370px;
+    max-height: 370px;
+    div{
+        width: 100%;
+        height: 50px;
     }
-
-    .alore_blue_Close_Button {
-        background: rgba(24, 24, 24, -0.95);
-        filter: invert(92%) sepia(17%) saturate(240%) hue-rotate(10deg) brightness(95%) contrast(15%);
-        border: none;
-        cursor: not-allowed;
-        pointer-events: none !important;
-    }
-}
-
-.disable-selector-button-trash {
-    background: rgba(24, 24, 24, 0.05) !important;
-    border: 1px solid rgba(24, 24, 24, 0.5) !important;
-    cursor: not-allowed !important;
-    pointer-events: none !important;
-
-    input {
-        cursor: not-allowed !important;
-        pointer-events: none !important;
-        background: rgba(24, 24, 24, -0.95);
-    }
-
-    .alore_blue_Close_Button {
-        background: rgba(24, 24, 24, -0.95);
-        filter: invert(92%) sepia(17%) saturate(240%) hue-rotate(10deg) brightness(95%) contrast(15%);
-        border: none;
-        cursor: not-allowed;
-        pointer-events: none !important;
-    }
-}
-
-.remove-border-search-input {
-    border: 1px solid rgba(24, 24, 24, 0.4) !important;
-}
-
-.hello {
-    border: 1px solid red;
 }

@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, Input, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, Input, OnDestroy, OnInit, SimpleChanges, ViewChild } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { CommunicationService } from 'src/app/service/communication.service';
 import { ExcelExportService } from 'src/app/service/exportexcecl.service';
@@ -15,8 +15,8 @@ import { ActivatedRoute, Router } from '@angular/router';
 })
 export class ResultsComponent implements OnInit, OnDestroy, AfterViewInit {
   @Input() jobdetails: any;
-  @Input() launchAggridattributes:any;
-  @Input() launchrowdata:any
+  @Input() launchAggridattributes: any;
+  @Input() launchrowdata: any;
   fieldsToIgnore: string[] = ['subComponents', 'publicIdentifier', 'companyId', 'companyUrn', 'urn', 'breakdown', 'addressWithoutCountry', 'addressCountryOnly', 'similarOrganizations', 'affiliatedOrganizationsByEmployees', 'affiliatedOrganizationsByShowcases', 'employeeCountRange', 'callToAction', 'locations', 'headquarter_line1', 'headquarter_line2'];
 
   // Map to maintain current and replaceable header values
@@ -26,7 +26,7 @@ export class ResultsComponent implements OnInit, OnDestroy, AfterViewInit {
 
   JobId: any;
   Errormsg: any = 'Empty';
-  loader: any = true;
+  loader: any = false;
   jobtype: any;
 
   gridOptions = {
@@ -37,13 +37,13 @@ export class ResultsComponent implements OnInit, OnDestroy, AfterViewInit {
     enableBrowserTooltips: true,
   };
 
-  columnDefs: any = [];
+  columnDefs: ColDef[] = [];
   rowData: any[] = [];
-  subscription: Subscription | any;
-  rowSubscription: Subscription | any;
-  excelSubscription: Subscription | any;
-  csvSubscription: Subscription | any;
-  loaderSubscription: Subscription | any;
+  subscription: Subscription | undefined;
+  rowSubscription: Subscription | undefined;
+  excelSubscription: Subscription | undefined;
+  csvSubscription: Subscription | undefined;
+  loaderSubscription: Subscription | undefined;
   routeSubscription: any;
 
   constructor(
@@ -57,18 +57,15 @@ export class ResultsComponent implements OnInit, OnDestroy, AfterViewInit {
   ) { }
 
   ngAfterViewInit(): void {
-    // throw new Error('Method not implemented.');
+    // Optional implementation if needed
   }
 
   ngOnInit(): void {
-    console.log('coldefs from the luach component',this.launchAggridattributes)
-    this.jobtype = this.jobdetails.jobs.jobType;
+    this.jobtype = this.jobdetails?.jobs?.jobType;
     this.JobId = this.activateRoute.snapshot.params['id'];
-    this.subscriptions()
+    this.subscriptions();
     this.updateColumnDefs();
   }
-
-  
 
   ngOnDestroy() {
     this.subscription?.unsubscribe();
@@ -78,28 +75,29 @@ export class ResultsComponent implements OnInit, OnDestroy, AfterViewInit {
     this.loaderSubscription?.unsubscribe();
   }
 
-  @ViewChild('agGrid') agGrid: ElementRef | any;
+  ngOnChanges(changes: SimpleChanges) {
+    if (changes['launchAggridattributes']) {
+      this.columnDefs = changes['launchAggridattributes'].currentValue || [];
+      console.log("attributes hs updates",this.columnDefs)
+      this.updateColumnDefs();
+    }
+    if (changes['launchrowdata']) {
+      this.rowData = changes['launchrowdata'].currentValue || [];
+      console.log("rows are updates",this.columnDefs)
+      this.updateColumnDefs();
+    }
+  }
+
+  @ViewChild('agGrid') agGrid: ElementRef | undefined;
 
   setGridHeight() {
     const availableHeight = window.innerHeight; // Calculate the available height
-    this.agGrid.nativeElement.style.height = `${availableHeight}px`;
+    if (this.agGrid) {
+      this.agGrid.nativeElement.style.height = `${availableHeight}px`;
+    }
   }
 
-
   subscriptions() {
-    this.subscription = this.communicationService.callcoldefs$.subscribe((profiles: any[]) => {
-      this.columnDefs = profiles;
-      console.log(this.columnDefs)
-      this.updateColumnDefs(profiles);
-      
-    });
-    this.rowSubscription = this.communicationService.callrowdefs$.subscribe((list: any) => {
-      this.rowData = list;
-      this.updateColumnDefs();
-    });
-    
-
-
     this.excelSubscription = this.communicationService.callExcelSheet$.subscribe((status: any) => {
       if (status) {
         this.exportToExcel();
@@ -115,12 +113,12 @@ export class ResultsComponent implements OnInit, OnDestroy, AfterViewInit {
     this.loaderSubscription = this.communicationService.callaggridSkeletonLoader$.subscribe((status: any) => {
       this.loader = false;
     });
-
   }
 
-  updateColumnDefs(profiles?: any[]) {
-    let predefinedCols: ColDef[];
-    if (this.jobtype == 2) {
+  updateColumnDefs() {
+    let predefinedCols: ColDef[] = [];
+
+    if (this.jobtype === 2) {
       predefinedCols = [
         { headerName: 'Company Name', field: 'companyName' },
         { headerName: 'Specialities', field: 'specialities' },
@@ -134,13 +132,11 @@ export class ResultsComponent implements OnInit, OnDestroy, AfterViewInit {
       ];
     }
 
-    // Initialize new column definitions with predefined columns
     const newColumnDefs: ColDef[] = [...predefinedCols];
 
-    // Set to keep track of unique header names
     const headerNamesSet = new Set();
 
-    if (this.rowData && this.rowData.length) {
+    if (this.rowData && this.rowData.length > 0) {
       const firstRow = this.rowData[0];
 
       Object.keys(firstRow).forEach(key => {
@@ -196,7 +192,10 @@ export class ResultsComponent implements OnInit, OnDestroy, AfterViewInit {
 
       this.columnDefs = newColumnDefs;
       this.rowData = this.formatRowData(this.rowData);
-      console.log("this.rowdata from the code", this.rowData);
+      console.log("Updated rowData:", this.rowData);
+    } else {
+      // Handle case where rowData is empty or undefined
+      console.log("Initial rowData is empty or undefined. Handle this case as needed.");
     }
   }
 
@@ -240,19 +239,30 @@ export class ResultsComponent implements OnInit, OnDestroy, AfterViewInit {
     const formattedData: any[] = [];
     data.forEach(item => {
       const formattedItem: any = {};
-      this.columnDefs.forEach((colDef: { field: any; headerName: string | number; }) => {
-        const field = colDef.field;
-        const keys = field.split('.');
-        let value = item;
-        keys.forEach((key: string | number) => {
-          value = value[key];
-        });
-        formattedItem[colDef.headerName] = value !== undefined ? value : null;
+      this.columnDefs.forEach((colDef: ColDef<any>) => {
+        // Check if headerName is defined
+        if (colDef.headerName !== undefined) {
+          if (colDef.field) {
+            const keys = colDef.field.split('.');
+            let value = item;
+            keys.forEach((key: string | number) => {
+              value = value[key];
+            });
+            formattedItem[colDef.headerName] = value !== undefined ? value : null;
+          } else {
+            formattedItem[colDef.headerName] = null; // Handle optional field case
+          }
+        } else {
+          // Handle case where headerName is undefined
+          formattedItem['Unnamed Column'] = null; // Provide a default header name or handle as per your requirement
+        }
       });
       formattedData.push(formattedItem);
     });
     return formattedData;
   }
+  
+  
 
   exportToExcel(): void {
     const formattedData = this.formatExportData(this.rowData);

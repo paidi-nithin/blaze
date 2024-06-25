@@ -38,6 +38,7 @@ export class HeaderComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    
     this.JobId = this.activateRoute.snapshot.params['id']
     this.breadcrumbData = [
       { name: 'Home', link: '/' },
@@ -45,14 +46,14 @@ export class HeaderComponent implements OnInit {
       { name: 'Tittle', link: `scrapper-details/${this.JobId}` }
     ];
     
-    this.retriveJobDetails()
+    this.retriveJobDetails(this.JobId)
   }
   ngAfterViewInit() {
     this.titleInput?.nativeElement.focus();
   }
-  public retriveJobDetails(){
+  public retriveJobDetails(id:any){
     this.headerLoader=true;
-    this.JobService.retriveJobsbyId(this.JobId).subscribe((res:any) =>{
+    this.JobService.retriveJobsbyId(id).subscribe((res:any) =>{
       this.headerLoader = false;
       if(res.responseCodeJson.code ==200){
         this.Jobdetails = res.object

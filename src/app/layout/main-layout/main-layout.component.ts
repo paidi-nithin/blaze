@@ -15,7 +15,7 @@ export class MainLayoutComponent implements OnInit {
   
   WindowUrl:any = '';
   constructor(
-    private layoutservice:LayoutService,
+    public layoutservice:LayoutService,
     private Communicationsevice:CommunicationService
   ){
 

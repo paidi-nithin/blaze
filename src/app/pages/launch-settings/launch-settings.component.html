@@ -109,7 +109,7 @@
             (click)="SaveOnceActions('manually')">Save</button>
 
     </div>
-    <div class="date-time-picker" *ngIf="showDataTimePicker && !retriveloader">
+    <div class="date-time-picker" *ngIf="showDataTimePicker && !retriveloader && ActiveTab == 'Once'">
         <div>
             <div class="first-name">
                 <h5> Select Date And Time</h5>
@@ -122,6 +122,7 @@
 
 
             </mat-form-field>
+            <br>
 
 
             <button class="primary_Normal_Button_Blue width_ex_sml margin_Top_10px"

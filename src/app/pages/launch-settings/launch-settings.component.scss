@@ -31,18 +31,18 @@
         padding-left: 16px;
         padding-right: 16px;
 
-        width: 36%;
+        width: 351px;
 
         @media screen and (min-width:1400px) {
-            width: 36%;
+          width: 351px;
             
         }
         @media screen and (min-width:1660px) {
-          width: 36%;
+          width: 351px;
             
         }
         @media screen and (min-width:1900px) {
-          width: 36%;
+          width: 351px;
             
         }
     }
@@ -78,7 +78,7 @@
 .medium_Radio_Div{
     display: flex;
     flex-direction: column;
-    gap: 13px;
+    gap: 3px;
 }
 .text-label{
   font-family: Inter;
@@ -495,6 +495,7 @@ button.active-btn:active{
 }
 .search-user{
   max-width: 4863px;
+  width: 385px;
 }
 @media screen and (max-width:1400px) {
  
@@ -548,6 +549,8 @@ button.active-btn:active{
       font-weight: 600;
       line-height: 31.47px;
       text-align: left;
+      margin-top: -10px;
+      margin-bottom: 5.5px;
 
   }
 

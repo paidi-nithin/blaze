@@ -107,6 +107,8 @@ export class LaunchSettingsComponent implements OnInit {
         active: false
       }
     ]
+    
+    this.launchtypeController.get('selectlaunchtype')?.setValue(this.ActiveTab)
     this.SelectSection({ name: this.ActiveTab })
     this.retriveSettings()
     this.retrivesheetUrl()
@@ -251,6 +253,7 @@ export class LaunchSettingsComponent implements OnInit {
 
   SelectLaunchType(){
     const launchtype = this.launchtypeController.get('selectlaunchtype')?.value;
+    console.log(launchtype)
     this.ActiveTab = launchtype
 
 
@@ -297,6 +300,7 @@ export class LaunchSettingsComponent implements OnInit {
         }
         else if (this.jobsettings.launchType && this.jobsettings.launchType == 2) {
           this.ActiveTab = 'Repeatedly'
+          this.launchtypeController.get('selectlaunchtype')?.setValue(this.ActiveTab)
         }
         this.SelectSection({ name: this.ActiveTab })
         if(this.jobsettings.launchTime){

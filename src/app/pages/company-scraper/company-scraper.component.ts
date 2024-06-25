@@ -7,6 +7,7 @@ import { JobService } from 'src/app/service/job-service.service';
 import { LaunchService } from 'src/app/service/launch.service';
 import { DeleteAlertComponent } from '../pop-ups/delete-alert/delete-alert.component';
 import { ScrapperTittleIntailiserComponent } from '../pop-ups/scrapper-tittle-intailiser/scrapper-tittle-intailiser.component';
+import { CreateScraperIntialiserComponent } from '../pop-ups/create-scraper-intialiser/create-scraper-intialiser.component';
 
 @Component({
   selector: 'app-company-scraper',
@@ -14,7 +15,8 @@ import { ScrapperTittleIntailiserComponent } from '../pop-ups/scrapper-tittle-in
   styleUrls: ['./company-scraper.component.scss']
 })
 export class CompanyScraperComponent {
-  
+
+  pagenumber:any = 0;
   breadcrumbData: any = [
     {
       name: 'Home',
@@ -59,6 +61,7 @@ export class CompanyScraperComponent {
   retriveallScrappers() {
     this.dashboardLoader = true
     this.jobservice.retriveAllJobs(2).subscribe((res:any)=>{
+      this.pagenumber++
       this.dashboardLoader = false
       if(res.responseCodeJson.code ==200){
         this.dashboardData = res.list;
@@ -156,7 +159,25 @@ export class CompanyScraperComponent {
 
   }
 
- 
+  openNewScrapperDialog(status: any, type?: any) {
+    const dialog = this.dialog.open(CreateScraperIntialiserComponent, {
+      data: {
+        activechooseBox: status,
+        type: type
+      },
+      backdropClass: 'backdrop-background',
+    });
+    dialog.afterClosed().subscribe(result => {
+      if (result) {
+        this.retriveallScrappers()
+      }
+    });
+  }
+
+  onScroll(){
+    console.log("triggeed")
+    this.pagenumber++
+  }
 
 
 }

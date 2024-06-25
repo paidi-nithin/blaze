@@ -4,11 +4,19 @@
             <h1 class="base-heading">LinkedIn Profile Scraper</h1>
             <app-breadcrumb [data]="breadcrumbData"></app-breadcrumb>
         </div>
+        <div class = "header-buttons">
+            <button class="alt_Button_Blue_With_Icon_Left addButton" (click)="openNewScrapperDialog(false,1)">
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" clip-rule="evenodd"
+                      d="M8 0C8.27674 0 8.54216 0.109941 8.73785 0.305628C8.93354 0.501315 9.04348 0.766734 9.04348 1.04348V6.95652H14.9565C15.2333 6.95652 15.4987 7.06646 15.6943 7.26215C15.8901 7.45784 16 7.72326 16 8C16 8.27674 15.8901 8.54216 15.6943 8.73785C15.4987 8.93354 15.2333 9.04348 14.9565 9.04348H9.04348V14.9565C9.04348 15.2333 8.93354 15.4987 8.73785 15.6943C8.54216 15.8901 8.27674 16 8 16C7.72326 16 7.45784 15.8901 7.26215 15.6943C7.06646 15.4987 6.95652 15.2333 6.95652 14.9565V9.04348H1.04348C0.766734 9.04348 0.501315 8.93354 0.305628 8.73785C0.109941 8.54216 0 8.27674 0 8C0 7.72326 0.109941 7.45784 0.305628 7.26215C0.501315 7.06646 0.766734 6.95652 1.04348 6.95652H6.95652V1.04348C6.95652 0.766734 7.06646 0.501315 7.26215 0.305628C7.45784 0.109941 7.72326 0 8 0Z" />
+                  </svg>
+                Add new scraper</button>
 
         <button class="alt_Button_Blue_With_Icon_Left" (click)="gotoScrapBase()">List of scrapers</button>
-
+        
     </div>
-    <div class="data-base-holder" *ngIf="!emptyJob" >
+    </div>
+    <div class="data-base-holder scroll-vertical" *ngIf="!emptyJob" >
         <div class="data-container" *ngFor="let scrapper of dashboardData"
             (click)="navigetToScraperdetailsPage(scrapper.jobId,scrapper.step)">
             <div class="outer-container">
@@ -77,8 +85,8 @@
                         <h3 class="scraper-title-sub">Automatic Launches</h3>
                         <div>
                             <form class="toggle-button" (click)="$event.stopPropagation()">
-                                <label class="toggle_Primary_Medium_Label media-mt-30 medail-label-30">
-                                    <input type="checkbox" class="toggle_Primary_Medium_Input" />
+                                <label class="toggle_Primary_Medium_Label media-mt-30 medail-label-30" >
+                                    <input type="checkbox" class="toggle_Primary_Medium_Input" [disabled]="true" />
                                     <span class="toggle_Primary_Medium_Inner round"></span>
                                 </label>
 

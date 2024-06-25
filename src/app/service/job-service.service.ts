@@ -38,6 +38,10 @@ export class JobService {
     return this.httpClient.post(`${environment.coreBackendUrl}/job/updateStep?jobId=${id}&step=${step}`,{});
 
   }
+  searchScraper(scraperTittle:any){
+    return this.httpClient.get(`${environment.coreBackendUrl}/search/jobs?jobTitle=${scraperTittle}`)
+ 
+  }
 
 
  

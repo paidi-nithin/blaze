@@ -53,7 +53,7 @@
 
       <div class="sub-holder" *ngIf="source.expand">
         <div class="sub-cateogry-scrapper " *ngFor="let jobscrapper of source.scrappersList">
-          <div class="sub-emoji-text " *ngIf="!source.loader" (click)="navigtetoTheScraper(jobscrapper.jobId,jobscrapper.step)"
+          <div class="sub-emoji-text " *ngIf="!source.loader" (click)="navigtetoTheScraper(jobscrapper.jobId,jobscrapper.step,source.type)"
             [ngClass]="{'active-class': jobscrapper.active}">
             <ngx-emoji input [size]="24" [emoji]=jobscrapper.emoji [set]="'google'"
               style="margin-top: 9px; margin-left: 3px;">
