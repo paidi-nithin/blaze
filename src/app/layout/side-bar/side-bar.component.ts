@@ -1,14 +1,23 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
-import { MatDialog } from '@angular/material/dialog';
-import { ActivatedRoute, Router } from '@angular/router';
-import { Subscription } from 'rxjs';
-import { CreateScraperIntialiserComponent } from 'src/app/pages/pop-ups/create-scraper-intialiser/create-scraper-intialiser.component';
-import { DeleteAlertComponent } from 'src/app/pages/pop-ups/delete-alert/delete-alert.component';
-import { SearchScraperComponent } from 'src/app/pages/pop-ups/search-scraper/search-scraper.component';
-import { CommonService } from 'src/app/service/common.service';
-import { CommunicationService } from 'src/app/service/communication.service';
-import { JobService } from 'src/app/service/job-service.service';
 import { LayoutService } from 'src/app/service/layout.service';
+import { Store } from '@ngrx/store';
+import { addToArchives, addToFavorites, addToTrash, deleteCampaign, loadData } from 'src/app/store/actions/data.actions';
+import { selectWorkCampaigns, selectMyCampaigns, selectFavoriteCampaigns, 
+         selectSharedByMeCampaigns, selectSharedWithMeCampaigns, 
+         selectLoading,
+         selectDataState} from 'src/app/store/selectors/data.selectors';
+import { Subscription } from 'rxjs';
+import { Router, ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router';
+import { CommonService } from 'src/app/service/common.service';
+import { MatDialog } from '@angular/material/dialog';
+import { DeleteAlertComponent } from 'src/app/pages/pop-ups/delete-alert/delete-alert.component';
+import { RenameCampaignComponent } from 'src/app/pages/pop-ups/rename-campaign/rename-campaign.component';
+import { CreateCampaignComponent } from 'src/app/pages/pop-ups/create-campaign/create-campaign.component';
+import { CampaignService } from 'src/app/service/campaign-service';
+import { MatMenu } from '@angular/material/menu';
+import { NotificationEnum } from 'src/app/model/enum/notification-enum';
+import { ToastNotificationService } from 'src/app/service/toast-notification.service';
+
 
 @Component({
   selector: 'app-side-bar',
@@ -17,46 +26,63 @@ import { LayoutService } from 'src/app/service/layout.service';
 })
 export class SideBarComponent implements OnInit, OnDestroy {
 
-  oldX = 0;
-  dataRetrivecall: Subscription | any;
-  expanded: boolean = true;
   width = 240;
-  jobsList: any = [];
-  empty: any = true;
-  treeloader: any = false;
-  jobId: any;
-
-  sourcesList: any = [
+  private subscriptions: Subscription[] = [];
+  loading = true;
+  currentRoute: string = '';
+  currentcampaignId: string = '';
+  trashloader:any=false
+  favloader:any=false
+  deleteloader:any = false;
+  archiveloader:any = false;
+  
+  treeData : any[] = [
     {
-      name: 'LinkedIn Profile Scraper',
-      img: 'linkedin-app-icon.svg',
-      active: false,
-      expand: false,
-      scrappersList: [],
-      loader: false,
-      type: 1,
-      errorMsg: 'You haven’t added any scrapers'
+      name: 'Work Campaign Base',
+      childrens : [],
+      id: 'work-campaign-base-guide-tip',
+      expanded: true,
+      path: 'work-campaign-base'
     },
     {
-      name: 'LinkedIn Company Scraper',
-      img: 'linkedin-app-icon.svg',
-      active: false,
-      expand: false,
-      loader: false,
-      scrappersList: [],
-      type: 2,
-      errorMsg: 'You haven’t added any scrapers'
+      name: 'My Favorite',
+      childrens : [],
+      id: 'my-favorite-guide-tip',
+      expanded: false,
+      path: 'my-fav'
+    },
+    {
+      name: 'Shared with me',
+      childrens : [],
+      id: 'shared-with-me-guide-tip',
+      expanded: false,
+      path: 'shared-with-me'
+    },
+    {
+      name: 'Shared by me',
+      childrens : [],
+      id: 'shared-by-me-guide-tip',
+      expanded: false,
+      path: 'shared-by-me'
+    },
+    {
+      name: 'My Campaign Base',
+      childrens: [],
+      id: 'my-campaign-base-guide-tip',
+      expanded: false,
+      path: 'my-campaign-base'
     }
-  ]
-
+  ];
+  
   constructor(
     public layoutService: LayoutService,
-    private commonService: CommonService,
-    private jobService: JobService,
-    private dialog: MatDialog,
+    private store: Store,
     private router: Router,
-    private activateRoute: ActivatedRoute,
-    private communicationService: CommunicationService
+    private activatedRoute: ActivatedRoute,
+    public commonService: CommonService,
+    private dialog: MatDialog,
+    private campaignService: CampaignService,
+    private toastNotification: ToastNotificationService,
   ) { }
 
   get getNavStatus(): Boolean {
@@ -64,158 +90,290 @@ export class SideBarComponent implements OnInit, OnDestroy {
     return bool;
   }
 
-  
-
   ngOnInit(): void {
-    const sidebarDataString = localStorage.getItem('sidebarData');
-    if (sidebarDataString) {
-      this.sourcesList = JSON.parse(sidebarDataString);
-    } else {
-      localStorage.setItem('sidebarData', JSON.stringify(this.sourcesList));
-    }
+   
+    // this.createCampaign()
 
-    this.dataRetrivecall = this.communicationService.callRetriveAllDasboarddata$.subscribe((res: any) => {
-      if (res) {
-        this.retriveAllJobs(res)
-      }
-    });
+    this.subscriptions.push(
+      this.store.select(selectDataState).subscribe((state: any) => {
+        console.log('Current state:', state);
+        if(state){
+          console.log('Current state:', state.workCampaignbasedata);
+          this.treeData[0].childrens = state.workCampaignbasedata.map((campaign: any) => ({
+            name: campaign.campaignName,
+            id: campaign.campaignId,
+            emoji: campaign.emoji,
+            color: campaign.color,
+            status: campaign.status,
+            ...campaign
+          }));
 
-    this.SetActiveSourceProperty();
-  }
-
-  ngOnDestroy(): void {
-    this.dataRetrivecall?.unsubscribe();
-  }
-
-  SetActiveSourceProperty() {
-    const route = window.location.href;
-    
-    if (route.includes('linkedin-company-scraper')) {
-      this.sourcesList.forEach((source: any) => {
-        source.active = source.type === 2;
-      });
-    } else {
-      this.sourcesList.forEach((source: any) => {
-        source.active = source.type === 1;
-      });
-    }
-
-    localStorage.setItem('sidebarData', JSON.stringify(this.sourcesList));
-  }
-
-  retriveAllJobs(type: any) {
-    this.sourcesList[type - 1].loader = true;
-    this.jobService.retriveAllJobs(type).subscribe((res: any) => {
-      this.empty = false;
-      this.sourcesList[type - 1].loader = false;
-      if (res.responseCodeJson.code == 200) {
-        this.jobsList = res.list.map((job: any) => ({
-          ...job,
-          active: false
-        }));
-        this.sourcesList[type - 1].scrappersList = this.jobsList;
-      } else {
-        this.sourcesList[type - 1].scrappersList = []
-        this.empty = true;
-      }
-      localStorage.setItem('sidebarData', JSON.stringify(this.sourcesList));
-    });
-  }
-
-  getIcon(type: string): string {
-    return this.commonService.getIcon(type);
-  }
-
-  openNewScrapperDialog(status: any, type?: any) {
-    const dialog = this.dialog.open(CreateScraperIntialiserComponent, {
-      data: {
-        activechooseBox: status,
-        type: type
-      },
-      backdropClass: 'backdrop-background',
-    });
-    dialog.afterClosed().subscribe(result => {
-      if (result) {
-        this.retriveAllJobs(result.type)
-      }
-    });
-  }
-
-  toggle(name: string, event?: any) {
-    if (event) {
-      event.stopPropagation();
-    }
-    this.sourcesList.forEach((source: any) => {
-      if (source.name === name) {
-        source.expand = !source.expand;
-        if (source.expand) {
-          this.retriveAllJobs(source.type);
+          
         }
-      }
-    });
-    localStorage.setItem('sidebarData', JSON.stringify(this.sourcesList));
+      })
+    );
+    
+
+     // Subscribe to route changes
+     this.subscriptions.push(
+      this.router.events.subscribe(() => {
+        this.currentRoute = this.router.url;
+        this.currentRoute = this.router.url.split('/')[1];
+       
+      })
+    );
+
+
+    
+
+
+   
+   
+    
+
+    this.subscriptions.push(
+      this.store.select(selectLoading).subscribe(isLoading => {
+        this.loading = isLoading;
+        console.log('Loading state:', isLoading);
+      })
+    );
+    
+    // Subscribe to the Work Campaign Base data
+    this.subscriptions.push(
+      this.store.select(selectWorkCampaigns).subscribe((data:any) => {
+        console.log('Work Campaign Base data:', data);
+
+        if (data) {
+          this.treeData[0].childrens = data.map((campaign: any) => ({
+            name: campaign.campaignName,
+            id: campaign.campaignId,
+            emoji: campaign.emoji,
+            color: campaign.color,
+            status: campaign.status,
+            ...campaign
+          }));
+        }
+      })
+    );
+    
+    // Subscribe to My Favorite data
+    this.subscriptions.push(
+      this.store.select(selectFavoriteCampaigns).subscribe((data: any) => {
+        if (data) {
+          this.treeData[1].childrens = data.map((campaign: any) => ({
+            name: campaign.campaignName,
+            id: campaign.campaignId,
+            emoji: campaign.emoji,
+            color: campaign.color,
+            status: campaign.status,
+            ...campaign
+          }));
+        }
+      })
+    );
+    
+    // Subscribe to Shared with me data
+    this.subscriptions.push(
+      this.store.select(selectSharedWithMeCampaigns).subscribe((data: any) => {
+        if (data ) {
+          this.treeData[2].childrens = data.map((campaign: any) => ({
+            name: campaign.campaignName,
+            id: campaign.campaignId,
+            emoji: campaign.emoji,
+            color: campaign.color,
+            status: campaign.status,
+            ...campaign
+          }));
+        }
+      })
+    );
+    
+    // Subscribe to Shared by me data
+    this.subscriptions.push(
+      this.store.select(selectSharedByMeCampaigns).subscribe((data: any) => {
+        if (data) {
+          this.treeData[3].childrens = data.map((campaign: any) => ({
+            name: campaign.campaignName,
+            id: campaign.campaignId,
+            emoji: campaign.emoji,
+            color: campaign.color,
+            status: campaign.status,
+            ...campaign
+          }));
+        }
+      })
+    );
+    
+    // Subscribe to My Campaign Base data
+    this.subscriptions.push(
+      this.store.select(selectMyCampaigns).subscribe((data: any) => {
+        if (data ) {
+          this.treeData[4].childrens = data.map((campaign: any) => ({
+            name: campaign.campaignName,
+            id: campaign.campaignId,
+            emoji: campaign.emoji,
+            color: campaign.color,
+            status: campaign.status,
+            ...campaign
+          }));
+        }
+      })
+    );
+
+
+    console.log("treeData",this.treeData)
+
+  } 
+  ngOnDestroy(): void {
+    // Clean up subscriptions to prevent memory leaks
+    this.subscriptions.forEach(sub => sub.unsubscribe());
   }
 
-  navigtetoTheScraper(id: any, step: any,jobtype:any) {
-    this.sourcesList.forEach((source: any) => {
-      source.active = source.type === jobtype;
-      
-    });
-    localStorage.setItem('sidebarData', JSON.stringify(this.sourcesList));
-    for (let eachsource in this.sourcesList){
-      this.sourcesList[eachsource].scrappersList.forEach((eachjobscrapper: any) => {
-        eachjobscrapper.active = eachjobscrapper.jobId === id;
-      });
+  navigateTo(each: any): void {
+    this.commonService.currentCampaignId=''
+    this.commonService.currentSource = each.path;
+    this.router.navigate([`#/${each.path}`]);
+    // this.router.navigateByUrl(`/#/${each.path}`);
+  }
+
+  toggleData(each: any): void {
+    each.expanded = !each.expanded;
+    
+ 
+}
+
+navigateTodetails(sub: any, parentpath: any) {
+  this.commonService.currentCampaignId = sub.id;
+  this.commonService.currentSource = parentpath;
+  this.router.navigate([`${parentpath}/campaign-details/${sub.id}`]);
+
+}
+
+// deleteCampaign(campaignId: any) {
+   
+//  const dialogref =  this.dialog.open(DeleteAlertComponent, {
+//     backdropClass: 'backdrop-background',
+//     data: {
+//       campaignId: campaignId,
+//     }
+//   })
+
+
+
+
+
+// }
+
+createCampaign() {
+  this.dialog.open(CreateCampaignComponent, {
+    backdropClass: 'backdrop-background',
+    
+  })
+}
+
+
+
+
+openInNewTab(campaignDetails: any, menu: MatMenu, event: any, parentpath: any) {
+  const url = this.router.serializeUrl(
+    this.router.createUrlTree([`${parentpath}/campaign-details/${campaignDetails.id}`])
+  );
+  
+  window.open(url, '_blank');
+  
+  menu.closed.emit();
+}
+
+
+
+addToFavorites(campaignDetails: any,menu:MatMenu,event: any) {
+  this.favloader=true;
+  event.stopPropagation();
+  this.campaignService.addToFav(campaignDetails.id).subscribe((res: any) => {
+    this.favloader=false;
+    if(res.responseCodeJson.code ==200){
+      menu.closed.emit();
+      this.store.dispatch(addToFavorites({ campaignDetails }));
+      this.toastNotification.addNotification(
+        "Added to Favorites",
+        "",
+        NotificationEnum.SUCCESS
+      );
+
+
+    } else if(res.responseCodeJson.code ==409){
+      this.toastNotification.addNotification(
+        "Campaign already in favourite",
+        "",
+        NotificationEnum.DANGER
+      );
+
 
     }
     
-    
-    this.communicationService.callingdataFromSidebar(id)
-    switch (step) {
-      case 1:
-        this.router.navigateByUrl(`scrapper-setup/profilestoscrape/${id}`);
-        break;
-      case 2:
-        this.router.navigateByUrl(`scrapper-setup/launchsettings/${id}`);
-        break;
-      case 3:
-        this.router.navigateByUrl(`launching-section/${id}`);
-        break;
-      default:
-        this.router.navigateByUrl(`scrapper-setup/profilestoscrape/${id}`);
-        break;
+  })
+ 
+}
+
+
+archive(campaignDetails: any,menu:MatMenu,event: any) {
+  this.archiveloader=true;
+  event.stopPropagation();
+  console.log('campaignDetails', campaignDetails)
+  this.campaignService.addToArchive(campaignDetails.id).subscribe((res: any) => {
+    this.archiveloader=false;
+    if(res.code ==200){
+      menu.closed.emit();
+      this.store.dispatch(addToArchives({ campaignDetails }));
+      this.toastNotification.addNotification(
+        "Campaign Archived",
+        "",
+        NotificationEnum.SUCCESS
+      );
     }
-  }
+  })
+}
 
-  
-
-  callindashboard(name: any, type: any) {
-    this.sourcesList.forEach((source: any) => {
-      source.active = source.name === name;
-    });
-    switch (type) {
-      case 1:
-        this.router.navigateByUrl(``);
-        break;
-      case 2:
-        this.router.navigateByUrl(`/linkedin-company-scraper`);
-        break;
+trash(campaignDetails: any,menu:MatMenu,event: any,source: any) {
+  this.trashloader=true;
+  event.stopPropagation();
+  console.log('campaignDetails', campaignDetails)
+  this.campaignService.addToTrash(campaignDetails.id).subscribe((res: any) => {
+    this.trashloader=false;
+    if(res.responseCodeJson.code ==200){
+      menu.closed.emit();
+      this.store.dispatch(addToTrash({ campaignDetails }));
+      this.store.dispatch(deleteCampaign({ source, campaignDetails }));
+      this.commonService.updateCampaignData(campaignDetails.id)
+      this.toastNotification.addNotification(
+        "Campaign Trashed",
+        "",
+        NotificationEnum.SUCCESS
+      );
     }
-  }
+  })
+}
 
-  addScrapperinaCatregory(event: any, type: any) {
-    event?.stopPropagation();
-    this.openNewScrapperDialog(false, type);
-  }
 
-  openSearchCampaign() {
-    const dialog = this.dialog.open(SearchScraperComponent, {
-      backdropClass: 'backdrop-background',
-    });
-    dialog.afterClosed().subscribe(result => {
-      // Handle after dialog close actions if needed
-    });
-  }
 
-  
+
+deleteCampaign(campaignDetails: any, menu: MatMenu, event: any, source: any) {
+  this.deleteloader = true;
+  event.stopPropagation();
+  this.campaignService.deleteCampaign(campaignDetails.id).subscribe((res: any) => {
+    this.deleteloader = false;
+    if(res.responseCodeJson.code == 200) {
+      menu.closed.emit();
+      this.commonService.updateCampaignData(campaignDetails.id)
+      // Pass the source parameter to the action
+      this.store.dispatch(deleteCampaign({ source, campaignDetails }));
+      this.toastNotification.addNotification(
+        "Campaign Deleted",
+        "",
+        NotificationEnum.DANGER // Note: Fixed the enum value to match your notification types
+      );
+    }
+  });
+}
+
 }

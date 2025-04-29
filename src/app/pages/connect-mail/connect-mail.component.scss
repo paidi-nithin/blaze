@@ -1,0 +1,120 @@
+.login-wrapper {
+    min-height: 100vh;
+    font-family: 'Inter';
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #f5f7fa 0%, #e4e8eb 100%);
+    padding: 20px;
+  
+    .login-container {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      width: 100%;
+      max-width: 440px;
+      padding: 40px;
+    }
+  
+    .brand-logo {
+      text-align: center;
+      margin-bottom: 14px;
+      
+      img {
+        height: 62px;
+        width: auto;
+      }
+    }
+  
+    .login-form {
+      h1 {
+        font-size: 24px;
+        font-weight: 600;
+        color: #1a1a1a;
+        text-align: center;
+        margin-bottom: 8px;
+      }
+  
+      .subtitle {
+        text-align: center;
+        margin-bottom: 32px;
+        color: #18181866;
+        font-size: 14px;
+        font-weight: 500;
+      }
+  
+      .form-group {
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        // gap: 8px;
+        h2{
+            font-family: 'Inter';
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 15.68px;
+            letter-spacing: 0.02em;
+            text-align: left;
+            text-underline-position: from-font;
+            text-decoration-skip-ink: none;
+
+        }
+        
+  
+        mat-form-field {
+          width: 100%;
+        }
+      }
+  
+      .form-footer {
+        margin-top: 32px;
+        text-align: center;
+        display: flex;
+        justify-content: center;
+        
+  
+        .connect-btn {
+          min-width: 200px;
+          height: 48px;
+          font-size: 16px;
+          text-transform: none;
+          border-radius: 6px;
+        }
+      }
+    }
+
+   
+  }
+  
+  @media (max-width: 480px) {
+    .login-container {
+      padding: 24px;
+    }
+    
+    .login-form h1 {
+      font-size: 20px;
+    }
+    
+    .connect-btn {
+      width: 100%;
+    }
+  }
+  .error-spacing{
+    color: #FA336F;
+  }
+  .primary_Normal_Button_Blue{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .goToGoogleGuide{
+    text-decoration: none;
+    color: var(--alore-main-blue);
+    position: relative;
+    cursor: pointer;
+
+  }
+  .submitbutton{
+    height: 53px;
+    width: 140px;
+  }

@@ -25,6 +25,10 @@
         justify-content: center;
         align-items: center;
         padding: 0px;
+        @media screen and (min-width:1400px) {
+          margin-top: 24px;
+          
+        }
   
         &:hover {
           background: #334BFA33;
@@ -97,7 +101,6 @@
         padding: 11px;
         box-shadow: none;
         border: none;
-        background: none;
   
         img {
           width: 40px;
@@ -197,8 +200,8 @@
   
   }
   .small_Avatar_No_Image_Not_Online {
-    width: 32px !important;
-    height: 32px !important;
+    width: 49px !important;
+    height: 49px !important;
   
     .small_Avatar_No_Image_Not_Online_Initial {
       font-size: 18px !important;
@@ -231,7 +234,7 @@
     transform: translateY(-100%);
     visibility: visible;
     opacity: 1;
-    width: 53px;
+    width: 62px;
     min-height: 24px;
     border-radius: 10px;
   }
@@ -259,4 +262,7 @@
 }
   
 
+}
+.logout-button{
+  background: none !important;
 }

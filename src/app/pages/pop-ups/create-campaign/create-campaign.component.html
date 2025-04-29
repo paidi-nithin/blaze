@@ -1,0 +1,133 @@
+<section class="alert-container create-new-campaign-base-container">
+    <div class="header_Customize_Days">
+      <section class="icon_And_Header">
+        <div class="icon_Inside_Header">
+            <img src="../../../../assets/icons/icon-wallet.svg" alt="" style="width: 24px;">
+        </div>
+        <div class="Text_Inside_Header">
+            <p>Create a new campaign</p>
+            <span>Campaign to automate your email</span>
+        </div>
+      </section>
+
+      <button class="alore_blue_Close_Button" (click)="dialogRef.close()">
+        <img src="../../../../assets/icons/alore_Blue_Close.svg" alt="" />
+      </button>
+    </div>
+
+<div class="alternateText">
+    <form class="body_Div_Tag" [formGroup]="campaignForm" (ngSubmit)="createCampaign()">
+        <div class="form-group mb-2">
+            <h3>Choose Base
+                <span class="info_icon" matTooltipClass="small_Primary_Tooltip_unique" mat-raised-button matTooltipPosition="above"
+                    matTooltip="Choose where do you want to add your campaign">
+                    <img src="../../../../assets/icon/info_About_Time_Zone.svg" alt="">
+                </span>
+            </h3>
+            <mat-form-field appearance="outline" class="full-width">
+                <mat-select formControlName="type" placeholder="Select Base">
+                    <mat-option value="Work Campaign Base">Work Campaign Base</mat-option>
+                    <mat-option value="My Campaign Base">My Campaign Base</mat-option>
+                </mat-select>
+                <mat-error *ngIf="campaignForm.get('type')?.hasError('required')">
+                    Please select a campaign base
+                </mat-error>
+            </mat-form-field>
+        </div>
+
+        <div class="form-group mb-1">
+            <h3>Campaign Name
+                <span class="required-star">*</span>
+                <span class="info_icon" matTooltipClass="small_Primary_Tooltip_unique" mat-raised-button matTooltipPosition="above"
+                    matTooltip="Enter campaign Name">
+                    <img src="../../../../assets/icon/info_About_Time_Zone.svg" alt="">
+                </span>
+            </h3>
+            <mat-form-field appearance="outline" class="full-width campaign-name-text-filed" >
+                <input matInput formControlName="campaign_name" placeholder="Enter Campaign Name" required>
+                <mat-error *ngIf="campaignForm.get('campaign_name')?.hasError('required')">
+                    Campaign name is required
+                </mat-error>
+                <mat-error *ngIf="campaignForm.get('campaign_name')?.hasError('pattern')">
+                    Campaign name can only contain letters, numbers, underscores, and spaces
+                </mat-error>
+                <mat-error *ngIf="campaignForm.get('campaign_name')?.hasError('sameValue')">
+                    A campaign with this name already exists
+                </mat-error>
+            </mat-form-field>
+        </div>
+        <emoji-mart class="emojiPicker emoji-selection custom-emoji-select-box" *ngIf="showEmoji" set="apple" [totalFrequentLines]=1
+    [showPreview]=false (emojiSelect)="onSelectEmoji($event)" [darkMode]="false" [style]="{
+        position: 'relative',
+        width: '100%',
+        height: '200px'
+    }" [i18n]="{
+        search: 'Search',
+        categories: {
+            search: 'Search results',
+            recent: 'Frequently Used'
+        }
+    }" [skin]="1"></emoji-mart>
+
+        <div class="form-group  mb-2 " >
+            <h3>Choose Emoji
+                <span class="info_icon" matTooltipClass="small_Primary_Tooltip_unique" mat-raised-button matTooltipPosition="above"
+                    matTooltip="Select Emoji">
+                    <img src="../../../../assets/icon/info_About_Time_Zone.svg" alt="">
+                </span>
+            </h3>
+            <button type="button" (click)="emojiHandler()" class="text_Input_Extra_Small" style="margin-top: 0px;">
+                <ngx-emoji input [size]=24 [emoji]="campaignForm.get('campaign_icon_unicode')?.value" set="apple">
+                </ngx-emoji>
+                <img src="../../../../assets/icon/more_Dropdown.svg" alt="" />
+            </button>
+             <!-- Emoji Picker -->
+    
+        </div>
+
+        <div class="form-group  mb-2">
+            <h3>Choose Color
+                <span class="info_icon" matTooltipClass="small_Primary_Tooltip_unique" mat-raised-button matTooltipPosition="above"
+                    matTooltip="Select Color">
+                    <img src="../../../../assets/icon/info_About_Time_Zone.svg" alt="">
+                </span>
+            </h3>
+            <button type="button" (click)="showColorPicker = true; showEmoji = false; $event.stopPropagation()" 
+                [matMenuTriggerFor]="colorSelection" class="text_Input_Extra_Small" style="margin-top: 0px;">
+                <section class="inside_Button_Div">
+                    <div class="backgroundColor" id="backgroundColor" [style.backgroundColor]="color"></div>
+                    <img src="../../../../assets/icon/more_Dropdown.svg" alt="" />
+                </section>
+            </button>
+        </div>
+    </form>
+    
+   
+</div>
+
+<div class="actionButtons">
+    <button type="submit" (click)="createCampaign()" [disabled]="!campaignForm.valid || loader"
+        class="popup_Primary_Extra_Small_Button width_ex_sm">
+        <div class="spinner localSpinner" *ngIf="loader"></div>
+        <span *ngIf="!loader">Create</span>
+    </button>
+    <button class="secondary_Normal_Button_Blue cancel-button" (click)="dialogRef.close()">
+        Cancel
+    </button>
+</div>
+
+<!-- Color Picker Menu -->
+<mat-menu class="menu-transparent-bg padding-adji" #colorSelection="matMenu" [hasBackdrop]="false">
+    <div *ngIf="showColorPicker" class="color-selection-container">
+        <button *ngFor="let colors of colorSelections; index as indexOfelement" 
+            (click)="color = colors; num = indexOfelement">
+            <div class="color-element" [ngStyle]="{ 'background-color': colors }"></div>
+        </button>
+    </div>
+</mat-menu>
+
+<svg display="none">
+    <symbol id="info-icon">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M9 1.75C5.27208 1.75 2.25 4.77208 2.25 8.5C2.25 12.2279 5.27208 15.25 9 15.25C12.7279 15.25 15.75 12.2279 15.75 8.5C15.75 4.77208 12.7279 1.75 9 1.75ZM0.75 8.5C0.75 3.94365 4.44365 0.25 9 0.25C13.5563 0.25 17.25 3.94365 17.25 8.5C17.25 13.0563 13.5563 16.75 9 16.75C4.44365 16.75 0.75 13.0563 0.75 8.5ZM9 7C9.41421 7 9.75 7.33579 9.75 7.75V11.5C9.75 11.9142 9.41421 12.25 9 12.25C8.58579 12.25 8.25 11.9142 8.25 11.5V7.75C8.25 7.33579 8.58579 7 9 7ZM9 6.25C9.41421 6.25 9.75 5.91421 9.75 5.5C9.75 5.08579 9.41421 4.75 9 4.75C8.58579 4.75 8.25 5.08579 8.25 5.5C8.25 5.91421 8.58579 6.25 9 6.25Z" fill="#334BFA"/>
+    </symbol>
+</svg>

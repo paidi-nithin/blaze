@@ -19,7 +19,8 @@ export class BreadcrumbComponent implements OnInit {
   }
 
   navigate(link: string) {
-    this.selectedLink.emit(link)
-    this.router.navigateByUrl(link);
+    // this.selectedLink.emit(link)
+    console.log(link);
+    this.router.navigate([link]);
   }
 }

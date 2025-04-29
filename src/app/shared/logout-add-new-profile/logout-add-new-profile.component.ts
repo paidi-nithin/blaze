@@ -153,7 +153,7 @@ export class LogoutAddNewProfileComponent implements OnInit {
   
 
   signIn() {
-    const signUpLink: string = `https://auth.alore.io/?returnto=${environment.returnUrl}&newAccount=true`
+    const signUpLink: string = `https://auth.alore.io/?returnto=${environment.projectUrl}&newAccount=true`
     this.document.location.href = signUpLink
   }
 

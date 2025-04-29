@@ -1,0 +1,181 @@
+<div class="table-loader" *ngIf="isLoading">
+    <table>
+        <tr><th><div class="skeleton-box"></div></th></tr>
+        <tr><td><div class="skeleton-box"></div></td></tr>
+        <tr><td><div class="skeleton-box"></div></td></tr>
+        <tr><td><div class="skeleton-box"></div></td></tr>
+        <tr><td><div class="skeleton-box"></div></td></tr>
+        <tr><td><div class="skeleton-box"></div></td></tr>
+    </table>
+  </div>
+  <div class="campaign-detail-container" *ngIf="!isLoading">
+    <div class="table-container result-container">
+        <div
+            class="
+                responsive-table-container
+                scroll-horiz
+                warm-cehck-tab
+            ">
+            <table
+                mat-table
+                [dataSource]="dataSource">
+  
+                <!-- campaign name section-->
+                <ng-container
+                    *ngFor="let column of columns; let i = index;"
+                    [matColumnDef]="column">
+                    <th
+                        mat-header-cell
+                        *matHeaderCellDef
+                        [class.text-center]="column !== 'date'">
+                        <span *ngIf="column !== 'select'">
+                            {{filterTableHeader(column)}}
+                        </span>
+  
+                    </th>
+                    <td mat-cell *matCellDef="let element" [class.no-border]="element.type !== 'Reply sent' && column === 'date'">
+  
+                        <div *ngIf="!columnVisibility(column)" class="column-visibilty" [class.align-center-td]="column !== 'date' && column !== 'type_of_mail'">
+  
+                          <!-- type section  -->
+                          <div class="elemet-center" style="width: 112px;" *ngIf="column === 'type_of_mail'">
+                            <div class="type-of-mail" [class.reply-mail]="element.type === 'Reply sent'">
+                              {{element.type}}
+  
+                            </div>
+                          </div>
+  
+                            <!-- total sent section -->
+                            <div class="text-center" style="width: 75px;" *ngIf="column === 'total_sent'">
+                                <div class="count">
+                                    <!-- {{element.totalMailSend}} -->
+                                    {{getvalue(element.totalMailSend)}}
+                                </div>
+                            </div>
+  
+                            <!-- to be sent section -->
+                            <div class="text-center" style="width: 75px;" *ngIf="column === 'to_be_sent'">
+                                <div class="count">
+                                  {{getvalue(element.toBeSend)}}
+                                    <!-- {{element.toBeSend}} -->
+                                </div>
+                            </div>
+  
+                           <!-- inbox section -->
+                            <div class="text-center" style="width: 75px;" *ngIf="column === 'inbox'">
+                                <div class="count">
+                                  {{getvalue(element.inbox)}}
+                                    <!-- {{element.inbox}} -->
+                                </div>
+                            </div>
+  
+                            <!-- category section -->
+                            <div class="text-center" style="width: 75px;" *ngIf="column === 'category'">
+                                <div class="count">
+                                  {{getvalue(element.other)}}
+                                    <!-- {{element.other}} -->
+                                </div>
+                            </div>
+  
+                            <!-- spam section -->
+                            <div class="text-center" style="width: 75px;" *ngIf="column === 'spam'">
+                                <div class="count">
+                                  {{getvalue(element.spam)}}
+                                    <!-- {{element.spam}} -->
+                                </div>
+                            </div>
+  
+                            <!-- opened -->
+                            <div class="text-center" style="width: 75px;" *ngIf="column === 'opened'">
+                              <div class="count">
+                                  {{getvalue(element.opened)}}
+                              </div>
+                          </div>
+                          <!-- <replied -->
+                              <div class="text-center" style="width: 75px;" *ngIf="column === 'replied'">
+                                  <div class="count">
+                                      
+                                      {{getvalue(element.replied)}}
+                                  </div>
+                              </div>
+                              <!-- starred -->
+                              <div class="text-center" style="width: 75px;" *ngIf="column === 'starred'">
+                                  <div class="count">
+                                     
+                                      {{getvalue(element.starred)}}
+                                  </div>
+                              </div>
+  
+                            <!-- create date section -->
+                            <div style="width: 150px;" class="date-copy" *ngIf="column === 'date'">
+                                <div>
+                                  <p class="date-text" *ngIf="element.type !== 'Reply sent'">{{element.date | date: 'dd MMM, yyyy'}}</p>
+                                </div>
+                            </div>
+                        </div>
+  
+                    </td>
+                </ng-container>
+  
+                <tr
+                    mat-header-row
+                    *matHeaderRowDef="getFilteredColumn; sticky: true">
+                </tr>
+                <tr mat-row
+                    *matRowDef="let row; columns: getFilteredColumn;">
+                </tr>
+            </table>
+        </div>
+    </div>
+  
+    <!-- show hide menu dialog -->
+    <mat-menu
+        class="hide-column"
+        #hideColumn="matMenu">
+        <div class="hide-column-card">
+            <div class="header">
+                <span>Hide Columns</span>
+            </div>
+            <div
+                (click)="$event.stopPropagation()"
+                class="body scroll-vertical">
+                <div
+                    class="column-label-wrapper"
+                    *ngFor="let col of columns">
+                    <label
+                        class="toggle_Primary_Medium_Label">
+                      <input
+                        #checkBoxEl
+                        type="checkbox"
+                        [disabled]="col == 'mail_sequence'"
+                        [checked]="!columnVisibility(col)"
+                        (change)="onHideColumn(col, checkBoxEl.checked)"
+                        class="toggle_Primary_Medium_Input">
+                      <span class="toggle_Primary_Medium_Inner round"></span>
+                    </label>
+                    <span
+                        class="column-label">
+                        {{filterTableHeader(col)}}
+                    </span>
+                </div>
+            </div>
+            <div
+                (click)="$event.stopPropagation()"
+                class="footer">
+                <button
+                    [disabled]="hidedColumn.length <= 0"
+                    (click)="hidedColumn = []"
+                    class="popup_Primary_Extra_Extra_Small_Button">
+                    Show All
+                </button>
+                <button
+                    class="popup_Primary_Extra_Extra_Small_Button"
+                    [disabled]="hidedColumn.length === columns.length"
+                    (click)="hidedColumn = columns">
+                    Hide All
+                </button>
+            </div>
+        </div>
+    </mat-menu>
+  </div>
+  

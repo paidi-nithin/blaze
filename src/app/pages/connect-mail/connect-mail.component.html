@@ -1,0 +1,81 @@
+<div class="login-wrapper">
+    <div class="login-container">
+      <div class="brand-logo">
+        <img src="../../../assets/icons/d-logo.svg" alt="Alore Logo">
+      </div>
+
+      <form [formGroup]="emailForm" (ngSubmit)="connectEmail()" class="login-form">
+        <h1>Connect Your Email</h1>
+        <p class="subtitle">Connect your Gmail, Outlook or other email accounts to get started. Alore follows <span class="goToGoogleGuide"(click)="goToGoogleGuide()">Google API Services User Data Policy </span> for secure data handling.</p>
+
+       
+
+        <div class="form-group">
+          <h2>Full Name</h2>
+        <mat-form-field appearance="outline">
+          <input matInput 
+          autofocus
+                 placeholder="Enter your Full name"
+                 formControlName="fullname">
+          <mat-error class="error-spacing" *ngIf="emailForm.get('fullname')?.hasError('required')">
+            Fullname is required
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+        <div class="form-group">
+          <h2>Email Address</h2>
+        <!-- <mat-form-field floatLabel="auto" class="form-field" appearance="outline">
+          <input matInput 
+                 type="email" 
+                 placeholder="Enter your business email addess" 
+                 formControlName="email"
+                 aria-label="Email">
+          <mat-error class="error-spacing" *ngIf="emailForm.get('email')?.hasError('required')">
+            Email is required
+          </mat-error>
+          <mat-error class="error-spacing"  *ngIf="emailForm.get('email')?.hasError('email')">
+            Please enter a valid email
+          </mat-error>
+          <mat-error class="error-spacing" *ngIf="emailForm.get('email')?.hasError('alreadyIntegrated')">
+            This email is already integrated
+          </mat-error>
+        </mat-form-field> -->
+        <mat-form-field floatLabel="auto" class="form-field" appearance="outline">
+          <input matInput 
+                 type="email" 
+                 placeholder="Enter your business email address" 
+                 formControlName="email"
+                 (input)="onEmailInput()"
+                 aria-label="Email">
+          <mat-error class="error-spacing" *ngIf="emailForm.get('email')?.errors?.['required']">
+            Email is required
+          </mat-error>
+          <mat-error class="error-spacing" *ngIf="emailForm.get('email')?.errors?.['email']">
+            Please enter a valid email
+          </mat-error>
+          <!-- <mat-error class="error-spacing" *ngIf="emailForm.get('email')?.errors?.['alreadyIntegrated']">
+            This email is already integrated
+          </mat-error> -->
+          <mat-error class="error-spacing" *ngIf="emailForm.get('email')?.errors?.['invalidDomain']">
+            Please use a business email address.
+          </mat-error>
+        </mat-form-field>
+        
+      </div>
+
+        <div class="form-footer">
+        
+          
+          <button 
+                  class="primary_Normal_Button_Blue submitbutton"
+                  type="submit"
+                 
+                  [disabled]="emailForm.invalid || loading">
+            <div class="spinner" *ngIf="loading" style="width:20px; height: 20px;"></div>
+            <span  style="font-size: 14px;" *ngIf="!loading">Connect Email</span>
+          </button>
+        </div>
+      </form>
+    </div>
+</div>

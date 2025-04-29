@@ -8730,7 +8730,7 @@ textarea:focus {
   bottom: 0;
   content: "";
   position: absolute;
-  width: 100%;
+  width: 99%;
   background-color: #334bfa;
 }
 
@@ -8770,11 +8770,10 @@ textarea:focus {
   content: "";
   position: absolute;
   transition: position 100ms ease-in-out;
-  width: 100%;
+  width: 98%;
   background: #334bfa;
 }
 
-.tab_Layout_Icon {}
 
 
 
@@ -13215,4 +13214,21 @@ input[type=number] {
     letter-spacing: 0.02em;
     text-align: left;
     margin-top: 4px;
+}
+.scroll-vertical{
+  &::-webkit-scrollbar-track {
+      border-radius: 50px;
+      padding-left: 10px;
+      background-color: #e4e4e4;
+  }
+  &::-webkit-scrollbar {
+      width: 3px;
+      padding-left: 10px;
+      border-radius: 50px;
+      background-color: #acacac;
+  }
+  &::-webkit-scrollbar-thumb {
+      padding-left: 10px;
+      background-color: #334BFA;
+  }
 }

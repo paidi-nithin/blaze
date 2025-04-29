@@ -5,10 +5,8 @@
         <app-sidemenu></app-sidemenu>
         <div style="display: contents;">
 
-            <app-side-bar *ngIf="!layoutservice.getSidebarStatus && !WindowUrl.includes('scrapper-setup')  && !WindowUrl.includes('scrapbase')" >
+            <app-side-bar   *ngIf="!layoutservice.getSidebarStatus" >
             </app-side-bar>
-            <app-details-progress-bar *ngIf="!layoutservice.getSidebarStatus && WindowUrl.includes('scrapper-setup')  && !WindowUrl.includes('scrapbase')" ></app-details-progress-bar>
-            <app-category-sidebar *ngIf="!layoutservice.getSidebarStatus && !WindowUrl.includes('scrapper-setup') && WindowUrl.includes('scrapbase')"></app-category-sidebar>
        
 
         </div>
@@ -17,7 +15,7 @@
     </div>
 
     <!-- main container -->
-    <div class="content-container">
+    <div class="content-container ">
         <!-- <app-header></app-header> -->
         <div  class="router-outlet-container">
             <router-outlet></router-outlet>

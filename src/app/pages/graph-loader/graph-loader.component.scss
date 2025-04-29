@@ -1,0 +1,224 @@
+.chart {
+    background: #ffffff;
+    border: 1px solid rgba(24, 24, 24, 0.1);
+    border-radius: 10px;
+    margin-left: 30px;
+    padding: 32px;
+    margin-left: 0px;
+    min-height: 430px;
+    position: relative;
+    }
+  
+    .chart-header {
+      display: flex;
+      justify-content: space-between;
+    }
+  
+    .chart-header-title {
+      align-items: center;
+      color: var(--alore-main-blue);
+      display: flex;
+      font-family: "Inter";
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 132%;
+      letter-spacing: 0.01em;
+    }
+  
+    .chart-dropdown {
+      background: #FFFFFF;
+      border: 1px solid rgba(24, 24, 24,0.5);
+      border-radius: 10px;
+      box-sizing: border-box;
+      height: 40px;
+      width: 150px;
+    }
+  
+    .chart-dropdown-text {
+      color: rgba(24, 24, 24, 0.7);
+      font-family: 'Inter';
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 112%;
+    }
+  
+    .chart-total-wrapper {
+      display: flex;
+      flex-direction: column;
+      margin-top: 32px;
+    }
+  
+    .chart-total-like-wrapper {
+      display: flex;
+    }
+  
+    .chart-body {
+      align-items: center;
+      display: flex;
+      justify-content: space-between;
+    }
+  
+    .chart-demo {
+      display: flex;
+    }
+  
+    .chart-desc {
+      font-family: "Inter";
+      font-style: normal;
+      font-weight: 600;
+      font-size: 12px;
+      line-height: 130%;
+      letter-spacing: 0.03em;
+      color: rgba(24, 24, 24, 0.7);
+    }
+  
+    .chart-desc + .chart-desc {
+      margin-left: 32px;
+    }
+  
+    .chart-icon-desc {
+      color: rgba(24, 24, 24, 0.7);
+      font-family: "Inter";
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-left: 8px;
+    }
+  
+    .chart-blue-icon {
+      background-color: var(--alore-main-blue);
+    }
+  
+    .chart-purple-icon {
+      background-color: #7F33FA;
+    }
+  
+    .chart-icon {
+      border-radius: 4px;
+      height: 12px;
+      width: 12px;
+    }
+  
+    .chart-icon-wrapper {
+      align-items: center;
+      display: flex;
+      justify-content: center;
+    }
+  
+    .chart-icon-wrapper + .chart-icon-wrapper {
+      margin-left: 32px;
+    }
+  
+    .chart-bar-chart-wrapper {
+      margin-top: 32px;
+    }
+  
+    .chart-has-not-started-text {
+      font-family: Inter;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0px;
+      line-height: 18px;
+      margin-bottom: 100px;
+      margin-top: 8px;
+      text-align: center;
+    }
+  
+    .chart-has-not-started-figure {
+      align-items: center;
+      display: flex;
+      justify-content: center;
+      margin-top: 79px;
+      width: 419px;
+    }
+  
+    .chart-has-not-started-img {
+      height: 146.57px;
+      width: 191.79px;
+    }
+  
+    .skeleton-header-top {
+      height: 40px;
+      margin-bottom: 4px;
+      width: 100%;
+    }
+  
+    .skeleton-header-bottom {
+      height: 12px;
+      width: 100%;
+    }
+  
+    .skeleton-container-body {
+      display: flex;
+      flex-direction: row;
+      margin-top: 10px;
+      position: absolute;
+      height: 240px;
+      width: 92%;
+    }
+  
+    .skeleton-body-half {
+      height: auto;
+      width: 90px;
+    }
+  
+    .skeleton-body-full {
+      height: auto;
+      margin-left: 12px;
+      width: 90px;
+    }
+  
+    .skeleton-container-footer {
+      display: flex;
+      justify-content: flex-start;
+      margin-top: 8px;
+      position: absolute;
+      width: 100%;
+      /* left: 0px; */
+      bottom: 0px;
+      height: 11%;
+    }
+  
+    .skeleton-footer {
+      height: 40px;
+      width: 92%;
+    }
+  
+    .skeleton {
+      background: rgba(24, 24, 24, 0.05);
+      position: relative;
+      overflow: hidden;
+  
+      &::after {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        transform: translateX(-100%);
+        background-image: linear-gradient(
+          90deg,
+          rgba(#fff, 0) 0,
+          rgba(#fff, 0.2) 20%,
+          rgba(#fff, 0.5) 60%,
+          rgba(#fff, 0)
+        );
+        animation: shimmer 1s infinite;
+        content: '';
+      }
+  
+      @keyframes shimmer {
+        100% {
+          transform: translateX(100%);
+        }
+      }
+    }
+  
+    .skeleton-container {
+      margin-top: 58px;
+    }
+  
+  
+    .app-graph-loader-open  {
+      width: 600px;
+    }

@@ -33,6 +33,10 @@ export class CommunicationService {
   private calllDataFromSidebarsubject =new Subject<any>()
   calllDataFromSidebarObservable$ = this.calllDataFromSidebarsubject.asObservable()
 
+
+  private callSidebarDataSubject =new Subject<any>()
+  callSidebarDataSubjectObservable$ = this.callSidebarDataSubject.asObservable()
+
   
 
 
@@ -70,11 +74,13 @@ export class CommunicationService {
 
   }
 
-  callingdataFromSidebar(status:any){
+callingdataFromSidebar(status:any){
     this.calllDataFromSidebarsubject.next(status)
+}
 
-
-  }
+callLocalSorageData(status:any){
+  this.callSidebarDataSubject.next(status)
+}
 
 
 

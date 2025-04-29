@@ -1,15 +1,12 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { MainLayoutComponent } from '../layout/main-layout/main-layout.component';
-import { ScrapperBaseComponent } from './scrapper-base/scrapper-base.component';
 import { ProfileComponent } from './profile/profile.component';
-import { ScrapperDetailsComponent } from './scrapper-details/scrapper-details.component';
-import { ProfileScrappingComponent } from './profile-scrapping/profile-scrapping.component';
-import { LaunchSettingsComponent } from './launch-settings/launch-settings.component';
-import { LaunchingPageComponent } from './launching-page/launching-page.component';
 import { DashboardComponent } from './dashboard/dashboard.component';
-import { ConnectToLinkedInComponent } from './connect-to-linked-in/connect-to-linked-in.component';
-import { CompanyScraperComponent } from './company-scraper/company-scraper.component';
+import { NotFoundComponent } from './not-found/not-found.component';
+import { CampaignDetailsComponent } from './campaign-details/campaign-details.component';
+import { VerifyCodeComponent } from './verify-code/verify-code.component';
+import { ConnectMailComponent } from './connect-mail/connect-mail.component';
 
 
 
@@ -19,49 +16,33 @@ const routes: Routes = [
     component: MainLayoutComponent,
     children: [
       {
-        path: '',
-        // component: ScrapperBaseComponent ,
+        path: '#/:source',
         component:DashboardComponent
       },
-      {
-        path:'linkedin-company-scraper',
-        component:CompanyScraperComponent
-
-      },
-      {
-        path:"scrapper-setup/:id",
-        component:ScrapperDetailsComponent
-      },
-      {
-        path:'scrapper-setup/profilestoscrape/:id',
-        component: ProfileScrappingComponent
-      },
-      {
-        path:'scrapper-setup/launchsettings/:id',
-        component: LaunchSettingsComponent
-      },
-      {
-        path:'scrapper-setup/connecttoLinkedIn/:id',
-        component:ConnectToLinkedInComponent
-
-      },
+     
       {
         path:'userProfile',
         component: ProfileComponent
       },
+     
       {
-        path:'launching-section/:id',
-        component: LaunchingPageComponent
+        path: ':source/campaign-details/:campaignid',
+        component:CampaignDetailsComponent
       },
-      {
-        path:'scrapbase',
-        component:ScrapperBaseComponent
-        // component: DashboardComponent
-      },
-      
-      
-      
+     
+      // {
+      //   path:'**',
+      //   component: NotFoundComponent
+      // }
+     
     ],
+  },{
+    path: 'verify-code',
+    component: VerifyCodeComponent,
+  },
+  {
+    path:'connect-email',
+    component: ConnectMailComponent
   }
 ];
 

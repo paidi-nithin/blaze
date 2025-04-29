@@ -1,12 +1,14 @@
 export const environment = {
   production: false,
-  redirectLoginUrl: 'https://accounts.alore.io/#/login?returnto=scrapper.alore.io',
-  // coreBackendUrl:'https://scrapper.alore.io:9098',
-  coreBackendUrl:'https://camp-test.alore.io:9092',
+  redirectLoginUrl: 'https://accounts.alore.io/#/login?returnto=blaze.alore.io',
+   assetIcons: '../../../../assets/icon',
+  // coreBackendUrl:'https://blaze-test.alore.io:9090',
+  // projectUrl:'blaze-test.alore.io', 
+  coreBackendUrl:'https://blaze.alore.io:9098',
+  projectUrl:'blaze.alore.io',
   accountsBaseUrl : 'https://accounts.alore.io:8081',
-  loginPageUrl: 'http://scrapper.alore.io',
+  loginPageUrl: 'http://blaze.alore.io',
   baseUrl: '/app/',
-  clientID:'920341227171-8jbqm3n48ie3ha9ov9eo9slsvh5jmli1.apps.googleusercontent.com', // used while integrating through the google
-  returnUrl :'camp-test.alore.io',
-  assetIcons: '../../../../../assets/icons'
+  clientID:'853197756223-b3t9l73tft8p77801j4fqa0dr7tlvb2d.apps.googleusercontent.com' // used while integrating through the google
+ 
 };

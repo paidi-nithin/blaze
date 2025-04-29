@@ -1,121 +1,166 @@
-<div class="scrap-base-container">
-    <div class="top-header">
-        <div class="header">
-            <h1 class="base-heading">LinkedIn Profile Scraper</h1>
+<div class="dash-board-outer-holder">
+    <div class="header">
+        <div class=" header-title-container">
+            <h1 class="header-title">{{getFormattedSourceName(this.source)}}</h1>
             <app-breadcrumb [data]="breadcrumbData"></app-breadcrumb>
+
+
         </div>
-        <div class = "header-buttons">
-            <button class="alt_Button_Blue_With_Icon_Left addButton" (click)="openNewScrapperDialog(false,1)">
-                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path fill-rule="evenodd" clip-rule="evenodd"
-                      d="M8 0C8.27674 0 8.54216 0.109941 8.73785 0.305628C8.93354 0.501315 9.04348 0.766734 9.04348 1.04348V6.95652H14.9565C15.2333 6.95652 15.4987 7.06646 15.6943 7.26215C15.8901 7.45784 16 7.72326 16 8C16 8.27674 15.8901 8.54216 15.6943 8.73785C15.4987 8.93354 15.2333 9.04348 14.9565 9.04348H9.04348V14.9565C9.04348 15.2333 8.93354 15.4987 8.73785 15.6943C8.54216 15.8901 8.27674 16 8 16C7.72326 16 7.45784 15.8901 7.26215 15.6943C7.06646 15.4987 6.95652 15.2333 6.95652 14.9565V9.04348H1.04348C0.766734 9.04348 0.501315 8.93354 0.305628 8.73785C0.109941 8.54216 0 8.27674 0 8C0 7.72326 0.109941 7.45784 0.305628 7.26215C0.501315 7.06646 0.766734 6.95652 1.04348 6.95652H6.95652V1.04348C6.95652 0.766734 7.06646 0.501315 7.26215 0.305628C7.45784 0.109941 7.72326 0 8 0Z" />
-                  </svg>
-                Add new scraper</button>
+        <button class="alt_Button_Blue_With_Icon_Left new-campaign-button" *ngIf="source=='my-campaign-base' || source == 'work-campaign-base'" (click)="createCampaign()">
+            <span class="alt_Button_Blue_With_Icon_Left_Text">
+                <mat-icon>add</mat-icon>
+                New Warming Campaign
+            </span>
+        </button>
 
-        <button class="alt_Button_Blue_With_Icon_Left" (click)="gotoScrapBase()">List of scrapers</button>
-        
-    </div>
-    </div>
-    <div class="data-base-holder scroll-vertical" *ngIf="!emptyJob" >
-        <div class="data-container" *ngFor="let scrapper of dashboardData"
-            (click)="navigetToScraperdetailsPage(scrapper.jobId,scrapper.step)">
-            <div class="outer-container">
-                <div class="upper-section" [ngStyle]="{'background-color': scrapper.color}">
-                    <button class="three-dots" [matMenuTriggerFor]="moreOption" (click)="$event.stopPropagation()">
-                        <img src="../../../assets/icons/three-dots.svg" />
-                    </button>
-                    <mat-menu class="moreOption" #moreOption="matMenu">
+       
 
-                        <button style="margin: 0px 0px 4px 0px;"  (click)="GotoSetup(scrapper.jobId,scrapper.step)">
-                            <img src="../../../assets/mat-icons/mat-edit-icon.svg" />
-                            <span>Set up</span>
+    </div>
+
+    <div class="campaign-list-container scroll-vertical" #campaignListContainer (scroll)="onScroll($event)">
+        <!-- <ng-container> -->
+        <div class="campaign-outer-holder" *ngFor="let campaign of campaignData" (click)="openCampaign(campaign)">
+            <div class="campaign-top-section" [style.background-color]="campaign.color || '#334BFA'">
+                <div class="mat-icon-vert">
+                    <mat-icon icon [matMenuTriggerFor]="menu" (click)="$event.stopPropagation()">more_vert</mat-icon>
+
+                    <mat-menu #menu="matMenu" class="moreOption side-bar-options">
+                        <!-- Open in new tab - always visible for all sources -->
+                        <button (click)="openInNewTab(campaign,menu,$event)">
+                            <img src="../../../assets/icons/open-in-new-tab.svg" />
+                            <span>Open in new tab</span>
                         </button>
-                        <button style="margin: 0px 0px 4px 0px;"
-                            (click)="RenameScrapper(scrapper.jobId,scrapper.jobTitle)">
-                            <img src="../../../assets/mat-icons/mat-rename-icon.svg" />
-                            <span>Rename</span>
+                        
+                        <!-- Only show if source is not my-fav, archive, or trash -->
+                        <button (click)="addToFavorites(campaign,menu,$event)" *ngIf="source != 'my-fav' && source != 'archive' && source != 'trash'">
+                            <div class="spinner" *ngIf="favloader"></div>
+                            <img src="../../../assets/icons/fav-icon.svg" />
+                            <span>Add to favorites</span>
                         </button>
-                        <button style="margin: 0px 0px 4px 0px;" (click)="DeleteScrapper(scrapper.jobId)">
+                        
+                        <!-- Only show if source is my-fav -->
+                        <button  *ngIf="source == 'my-fav'">
+                            <div class="spinner" *ngIf="favloader"></div>
+                            <img src="../../../assets/icons/removefrom-fav.svg" />
+                            <span>Remove from favorites</span>
+                        </button>
+                        <button *ngIf="source == 'my-campaign-base'" >
+                            <!-- <div class="spinner" *ngIf="archiveloader"></div> -->
+                            <img src="../../../assets/mat-icons/mat-add-icon.svg" />
+                            <span>Add to work campaign base</span>
+                        </button>
+                        <!-- Archive option - only show if not in archive or trash -->
+                        <button (click)="archive(campaign,menu,$event)" *ngIf="source != 'archive' && source != 'trash'">
+                            <div class="spinner" *ngIf="archiveloader"></div>
+                            <img src="../../../assets/mat-icons/mat-archive-icon.svg" />
+                            <span>Archive</span>
+                        </button>
+                        
+                        <!-- Remove from archive option - only show if in archive -->
+                        <button *ngIf="source == 'archive'" >
+                            <!-- <div class="spinner" *ngIf="archiveloader"></div> -->
+                            <img src="../../../assets/mat-icons/mat-archive-icon.svg" />
+                            <span>Remove from archive</span>
+                        </button>
+
+
+                        
+                        <!-- Restore from trash option - only show if in trash -->
+                        <button *ngIf="source == 'trash'" >
+                            <!-- <div class="spinner" *ngIf="restoreloader"></div> -->
+                            <img src="../../../assets/icons/restore-icon.svg" />
+                            <span>Restore</span>
+                        </button>
+                        
+                        <!-- Trash option - only show if not in archive or trash -->
+                        <button (click)="trash(campaign,menu,$event)" *ngIf="source != 'archive' && source != 'trash'">
+                            <div class="spinner" *ngIf="trashloader"></div>
                             <img src="../../../assets/mat-icons/mat-delete-icon.svg" />
-                            <span>Delete</span>
+                            <span>Trash</span>
+                        </button>
+                        
+                        <!-- Delete campaign option - only show if not in archive or trash -->
+                        <button (click)="deleteCampaign(campaign,menu,$event)" *ngIf="source != 'archive' && source != 'trash'">
+                            <div class="spinner" *ngIf="deleteloader"></div>
+                            <img src="../../../assets/mat-icons/mat-delete-icon.svg" />
+                            <span>Delete campaign</span>
                         </button>
                     </mat-menu>
+                    
+                    
 
-                    <div [ngStyle]="{'background-color': scrapper.color}" class="emoji-container">
-
-
-                        <ngx-emoji input [size]="50" [emoji]=scrapper.emoji [set]="'google'"
-                            style="margin-top: 9px; margin-left: 3px;">
-                        </ngx-emoji>
-                    </div>
 
                 </div>
-                <div class="lower-section">
-                    <div class="first-row">
-                        <h3 class="scraper-title">{{scrapper.jobTitle}}</h3>
-                        <div  [ngClass]="getClassForJobStatus(scrapper.jobStatus)">
-                            <span>{{scrapper.jobStatus}}</span>
 
-                        </div>
+                <ngx-emoji [size]=50 emoji={{campaign.emoji}} class="emoji-icon">
+                </ngx-emoji>
 
 
-
-                    </div>
-                    <div class="first-row">
-                        <h3 class="scraper-title-sub">Created Date</h3>
-                        <div>
-                            <span class="sub-description">{{formatDate(scrapper.createDate)}}</span>
-
-                        </div>
-
-
+            </div>
+            <div class="campaign-bottom-section">
+                <div class="list-details">
+                    <p class="campaign-title">{{campaign.campaignName}} </p>
+                    <div class="state {{getCampaignStatus(campaign.status)}}">
+                        <span>{{getCampaignStatus(campaign.status)}}</span>
 
                     </div>
-                    <div class="first-row">
-                        <h3 class="scraper-title-sub">Launching Status</h3>
-                        <div>
-                            <span class="sub-description">Launched Manually</span>
+                </div>
+                <div class="list-details">
+                    <p class="side-heading">Campaign started</p>
 
-                        </div>
+                    <p class="data" *ngIf="campaign.daysStarted != null">{{ getTime(campaign.date) }} </p>
+                    <p class="data" *ngIf="campaign.daysStarted == null">Not started yet</p>
+                </div>
+                <div class="list-details">
+                    <p class="side-heading">Mail Sent:</p>
+                    <p class="data">{{ campaign.totalMailSend }}</p>
 
-
-
-                    </div>
-                    <div class="first-row">
-                        <h3 class="scraper-title-sub">Automatic Launches</h3>
-                        <div>
-                            <form class="toggle-button" (click)="$event.stopPropagation()">
-                                <label class="toggle_Primary_Medium_Label media-mt-30 medail-label-30" >
-                                    <input type="checkbox" class="toggle_Primary_Medium_Input" [disabled]="true" />
-                                    <span class="toggle_Primary_Medium_Inner round"></span>
-                                </label>
-
-                            </form>
-
-                        </div>
-
-
-
-                    </div>
-
-
+                </div>
+                <div class="list-details">
+                    <p class="side-heading">Inbox:</p>
+                    <p class="data">{{ campaign.inbox }}
+                        <span class="inbox_Percentage"
+                            [ngClass]="{'green': campaign.inboxPer > 20, 'red': campaign.inboxPer < 20}">
+                            ({{ campaign.inboxPer | number : '2.2-2' }}%)
+                        </span>
+                    </p>
+                </div>
+                <div class="list-details">
+                    <p class="side-heading">Spam</p>
+                    <p class="data">{{ campaign.spam }}
+                        <span class="spam_Percentage"
+                            [ngClass]="{'green': campaign.spamPer < 7, 'red': campaign.spamPer > 7}">
+                            ({{ campaign.spamPer | number : '2.2-2' }}%)
+                        </span>
+                    </p>
                 </div>
 
             </div>
 
         </div>
-        <div *ngIf="dashboardLoader" class = "loading-items">
-            <div *ngFor="let item of [1, 2, 3, 4, 5,6,7]" class="dash-skeleton-board-box skeleton-box">
-            </div>
+        <!-- </ng-container> -->
+
+
+    </div>
+
+    <div class="emptystates" *ngIf="campaignData.length == 0 && !loader">
+        <img src='../../../assets/empty-states-imgaes/emptyStateIlustration.svg' />
+        <p>No Data found! Try again.</p>
+
+
+    </div>
+
+    <div class="skeleton-set-up" *ngIf="loader">
+        <div class="skeleton-box">
+        </div>
+        <div class="skeleton-box">
+        </div>
+        <div class="skeleton-box">
 
         </div>
-        
-        
 
-    </div>
-    <div class = "empty-screen under-development-container" *ngIf="emptyJob">
-        <img src = "../../../assets/empty-states-imgaes/emptyStateIlustration.svg"/>
-        <p class = "empty-message">You haven’t added any scrapers</p>
+
+
     </div>
 
 
@@ -123,4 +168,6 @@
 
 
 
-</div>
+
+
+    <div>

@@ -29,24 +29,31 @@ export class LoginPageComponent {
     let userObj = localStorage.getItem('usrCompObj')
       ? JSON.parse(localStorage.getItem('usrCompObj') || '')
       : '';
-    if (userObj.companyid && userObj.token && userObj.userid) {
-      this.router.navigate(['/']);
+    if (userObj.companyId && userObj.token && userObj.userId) {
+      this.router.navigate([`#/work-campaign-base`]);
     } else {
-      localStorage.removeItem('activeCampaign');
+      // localStorage.removeItem('activeCampaign');
     }
   }
 
   redirectToAccountLoginPage(): void {
     window.location.href = environment.redirectLoginUrl;
   }
+
+
   signIn() {
-    const signUpLink: string = `https://auth.alore.io/?returnto=${environment.returnUrl}`;
-    this.document.location.href = signUpLink;
+    // Check if running on localhost
+    const returnUrl = window.location.href.includes('localhost:4200') 
+      ? 'localhost:4200' 
+      : environment.projectUrl;
+      
+    const signInLink: string = `https://auth.alore.io/?returnto=${returnUrl}`;
+    this.document.location.href = signInLink;
   }
 
   signUp() {
     const signUpLink: string =
-      `https://auth.alore.io/sign-up?returnto=${environment.returnUrl}`;
+      'https://auth.alore.io/sign-up?returnto=blaze.alore.io';
     this.document.location.href = signUpLink;
   }
 

@@ -6,10 +6,10 @@
             <p>User Profile</p>
             <br>
             <div>
-              <app-breadcrumb [data]="breadcrumbData"></app-breadcrumb>
+              <!-- <app-breadcrumb [data]="breadcrumbData"></app-breadcrumb> -->
             </div>
           </div>
-        <button style= "width: 100px"  class="delete_Button width_ex_sml"  [disabled]="disabledButton == true">
+        <button style= "width: 100px" (click)="removeProfile()"  class="delete_Button width_ex_sml"  [disabled]="disabledButton == true">
           Delete Account
         </button>
       </div>

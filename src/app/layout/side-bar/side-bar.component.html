@@ -1,87 +1,172 @@
 <div [style.width.px]="width" class="main-sidebar">
-  <div class="header">
-    <p>Scrapers</p>
-    <button class="menu_Collapse_Button_Large display_Flex item_Center content_Center button-collapse"
-      (click)="layoutService.updateSidebarStatus(!getNavStatus)">
-      <!-- <mat-icon class="icon-arrow-back" [ngStyle]="{'color':'#334bfa !important'}">arrow_back</mat-icon> -->
-      <svg width="16" height="14" viewBox="0 0 16 14" fill="#334BFA" xmlns="http://www.w3.org/2000/svg">
-        <path fill-rule="evenodd" clip-rule="evenodd"
-          d="M8.23119 13.501C7.79526 13.8933 7.08846 13.8933 6.65253 13.501L0.326947 7.80797C-0.108982 7.41563 -0.108982 6.77952 0.326947 6.38718L6.65253 0.694155C7.08846 0.301818 7.79526 0.301818 8.23119 0.694155C8.66712 1.08649 8.66712 1.72261 8.23119 2.11495L3.81121 6.09292H14.8837C15.5002 6.09292 16 6.54273 16 7.09758C16 7.65242 15.5002 8.10223 14.8837 8.10223H3.81121L8.23119 12.0802C8.66712 12.4726 8.66712 13.1086 8.23119 13.501Z" />
-      </svg>
-
-    </button>
-  </div>
-  
-  <section class="search-field">
-    <div class="text_Input_Extra_Small_local search-scraper" (click)="openSearchCampaign()"  (focus)="false" aria-readonly="true">
-      <!-- <input readonly placeholder="Search by a scraper name" 
-        (click)="openSearchCampaign()" /> -->
-        <p>Search by a scraper name</p>
-      <img src="../../../assets/icons/search_icon.svg" alt="" />
-    </div>
-  </section>
- 
-
-
-
-
-
-
-
-  <div class="data">
-    <div class="sources-data-triggers" *ngFor="let source of sourcesList">
-      <div (click)="callindashboard(source.name,source.type)" class="source" [ngClass]="source.active? 'activeSource':'source'">
-        <div (click)="toggle(source.name,$event)" class="expand-icon"
-          [ngClass]="source.expand?'active-mat-icon':'non-active-mat-icon'">
-          <mat-icon>
-            {{ source.expand ? "expand_more" : "chevron_right" }}
-          </mat-icon>
-        </div>
-
-        <h3>{{ source.name }}</h3>
-        <button class="add-scrapper-button expand-icon " (click)="addScrapperinaCatregory($event,source.type)"
-          >
-
-          <mat-icon class="mat-icon " aria-hidden="true" data-mat-icon-type="font"> add </mat-icon>
-          <!-- <span class="medium_Primary_TooltipText">Add Scraper</span> -->
-
+    <div class="header">
+        <p>Blaze by Alore</p>
+        <button  class="menu_Collapse_Button_Large display_Flex item_Center content_Center button-collapse"
+            (click)="layoutService.updateSidebarStatus(!getNavStatus)">
+            <svg width="16" height="14" viewBox="0 0 16 14" xmlns="http://www.w3.org/2000/svg">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                    d="M8.23119 13.501C7.79526 13.8933 7.08846 13.8933 6.65253 13.501L0.326947 7.80797C-0.108982 7.41563 -0.108982 6.77952 0.326947 6.38718L6.65253 0.694155C7.08846 0.301818 7.79526 0.301818 8.23119 0.694155C8.66712 1.08649 8.66712 1.72261 8.23119 2.11495L3.81121 6.09292H14.8837C15.5002 6.09292 16 6.54273 16 7.09758C16 7.65242 15.5002 8.10223 14.8837 8.10223H3.81121L8.23119 12.0802C8.66712 12.4726 8.66712 13.1086 8.23119 13.501Z" />
+            </svg>
         </button>
-
-
-
-      </div>
-
-      <div class="sub-holder" *ngIf="source.expand">
-        <div class="sub-cateogry-scrapper " *ngFor="let jobscrapper of source.scrappersList">
-          <div class="sub-emoji-text " *ngIf="!source.loader" (click)="navigtetoTheScraper(jobscrapper.jobId,jobscrapper.step,source.type)"
-            [ngClass]="{'active-class': jobscrapper.active}">
-            <ngx-emoji input [size]="24" [emoji]=jobscrapper.emoji [set]="'google'"
-              style="margin-top: 9px; margin-left: 3px;">
-            </ngx-emoji>
-            <p>{{jobscrapper.jobTitle}}</p>
-
-          </div>
-
-        </div>
-        <div class="empty-msg" *ngIf="source.scrappersList.length ==0 && !source.loader">
-          <p class="empty-msg-screen">{{source.errorMsg}}</p>
-
-        </div>
-      </div>
-      <div *ngIf="source.loader" class="tree-holder-loader">
-        <div class="skeleton-box tree-holder" *ngFor="let item of [1, 2, 3, 4, 5,6,7]">
-
-        </div>
-      </div>
     </div>
-  </div>
-  <div class="footer">
-    <button class="alt_Button_Blue_With_Icon_Left addButton" (click)="openNewScrapperDialog(true)">
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path fill-rule="evenodd" clip-rule="evenodd"
-          d="M8 0C8.27674 0 8.54216 0.109941 8.73785 0.305628C8.93354 0.501315 9.04348 0.766734 9.04348 1.04348V6.95652H14.9565C15.2333 6.95652 15.4987 7.06646 15.6943 7.26215C15.8901 7.45784 16 7.72326 16 8C16 8.27674 15.8901 8.54216 15.6943 8.73785C15.4987 8.93354 15.2333 9.04348 14.9565 9.04348H9.04348V14.9565C9.04348 15.2333 8.93354 15.4987 8.73785 15.6943C8.54216 15.8901 8.27674 16 8 16C7.72326 16 7.45784 15.8901 7.26215 15.6943C7.06646 15.4987 6.95652 15.2333 6.95652 14.9565V9.04348H1.04348C0.766734 9.04348 0.501315 8.93354 0.305628 8.73785C0.109941 8.54216 0 8.27674 0 8C0 7.72326 0.109941 7.45784 0.305628 7.26215C0.501315 7.06646 0.766734 6.95652 1.04348 6.95652H6.95652V1.04348C6.95652 0.766734 7.06646 0.501315 7.26215 0.305628C7.45784 0.109941 7.72326 0 8 0Z" />
-      </svg>
-      Add new scraper</button>
 
-  </div>
+    <div class="navigation-menu scroll-vertical data">
+        <ng-container *ngIf="!loading">
+            <div *ngFor="let each of treeData">
+                <div class="menu-item " [class.selected-state]="commonService.currentSource === each.path"
+                    (click)="navigateTo(each)">
+                    <div class="icon-wrapper">
+
+                        <div class="expand-icon" (click)="toggleData(each);$event.stopPropagation()">
+                            <mat-icon>
+                                {{ each.expanded ? "expand_more" : "chevron_right" }}
+                            </mat-icon>
+                        </div>
+                        <span>{{each.name}}</span>
+                    </div>
+                </div>
+                <div *ngIf="each.expanded" class="sub-menu">
+                    <div *ngIf="each.childrens.length >0" class="core">
+                        <div *ngFor="let sub of each.childrens"
+                            [class.selected-state]="sub.id == commonService.currentCampaignId && each.path == commonService.currentSource"
+                            class="menu-item sub-content " (click)="navigateTodetails(sub,each.path)">
+                            <div class="sub-holder">
+
+                                <ngx-emoji [size]="19" style="margin-top: 12px;" [emoji]="sub.emoji"
+                                    [set]="'google'"></ngx-emoji>
+
+                                <p>{{sub.name}}</p>
+                            </div>
+
+                            <mat-icon [matMenuTriggerFor]="menu" (click)="$event.stopPropagation()">more_vert</mat-icon>
+                            <mat-menu #menu="matMenu" class="moreOption side-bar-options">
+                                <button  (click)="openInNewTab(sub,menu,$event,each.path)">
+
+                                    <img src="../../../assets/icons/open-in-new-tab.svg" />
+                                    <span>Open in new tab</span>
+                                </button>
+                                <button (click)="addToFavorites(sub,menu,$event)" *ngIf="each.path != 'my-fav' && each.path != 'archive' && each.path != 'trash'">
+                                    <div class="spinner" *ngIf="favloader"></div>
+                                    <img src="../../../assets/icons/fav-icon.svg" />
+                                    <span>Add to favorites</span>
+                                </button>
+                                <button  *ngIf="each.path == 'my-fav'" >
+                                    <!-- <div class="spinner" *ngIf="favloader"></div> -->
+                                    <img src="../../../assets/icons/removefrom-fav.svg" />
+                                    <span>Remove from favorites</span>
+                                </button>
+        
+        
+                                <button (click)="archive(sub,menu,$event)" *ngIf="each.path != 'archive' && each.path != 'trash'">
+                                    <img src="../../../assets/mat-icons/mat-archive-icon.svg" />
+                                    <div class="spinner" *ngIf="archiveloader" ></div>
+                                    <span>Archive</span>
+                                </button>
+
+                                <button *ngIf="each.path == 'archive'" >
+                                    <!-- <div class="spinner" *ngIf="archiveloader"></div> -->
+                                    <img src="../../../assets/mat-icons/mat-archive-icon.svg" />
+                                    <span>Remove from archive</span>
+                                </button>
+
+                                <button *ngIf="each.path == 'my-campaign-base'" >
+                                    <!-- <div class="spinner" *ngIf="archiveloader"></div> -->
+                                    <img src="../../../assets/mat-icons/mat-add-icon.svg" />
+                                    <span>Add to Work Campaign base</span>
+                                </button>
+
+                                <button *ngIf="each.path == 'trash'" >
+                                    <!-- <div class="spinner" *ngIf="restoreloader"></div> -->
+                                    <img src="../../../assets/icons/restore-icon.svg" />
+                                    <span>Restore</span>
+                                </button>
+
+                                <button (click)="trash(sub,menu,$event,each.path)" *ngIf="each.path != 'archive' && each.path != 'trash'">
+                                    <img src="../../../assets/mat-icons/mat-delete-icon.svg" />
+                                    <div class="spinner" *ngIf="trashloader"></div>
+                                    <span>Trash</span>
+                                </button>
+                                <button (click)="deleteCampaign(sub,menu,$event,each.path)"  *ngIf="each.path != 'archive' && each.path != 'trash'">
+                                    <div class="spinner" *ngIf="deleteloader"></div>
+                                    <img src="../../../assets/mat-icons/mat-delete-icon.svg" />
+                                    <span>Delete campaign</span>
+                                </button>
+                            </mat-menu>
+                        </div>
+
+
+
+                    </div>
+                    <p class="mat-error-msg" *ngIf="each.childrens.length ==0">
+                        You haven’t added any campaign on this section
+
+                    </p>
+
+
+
+
+                </div>
+
+
+            </div>
+            <div class="menu-item " [class.selected-state]="commonService.currentSource === 'archive'"
+                (click)="navigateTo({path:'archive'})">
+
+                <div class="icon-wrapper" style="align-items: center; display: flex; gap: 10px;">
+
+                    <div class="svg-exception">
+                        <svg style="margin-right:0px ; margin-top:8px;" width="25" height="25" viewBox="0 0 25 25"
+                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M3.32729 0.139709C1.68006 0.139709 0.344727 1.47505 0.344727 3.12227C0.344727 4.51045 1.2931 5.67712 2.57728 6.00974V16.8153V16.8483C2.57728 17.9404 2.57727 18.8059 2.63427 19.5036C2.69256 20.2169 2.81417 20.8206 3.095 21.3717C3.5504 22.2655 4.27706 22.9922 5.17083 23.4476C5.722 23.7284 6.32563 23.85 7.03902 23.9083C7.73663 23.9653 8.60213 23.9653 9.69426 23.9653H9.72728H14.7878H14.8208C15.9129 23.9653 16.7784 23.9653 17.476 23.9083C18.1894 23.85 18.793 23.7284 19.3442 23.4476C20.238 22.9922 20.9646 22.2655 21.42 21.3717C21.7009 20.8206 21.8225 20.2169 21.8808 19.5036C21.9378 18.8059 21.9378 17.9404 21.9377 16.8483V16.8153V6.00974C23.2219 5.67713 24.1703 4.51045 24.1703 3.12227C24.1703 1.47504 22.835 0.139709 21.1877 0.139709H3.32729ZM20.4377 6.10483H4.07728V16.8153C4.07728 17.9478 4.07787 18.752 4.12929 19.3814C4.18 20.002 4.27638 20.3863 4.43151 20.6908C4.7431 21.3023 5.24029 21.7995 5.85182 22.1111C6.15629 22.2662 6.54054 22.3626 7.16117 22.4133C7.79055 22.4647 8.5948 22.4653 9.72728 22.4653H14.7878C15.9202 22.4653 16.7245 22.4647 17.3539 22.4133C17.9745 22.3626 18.3587 22.2662 18.6632 22.1111C19.2747 21.7995 19.7719 21.3023 20.0835 20.6908C20.2387 20.3863 20.335 20.002 20.3857 19.3814C20.4372 18.752 20.4377 17.9478 20.4377 16.8153V6.10483ZM21.1877 4.60483C22.0065 4.60483 22.6703 3.94106 22.6703 3.12227C22.6703 2.30347 22.0065 1.63971 21.1877 1.63971H3.32729C2.50849 1.63971 1.84473 2.30347 1.84473 3.12227C1.84473 3.94106 2.50849 4.60483 3.32729 4.60483H21.1877ZM8.15868 9.81994C8.15868 9.40573 8.49447 9.06994 8.90868 9.06994H15.6064C16.0206 9.06994 16.3564 9.40573 16.3564 9.81994C16.3564 10.2342 16.0206 10.5699 15.6064 10.5699H8.90868C8.49447 10.5699 8.15868 10.2342 8.15868 9.81994Z" />
+                        </svg>
+
+                    </div>
+                    <span>Archive</span>
+                </div>
+
+
+            </div>
+            <div class="menu-item " [class.selected-state]="commonService.currentSource === 'trash'"
+                (click)="navigateTo({path:'trash'})">
+
+                <div class="icon-wrapper" style="align-items: center; display: flex; gap: 10px;">
+
+                    <div class="svg-exception">
+                        <svg style="margin-right:0px ; margin-top:8px;" width="25" height="25" viewBox="0 0 25 25"
+                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M3.32729 0.139709C1.68006 0.139709 0.344727 1.47505 0.344727 3.12227C0.344727 4.51045 1.2931 5.67712 2.57728 6.00974V16.8153V16.8483C2.57728 17.9404 2.57727 18.8059 2.63427 19.5036C2.69256 20.2169 2.81417 20.8206 3.095 21.3717C3.5504 22.2655 4.27706 22.9922 5.17083 23.4476C5.722 23.7284 6.32563 23.85 7.03902 23.9083C7.73663 23.9653 8.60213 23.9653 9.69426 23.9653H9.72728H14.7878H14.8208C15.9129 23.9653 16.7784 23.9653 17.476 23.9083C18.1894 23.85 18.793 23.7284 19.3442 23.4476C20.238 22.9922 20.9646 22.2655 21.42 21.3717C21.7009 20.8206 21.8225 20.2169 21.8808 19.5036C21.9378 18.8059 21.9378 17.9404 21.9377 16.8483V16.8153V6.00974C23.2219 5.67713 24.1703 4.51045 24.1703 3.12227C24.1703 1.47504 22.835 0.139709 21.1877 0.139709H3.32729ZM20.4377 6.10483H4.07728V16.8153C4.07728 17.9478 4.07787 18.752 4.12929 19.3814C4.18 20.002 4.27638 20.3863 4.43151 20.6908C4.7431 21.3023 5.24029 21.7995 5.85182 22.1111C6.15629 22.2662 6.54054 22.3626 7.16117 22.4133C7.79055 22.4647 8.5948 22.4653 9.72728 22.4653H14.7878C15.9202 22.4653 16.7245 22.4647 17.3539 22.4133C17.9745 22.3626 18.3587 22.2662 18.6632 22.1111C19.2747 21.7995 19.7719 21.3023 20.0835 20.6908C20.2387 20.3863 20.335 20.002 20.3857 19.3814C20.4372 18.752 20.4377 17.9478 20.4377 16.8153V6.10483ZM21.1877 4.60483C22.0065 4.60483 22.6703 3.94106 22.6703 3.12227C22.6703 2.30347 22.0065 1.63971 21.1877 1.63971H3.32729C2.50849 1.63971 1.84473 2.30347 1.84473 3.12227C1.84473 3.94106 2.50849 4.60483 3.32729 4.60483H21.1877ZM8.15868 9.81994C8.15868 9.40573 8.49447 9.06994 8.90868 9.06994H15.6064C16.0206 9.06994 16.3564 9.40573 16.3564 9.81994C16.3564 10.2342 16.0206 10.5699 15.6064 10.5699H8.90868C8.49447 10.5699 8.15868 10.2342 8.15868 9.81994Z" />
+                        </svg>
+
+                    </div>
+                    <span>Trash</span>
+                </div>
+
+
+            </div>
+        </ng-container>
+        <div *ngIf="loading" class="skeleton-loader">
+            <div class="skeleton-box"></div>
+            <div class="skeleton-box"></div>
+            <div class="skeleton-box"></div>
+            <div class="skeleton-box"></div>
+            <div class="skeleton-box"></div>
+            <div class="skeleton-box"></div>
+            <div class="skeleton-box"></div>
+
+        </div>
+    </div>
+
+
+
+    <div class="footer">
+        <button id="new-warmup-campaign-trigger" (click)="createCampaign()"
+            class="alt_Button_Blue_With_Icon_Left new-campaign-button">
+            <span class="alt_Button_Blue_With_Icon_Left_Text">
+                <mat-icon>add</mat-icon>
+                New Warming Campaign
+            </span>
+        </button>
+    </div>
 </div>

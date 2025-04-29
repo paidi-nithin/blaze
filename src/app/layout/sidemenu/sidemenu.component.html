@@ -9,13 +9,13 @@
       </button>
     </div>
     <div class="center">
-      <div routerLinkActive="active" [routerLink]="menu.link" class="icon medium_Primary_Tooltip" [class.active]="i === 2"
+      <div routerLinkActive="active" [routerLink]="menu.link" class="icon medium_Primary_Tooltip" [class.active]="i === 0"
         (click)="redirectToUrl(menu.link)" *ngFor="let menu of menuItem; let i = index"
         [class.disabled]="menu.name === 'Database'  || menu.name === 'Table'"
         
          disabled="menu.name === 'Database'">
          <span class="medium_Primary_TooltipText">{{menu.name}}</span>
-        <img [src]="getIcon(menu.icon)" alt="" />
+        <img [src]="menu.icon" alt="" />
       </div>
   
     </div>
@@ -29,7 +29,7 @@
   
           <img class="user-profile-image" *ngIf="isUserImagePresent" [src]=userImage alt="" />
   
-          <button *ngIf="!isUserImagePresent && userInitials!= ''"
+          <button class = "round_{{ userInitials[0].toLowerCase() }}" *ngIf="!isUserImagePresent && userInitials!= ''"
             class="small_Avatar_No_Image_Not_Online round_{{ userInitials[0].toLowerCase() }} user-profile">
   
             <span class="small_Avatar_No_Image_Not_Online_Initial"> {{ userInitials }} </span>
@@ -46,10 +46,10 @@
       </div>
   
       <div class="logout">
-        <button
-          (click)="doLogout()" mat-flat-button class="medium_Primary_Tooltip">
+        <button 
+          (click)="doLogout()" mat-flat-button class="medium_Primary_Tooltip logout-button" >
           <span class="medium_Primary_TooltipText">Logout</span>
-          <img [src]="getIcon('logout')" alt="" />
+          <img src="../../../../../assets/icons/icon-logout.svg" alt="" />
         </button>
       </div>
   

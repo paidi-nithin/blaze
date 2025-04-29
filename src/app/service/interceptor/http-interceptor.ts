@@ -45,10 +45,24 @@ export class HttpConfigInterceptor implements HttpInterceptor {
         return event;
       }),
       catchError((error: HttpErrorResponse) => {
-        if (error.error.status === 403 && error.error.error === 'Forbidden') {
+        console.log(error);
+        if (error.error.status == 403 && error.error.error == 'Forbidden') {
+          
+          this.router.navigateByUrl('/login');
           localStorage.clear();
-          this.router.navigateByUrl('login');
-        } else {
+        } 
+        else if (error.error.status == 500){
+          // this.router.navigateByUrl('500');
+        }
+        else if (error.status === 0) {
+          // Network error
+          this.toastNotification.addNotification(
+            'Network error occurred.',
+            "Please check your internet connection.",
+            NotificationEnum.WARNING
+          );
+        }
+        else {
           this.toastNotification.addNotification(
             error.error.error,
             "",

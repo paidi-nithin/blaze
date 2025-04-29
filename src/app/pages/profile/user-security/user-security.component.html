@@ -9,9 +9,7 @@
     </div>
 
 
-    <div *ngIf = "lastPasswordChangeDate !== ''" class="date">
-      <span class="subHeading">Last set on {{lastPasswordChangeDate | date: 'dd MMM, yyyy'}} ({{getPasswordChangeTimeStatus().result}} ago)</span>
-    </div>
+   
 
     <div *ngIf = "lastPasswordChangeDate === ''" class="date">
       <span class="subHeading">Password has not been changed yet</span>

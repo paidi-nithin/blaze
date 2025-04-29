@@ -1,8 +1,7 @@
 .breadcrumb{
   display: flex;
   align-items: center;
-  margin-bottom: 30px !important;
-  margin-left: -6px;
+ 
 }
 
 .breadcrumb-list {
@@ -69,25 +68,25 @@
 }
 
 
-@media only screen and (max-width: 1366px) {
-  .breadcrumb {
-    margin-bottom: 10px !important;
-}
+// @media only screen and (max-width: 1366px) {
+//   .breadcrumb {
+//     margin-bottom: 10px !important;
+// }
 
-.chevron-right {
-  margin-right: -9px !important;
-}
+// .chevron-right {
+//   margin-right: -9px !important;
+// }
 
-.breadcrumb-list-text {
-  margin-right: 5px;
-}
-}
+// .breadcrumb-list-text {
+//   margin-right: 5px;
+// }
+// }
 
 
-@media only screen and (max-width:480px){
+// @media only screen and (max-width:480px){
 
-  .breadcrumb {
-    margin: 10px 0px;
-}
+//   .breadcrumb {
+//     margin: 10px 0px;
+// }
 
-}
+// }

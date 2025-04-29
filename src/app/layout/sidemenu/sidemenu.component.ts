@@ -7,7 +7,9 @@ import { CommonService } from 'src/app/service/common.service';
 import { UserInfoService } from 'src/app/service/user-info.service';
 import { ProfileComponent } from 'src/app/pages/profile/profile.component';
 import { LogoutAddNewProfileComponent } from 'src/app/shared/logout-add-new-profile/logout-add-new-profile.component';
-
+import { Store } from '@ngrx/store';
+import { loadData } from 'src/app/store/actions/data.actions';
+import { selectDataState } from 'src/app/store/selectors/data.selectors';
 @Component({
   selector: 'app-sidemenu',
   templateUrl: './sidemenu.component.html',
@@ -31,30 +33,31 @@ export class SidemenuComponent {
   menuItem: any[] = [
     {
       name: 'Blaze',
-      icon: 'send',
+      icon: "../../../../../assets/icons/icon-send.svg",
       link: 'https://blaze.alore.io/login',
+      
     },
     {
       name: 'Campaign',
-      icon: 'document',
+      icon: '../../../../../assets/icons/icon-document.svg',
       link: 'https://campaign.alore.io/',
     },
-    {
-      name: 'Scrapper',
-      icon: 'mail',
-      link: 'https://scrapper.alore.io/',
-    },
-    {
-      name: 'Database',
-      icon: 'folder',
-      link: 'https://database.alore.io/',
-    },
+    // {
+    //   name: 'Generator',
+    //   icon: 'mail',
+    //   link: 'https://scrapper.alore.io/',
+    // },
+    // {
+    //   name: 'AI agent',
+    //   icon: 'folder',
+    //   link: 'https://database.alore.io/',
+    // },
     
-    {
-      name: 'Table',
-      icon: 'search',
-      link: 'http://app.alore.io/',
-    },
+    // {
+    //   name: 'Table',
+    //   icon: 'search',
+    //   link: 'http://app.alore.io/',
+    // },
   ];
 
 
@@ -64,12 +67,16 @@ export class SidemenuComponent {
     private commonService: CommonService,
     private router: Router,
     private dialog: MatDialog,
-    private userInfoService: UserInfoService
+    private userInfoService: UserInfoService,
+    private store: Store,
   ) {}
 
   ngOnInit(): void {
+
+     // Dispatch the action to load data
+     this.store.dispatch(loadData());
     
-    
+
 
     this.subscription = this.userInfoService.methodCalled$.subscribe(() => {
       this.getuserprofileimage();
@@ -81,6 +88,7 @@ export class SidemenuComponent {
    
   }
 
+  
   getuserprofileimage(){
     this.userInfoService.getUserProfileImage().subscribe((resp: any) => {
         
@@ -106,9 +114,7 @@ export class SidemenuComponent {
 
 
 
-  getIcon(type: string): string {
-    return this.commonService.getIcon(type);
-  }
+  
 
   ngOnDestroy() {
     this.subscription?.unsubscribe();

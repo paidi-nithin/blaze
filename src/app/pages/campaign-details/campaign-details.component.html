@@ -1,0 +1,103 @@
+<!-- <p>campaign-details works!</p>
+<p>{{this.currentsource}}</p> -->
+
+<div class="campaign-details-container">
+  <div class="header">
+    <div class=" header-title-container">
+      <div class="heading-holder">
+        <ng-container>
+          <ngx-emoji [size]=28 emoji={{this.campaignDetails.emoji}} class="emoji-icon"></ngx-emoji>
+          <h1 class="header-title" [contentEditable]="true" (keydown.enter)="onEnterKey($event)"
+            [textContent]="this.campaignDetails.campaignName" (blur)="renameCampaignValidation($event)"></h1>
+        </ng-container>
+        <div class='state {{getCampaignStatus(this.campaignDetails.status)}}'>
+          <span>{{getCampaignStatus(this.campaignDetails.status)}}</span>
+
+        </div>
+      </div>
+
+      <app-breadcrumb [data]="breadcrumbData"></app-breadcrumb>
+      <p class="owner-label">{{campaignDetails.campaignOwner}}</p>
+
+
+    </div>
+    <div class="action-container">
+      <button class="circular-button blue-action small_Primary_Tooltip">
+        <img src="../../../assets/mat-icons/pause-icon.svg" />
+        <span class="small_Primary_TooltipText">Pause</span>
+
+      </button>
+      <button class="circular-button blue-action small_Primary_Tooltip">
+        <img src="../../../assets/mat-icons/play-icon.svg" style="margin-right: -3px;" />
+        <span class="small_Primary_TooltipText">Play</span>
+
+      </button>
+      <button class="circular-button blue-action small_Primary_Tooltip">
+        <img src="../../../assets/mat-icons/reset.svg" />
+        <span class="small_Primary_TooltipText">Reset</span>
+
+      </button>
+      <button class="circular-button blue-action small_Primary_Tooltip sht-tip">
+        <img src="../../../assets/mat-icons/sahare-icon.svg" />
+        <span class="small_Primary_TooltipText"style = "width:215px !important;">Share with team-mates or guest</span>
+
+      </button>
+      <button class="circular-button red-action small_Alert_Tooltip">
+        <img src="../../../assets/mat-icons/mat-red-delete.svg" />
+        <span class="small_Alert_TooltipText">Delete </span>
+
+      </button>
+
+
+    </div>
+
+
+
+
+
+  </div>
+
+  <div class="campaign-body-section">
+    <div class="tab-layout-wrapper scroll-horiz-gray">
+      <div class="tab_Layout">
+        <div class="tab_Layout_Item" *ngFor="let tab of tabs; let i = index" id={{tab.id}} (click) ="switchTab(tab)"   [class.tab_Layout_Item_Active]="tab.link ==activeTab">
+          <img src= {{tab.icon}} class="tab_Layout_Icon" />
+          <p class="tab_Layout_Text">
+            {{ tab.label }}
+          </p>
+
+         
+        </div>
+      </div>
+    </div>
+    <div [ngSwitch]="activeTab" *ngIf="integrationFound==true">
+      <app-warmup-health-check [campaignId]="campaignId" *ngSwitchCase="'warm-up-health-check'"></app-warmup-health-check>
+      <app-domain-health-check [campaignId]="campaignId" *ngSwitchCase="'domain-health-check'"></app-domain-health-check>
+      <app-campaign-activity [campaignId]="campaignId" *ngSwitchCase="'activity'"></app-campaign-activity>
+      <app-campaign-settings [campaignId]="campaignId" [campaignStatus]="getCampaignStatus(campaignDetails.status).toLowerCase()" [campaignDetails] = "campaignDetails" [integrationData] ="integrationData" *ngSwitchCase="'setting'"></app-campaign-settings>
+    </div>
+      <div *ngIf="!integrationFound" class="integrate-icon" (click)="openIntegrationModal()"
+      id="integration-trigger">
+      <div class="body">
+        <div class="icon">
+          <mat-icon> add </mat-icon>
+        </div>
+        <span> Integrate Email </span>
+        <small>Integrate your email in just a few seconds</small>
+      </div>
+      <div class="footer">
+        <button class="popup_Primary_Small_Button width_sm">
+          Integrate Now
+        </button>
+      </div>
+
+    </div>
+    
+
+  </div>
+
+
+</div>
+
+
+

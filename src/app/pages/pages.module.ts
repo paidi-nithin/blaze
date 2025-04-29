@@ -3,7 +3,6 @@ import { CommonModule } from '@angular/common';
 import { PagesRoutingModule } from './pages-routing.module';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { HttpConfigInterceptor } from '../service/interceptor/http-interceptor';
-import { ScrapperBaseComponent } from './scrapper-base/scrapper-base.component';
 import { ProfileComponent } from './profile/profile.component';
 import { MatDialogModule } from '@angular/material/dialog';
 import { UserSecurityComponent } from './profile/user-security/user-security.component';
@@ -24,35 +23,42 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatNativeDateModule, MatOptionModule } from '@angular/material/core';
 import { ContactFieldComponent } from './profile/user-info/edit-personal-details-dialog/contact-field/contact-field.component';
 import { SharedModule } from '../shared/shared.module';
-import { ScrapperDetailsComponent } from './scrapper-details/scrapper-details.component';
-import { ScrapperTittleIntailiserComponent } from './pop-ups/scrapper-tittle-intailiser/scrapper-tittle-intailiser.component';
-import { ProfileScrappingComponent } from './profile-scrapping/profile-scrapping.component';
-import { LaunchSettingsComponent } from './launch-settings/launch-settings.component';
 import { HeaderComponent } from './header/header.component';
 import {MatCheckboxModule} from '@angular/material/checkbox';
 import {MatRadioModule} from '@angular/material/radio';
 import { NgxMatDatetimePickerModule, NgxMatNativeDateModule, NgxMatTimepickerModule } from '@angular-material-components/datetime-picker';
-import { LaunchingPageComponent } from './launching-page/launching-page.component';
 import {MatDatepickerModule} from '@angular/material/datepicker';
 import {MatMenuModule} from '@angular/material/menu';
 import {MatProgressBarModule} from '@angular/material/progress-bar';
-import { ResultsComponent } from './launching-page/results/results.component';
 import { AgGridAngular, AgGridModule } from 'ag-grid-angular';
 import { DashboardComponent } from './dashboard/dashboard.component';
 import {MatSlideToggleModule} from '@angular/material/slide-toggle';
 import { DeleteAlertComponent } from './pop-ups/delete-alert/delete-alert.component';
-import { DownloadDataComponent } from './pop-ups/download-data/download-data.component';
-import { ConnectToLinkedInComponent } from './connect-to-linked-in/connect-to-linked-in.component';
-import { ActivityComponent } from './launching-page/activity/activity.component';
-import { DatetimeComponent } from './pop-ups/datetime/datetime.component';
-import { CreateScraperIntialiserComponent } from './pop-ups/create-scraper-intialiser/create-scraper-intialiser.component';
 import { PickerModule } from '@ctrl/ngx-emoji-mart';
 import { EmojiModule } from '@ctrl/ngx-emoji-mart/ngx-emoji';
-import { ScraperSetupLoaderComponent } from './scraper-setup-loader/scraper-setup-loader.component';
-import { IncompleteDetailsComponent } from './pop-ups/incomplete-details/incomplete-details.component';
-import { SearchScraperComponent } from './pop-ups/search-scraper/search-scraper.component';
 import { InfiniteScrollModule } from 'ngx-infinite-scroll';
-import { CompanyScraperComponent } from './company-scraper/company-scraper.component';
+import { NotFoundComponent } from './not-found/not-found.component';
+import { MatIconModule } from '@angular/material/icon';
+import { DeleteAccountdialogComponent } from './pop-ups/delete-accountdialog/delete-accountdialog.component';
+import { CampaignDetailsComponent } from './campaign-details/campaign-details.component';
+import { RenameCampaignComponent } from './pop-ups/rename-campaign/rename-campaign.component';
+import { CreateCampaignComponent } from './pop-ups/create-campaign/create-campaign.component';
+import { NgChartsModule } from 'ng2-charts';
+import { WarmupHealthCheckComponent } from './campaign-details/warmup-health-check/warmup-health-check.component';
+import { ProviderGraphComponent } from './campaign-details/warmup-health-check/provider-graph/provider-graph.component';
+import { GraphLoaderComponent } from './graph-loader/graph-loader.component';
+import { NgApexchartsModule } from 'ng-apexcharts';
+import { AnalyticsTableComponent } from './analytics-table/analytics-table.component';
+import { MatTableModule } from '@angular/material/table';
+import { DomainHealthCheckComponent } from './campaign-details/domain-health-check/domain-health-check.component';
+import { CampaignActivityComponent } from './campaign-details/campaign-activity/campaign-activity.component';
+import { CampaignSettingsComponent } from './campaign-details/campaign-settings/campaign-settings.component';
+import { ConnectMailComponent } from './connect-mail/connect-mail.component';
+import { VerifyCodeComponent } from './verify-code/verify-code.component';
+import { MatSliderModule } from '@angular/material/slider';
+import { Ng5SliderModule } from 'ng5-slider';
+import { FroalaEditorModule, FroalaViewModule } from 'angular-froala-wysiwyg';
+
 
 let materialModule = [
   MatDialogModule,
@@ -74,14 +80,16 @@ let materialModule = [
   MatMenuModule,
   MatProgressBarModule,
   AgGridModule,
-  MatSlideToggleModule
+  MatSlideToggleModule,
+  MatIconModule,
+  MatTableModule,
+  MatSliderModule,
 
   
 ]
 
 @NgModule({
   declarations: [
-    ScrapperBaseComponent,
     ProfileComponent,
     UserSecurityComponent,
     UserInfoComponent,
@@ -95,32 +103,38 @@ let materialModule = [
     SocialFieldComponent,
     TimezoneFieldComponent,
     ContactFieldComponent,
-    ScrapperDetailsComponent,
-    ScrapperTittleIntailiserComponent,
-    ProfileScrappingComponent,
-    LaunchSettingsComponent,
     HeaderComponent,
-    LaunchingPageComponent,
-    ResultsComponent,
     DashboardComponent,
     DeleteAlertComponent,
-    DownloadDataComponent,
-    ConnectToLinkedInComponent,
-    ActivityComponent,
-    DatetimeComponent,
-    CreateScraperIntialiserComponent,
-    ScraperSetupLoaderComponent,
-    IncompleteDetailsComponent,
-    SearchScraperComponent,
-    CompanyScraperComponent,
-  ],
-  imports: [
+    NotFoundComponent,
+    DeleteAccountdialogComponent,
+    CampaignDetailsComponent,
+    RenameCampaignComponent,
+    CreateCampaignComponent,
+    WarmupHealthCheckComponent,
+    ProviderGraphComponent,
+    GraphLoaderComponent,
+    AnalyticsTableComponent,
+    DomainHealthCheckComponent,
+    CampaignActivityComponent,
+    CampaignSettingsComponent,
+    ConnectMailComponent,
+    VerifyCodeComponent,
+  ],  imports: [
     CommonModule,
+    NgChartsModule,
+    NgApexchartsModule,
     PagesRoutingModule,
     SharedModule,
     PickerModule,
     EmojiModule,
     InfiniteScrollModule,
+    Ng5SliderModule,
+    FroalaEditorModule.forRoot(),
+    FroalaViewModule.forRoot(),
+
+
+    
     ...materialModule,
   ],
   providers: [
@@ -131,5 +145,4 @@ let materialModule = [
       multi: true
     }
   ]
-})
-export class PagesModule { }
+})export class PagesModule { }

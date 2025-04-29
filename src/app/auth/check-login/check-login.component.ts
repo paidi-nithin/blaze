@@ -57,6 +57,7 @@ export class CheckLoginComponent implements OnInit {
           this.userlist.push(userCompTemp); 
           this.userlist = [...new Set(this.userlist)];
         } else {
+          this.closeTheTreeData()
           this.userlist.forEach((obj: any) => {
             if (obj.userId == userCompTemp.userId) {
               this.userlist = [...new Set(this.userlist)];
@@ -71,7 +72,8 @@ export class CheckLoginComponent implements OnInit {
         this.setUserList();
         let userList = localStorage.getItem('userAccountLists') ? JSON.parse(localStorage.getItem('userAccountLists') || '') : '';
         localStorage.setItem('usrCompObj', JSON.stringify(usrCompObj));
-        this.router.navigateByUrl('');
+        // this.router.navigateByUrl('/#/work-campaign-base');
+        this.router.navigate([`#/work-campaign-base`]);
       }
       else {
         this.redirectToLogin('User not verified')
@@ -88,6 +90,18 @@ export class CheckLoginComponent implements OnInit {
   redirectToLogin(message: string) {
     localStorage.removeItem('usrCompObj');
     this.router.navigateByUrl(environment.loginPageUrl);
+  }
+
+  closeTheTreeData(){
+    const sidebarDataString = localStorage.getItem('sidebarData');
+      if (sidebarDataString) {
+        let sourcesList = JSON.parse(sidebarDataString);
+        sourcesList = sourcesList.map((source: any) => ({
+          ...source,
+          expand: false  // Set expand to false for each object
+        }));
+        localStorage.setItem('sidebarData', JSON.stringify(sourcesList));
+      }
   }
   
 

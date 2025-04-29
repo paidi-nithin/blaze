@@ -1,17 +1,60 @@
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Injectable } from '@angular/core';
+import { Injectable, OnInit } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
+import { Subject } from 'rxjs';
 import { environment } from 'src/environments/environment.prod';
 
 @Injectable({
   providedIn: 'root'
 })
-export class CommonService {
-  constructor( private httpClient:HttpClient) {}
+export class CommonService implements OnInit {
 
- // Function to get icon, prevent typo path
- getIcon(type: string): string {
-  return `${environment.assetIcons}/icon-${type}.svg`;
-}
+  currentCampaignId:any = '';
+  currentSource:any = '';
+
+  private callForRemovethecampaign = new Subject<any>();
+  callForRemovethecampaignObservable$ = this.callForRemovethecampaign.asObservable();
+
+  constructor( 
+    private httpClient:HttpClient,
+    private router:Router,
+    private activatedRoute:ActivatedRoute
+  ) {}
+
+
+
+  ngOnInit(): void {
+    
+  }
+
+    getFormattedSourceName(source: string): string {
+      // If source is empty or undefined, return default
+      if (!source) {
+        return 'Work Campaign Base';
+      }
+  
+      // Handle specific source values
+      switch (source) {
+        case 'work-campaign-base':
+          return 'Work Campaign Base';
+        case 'my-fav':
+          return 'My Favorite';
+        case 'shared-with-me':
+          return 'Shared with me';
+        case 'shared-by-me':
+          return 'Shared by me';
+        case 'my-campaign-base':
+          return 'My Campaign Base';
+        default:
+          // For any other value, convert from kebab-case to Title Case
+          return source
+            .split('-')
+            .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+            .join(' ');
+      }
+    }
+
+
 
 setNumOrdering(num: number): string {
   if (+num === 1) {
@@ -42,5 +85,12 @@ getUserProfileImage(){
   console.log(token)
 
   return this.httpClient.get("https://auth.alore.io:9090/user/getUserImage",customHeader )
+}
+
+updateCampaignData(campaignId: any) {
+  this.callForRemovethecampaign.next(campaignId);
+
+
+
 }
 }

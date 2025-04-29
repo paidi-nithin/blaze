@@ -23,11 +23,20 @@ import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
-import { DetailsProgressBarComponent } from './layout/details-progress-bar/details-progress-bar.component';
 import { HttpConfigInterceptor } from './service/interceptor/http-interceptor';
 import { PickerModule } from '@ctrl/ngx-emoji-mart';
 import { EmojiModule } from '@ctrl/ngx-emoji-mart/ngx-emoji';
-import { CategorySidebarComponent } from './layout/category-sidebar/category-sidebar.component';
+import { InternalServerErrorComponent } from './internal-server-error/internal-server-error.component';
+import { EffectsModule } from '@ngrx/effects';
+import { StoreModule } from '@ngrx/store';
+import { StoreDevtoolsModule } from '@ngrx/store-devtools';
+import { DataEffects } from './store/effects/data.effects';
+import { dataReducer } from './store/reducers/data.reducer';
+import { MatMenuModule } from '@angular/material/menu';
+import { MatTableModule } from '@angular/material/table';
+import { MatSliderModule } from '@angular/material/slider';
+import { Ng5SliderModule } from 'ng5-slider';
+import { FroalaEditorModule, FroalaViewModule } from 'angular-froala-wysiwyg';
 
 
 let materialModule = [
@@ -38,6 +47,10 @@ let materialModule = [
   ReactiveFormsModule,
   MatFormFieldModule,
   MatInputModule,
+  MatMenuModule,
+  MatTableModule,
+  
+
 
   
 ]
@@ -58,8 +71,7 @@ let materialModule = [
     ToastNotificationComponent,
     ToastNotificationItemComponent,
     AlertComponent,
-    DetailsProgressBarComponent,
-    CategorySidebarComponent
+    InternalServerErrorComponent
     
     
   ],
@@ -70,6 +82,14 @@ let materialModule = [
     HttpClientModule,
     PickerModule,
     EmojiModule,
+    FroalaEditorModule,
+    FroalaViewModule,
+    
+    StoreModule.forRoot({ data: dataReducer }),    //{ data: dataReducer }
+    EffectsModule.forRoot([DataEffects]),   //[DataEffects]
+    StoreDevtoolsModule.instrument({
+      maxAge: 25, // Retains last 25 states  
+      }),
     ...materialModule
     
   

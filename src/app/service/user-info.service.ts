@@ -65,4 +65,6 @@ export class UserInfoService {
           environment.coreBackendUrl + '/user/getUserList',  payload
         );
       }
+
+      
 }

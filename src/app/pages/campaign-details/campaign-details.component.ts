@@ -1,0 +1,258 @@
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
+import { CommonService } from 'src/app/service/common.service';
+import { Subscription, filter } from 'rxjs';
+import { CampaignService } from 'src/app/service/campaign-service';
+import { ToastNotificationService } from 'src/app/service/toast-notification.service';
+import { NotificationEnum } from 'src/app/model/enum/notification-enum';
+import { Store } from '@ngrx/store';
+import { updateCampaign } from 'src/app/store/actions/data.actions';
+
+@Component({
+  selector: 'app-campaign-details',
+  templateUrl: './campaign-details.component.html',
+  styleUrls: ['./campaign-details.component.scss']
+})
+export class CampaignDetailsComponent implements OnInit, OnDestroy {
+
+  campaignId: any;
+  currentsource: any;
+  integrationFound: boolean = false;
+  private routerSubscription: Subscription | undefined;
+  campaignDetails: any = {};
+  loader: boolean = false;
+  breadcrumbData: any = [];
+  integrationData:any ={}
+  activeTab: string = 'warm-up-health-check';
+
+  tabs = [
+    {
+      label: 'Warmup Check',
+      link: 'warm-up-health-check',
+      id: 'warm-up-health-check-trigger',
+      icon: '../../../assets/mat-icons/card.svg',
+    },
+    {
+      label: 'Domain Check',
+      link: 'domain-health-check',
+      id: 'domain-health-check-trigger',
+      icon: '../../../assets/mat-icons/domain-check.svg',
+    },
+    {
+      label: 'Activity',
+      link: 'activity',
+      id: 'activity-trigger',
+      icon: '../../../assets/mat-icons/activity.svg',
+    },
+    {
+      label: 'Settings',
+      link: 'setting',
+      id: 'setting-trigger',
+      icon: '../../../assets/mat-icons/settings.svg',
+    },
+  ];
+
+  constructor(
+    private router: Router,
+    private activatedRoute: ActivatedRoute,
+    private commonService: CommonService,
+    private campaignService: CampaignService,
+    private toastNotification: ToastNotificationService,
+    private store: Store,
+  ) {
+
+  }
+
+  ngOnInit(): void {
+    // Get initial campaign ID
+    this.updateCampaignId();
+     this.activeTab = localStorage.getItem('campaignTab') || 'warm-up-health-check'
+
+    // Subscribe to router events to detect changes
+    this.routerSubscription = this.router.events.pipe(
+      filter(event => event instanceof NavigationEnd)
+    ).subscribe(() => {
+      // Get the new campaign ID and source from the current route
+      const newCampaignId = this.activatedRoute.snapshot.params['campaignid'];
+      const newSource = this.activatedRoute.snapshot.params['source'] || '';
+
+      // Only update if the campaign ID or source has changed
+      if (newCampaignId != this.campaignId ) {
+        this.updateCampaignId();
+      }
+    });
+  }
+
+  ngOnDestroy(): void {
+    // Clean up subscription to prevent memory leaks
+    if (this.routerSubscription) {
+      this.routerSubscription.unsubscribe();
+    }
+  }
+
+  private updateCampaignId(): void {
+    // Get the campaign ID from the current route
+    this.loader = true;
+    this.campaignId = this.activatedRoute.snapshot.params['campaignid'];
+    this.currentsource = this.activatedRoute.snapshot.params['source'] || '';
+    // Update the campaign ID in the common service
+    this.commonService.currentCampaignId = this.campaignId;
+    this.commonService.currentSource = this.currentsource;
+    console.log('Campaign ID updated:', this.currentsource)
+    this.extractCampaignDetails()
+  }
+
+
+  extractCampaignDetails() {
+    this.campaignService.getCampaignDetail(this.campaignId).subscribe((res: any) => {
+      this.loader = false;
+
+      if (res.responseCodeJson.code == 200) {
+        this.campaignDetails = res.object;
+        this.updateBreadcrumbData()
+        this.getIntegrationData()
+      }
+    })
+  }
+
+  updateBreadcrumbData() {
+    const formattedSourceName = this.commonService.getFormattedSourceName(this.currentsource);
+    this.breadcrumbData = [
+      {
+        name: 'Home',
+        link: '#/work-campaign-base',
+      },
+      {
+        name: formattedSourceName,
+        link: `#/${this.currentsource}`,
+      },
+      {
+        name: this.campaignDetails.campaignName,
+        link: `${this.currentsource}/campaign-details/${this.campaignId}`,
+      },
+    ];
+  }
+
+  getCampaignStatus(status: number) {
+    switch (status) {
+      case 0:
+        return 'Active';
+      case 1:
+        return 'Completed';
+      case 2:
+        return 'Error';
+      case 3:
+        return 'Paused';
+      case 4:
+        return 'Draft';
+      case 5:
+        return 'Draft';
+      case 6:
+        return 'Invalid';
+      case 7:
+        return 'Underprocessed_Draft';
+      default:
+        return '';
+    }
+  }
+
+  renameCampaignValidation(event: Event) {
+    const target = event.target as HTMLElement;
+    const newCampaignName = target.textContent?.trim() || '';
+
+    if (!newCampaignName) {
+      target.textContent = this.campaignDetails.campaignName;
+      return;
+    }
+
+    if (newCampaignName === this.campaignDetails.campaignName) {
+      return;
+    }
+
+    // Reset scroll position to avoid visual glitches
+    target.scrollLeft = 0;
+
+    const payload = {
+      campaignId: this.campaignId,
+      userId: this.campaignDetails.userId,
+      emoji: this.campaignDetails.emoji,
+      color: this.campaignDetails.color,
+      companyId: this.campaignDetails.companyId,
+      campaignName: newCampaignName,
+      dailyIncFactor: this.campaignDetails.dailyIncFactor,
+    };
+
+    this.campaignService.updateCampaign(payload).subscribe((res: any) => {
+      if (res.responseCodeJson.code === 200) {
+        // Create a new campaign details object to ensure immutability
+        const updatedCampaignDetails = {
+          ...this.campaignDetails,
+          campaignName: newCampaignName
+        };
+
+        // Update the local state
+        this.campaignDetails = updatedCampaignDetails;
+
+        // Dispatch to store with the complete updated object
+        this.store.dispatch(updateCampaign({
+          source: this.currentsource,
+          campaignDetails: updatedCampaignDetails
+        }));
+
+        this.toastNotification.addNotification(
+          "Campaign name updated successfully",
+          "",
+          NotificationEnum.SUCCESS
+        );
+
+        this.updateBreadcrumbData();
+      } else {
+        target.textContent = this.campaignDetails.campaignName;
+      }
+    }, (error) => {
+      console.error('Error updating campaign name:', error);
+      target.textContent = this.campaignDetails.campaignName;
+    });
+  }
+
+
+  onEnterKey(event: any) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      // this.renameCampaignValidation(event);
+      event.target.blur();
+    }
+  }
+
+  switchTab(tab: any) {
+    localStorage.setItem('campaignTab', tab.link)
+    this.activeTab = tab.link;
+    
+  }
+
+
+  getIntegrationData(){
+    this.campaignService.getInterationData(this.campaignId).subscribe((res: any) => {
+      if(res.responseCodeJson.code == 200 && res.responseCodeJson.message == 'user integration found'){
+        this.integrationFound = true;
+        this.integrationData = res.object;
+        
+      } else{
+        this.integrationFound = false
+      }
+        
+      
+    })
+
+  }
+
+  openIntegrationModal(){
+      const screenHeight = window.innerHeight;
+      const connectEmailUrl = this.router.serializeUrl(
+        this.router.createUrlTree(['/connect-email'])
+      );
+      window.open(connectEmailUrl, '_blank', `toolbar=no,menubar=no,location=no,height=${screenHeight+10},width=533,scrollbars=yes,status=yes`);
+
+  }
+
+}

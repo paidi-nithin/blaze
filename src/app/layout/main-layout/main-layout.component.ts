@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { CommunicationService } from 'src/app/service/communication.service';
 import { LayoutService } from 'src/app/service/layout.service';
@@ -16,19 +17,24 @@ export class MainLayoutComponent implements OnInit {
   WindowUrl:any = '';
   constructor(
     public layoutservice:LayoutService,
-    private Communicationsevice:CommunicationService
+    private Communicationsevice:CommunicationService,
+    private router:Router,
+    private activatedRoute:ActivatedRoute,
+    
   ){
 
   }
   ngOnInit(): void {
-    this.subscription = this.layoutservice.sidebarstatusdata$.subscribe((res:any) =>{
-      this.sidebarstatus = JSON.parse(localStorage.getItem('sidebar') || res)    
-      this.setUrl()
-    })
-    this.sidebarSubscirption = this.Communicationsevice.buttonClick$.subscribe((res:any) =>{
-      this.setUrl()
-    }) 
-    
+   
+
+    let userObj = localStorage.getItem('usrCompObj')
+    ? JSON.parse(localStorage.getItem('usrCompObj') || '')
+    : '';
+  if (userObj.companyId && userObj.token && userObj.userId) {
+    // this.router.navigate([`#/work-campaign-base`]);
+  } else {
+    // localStorage.removeItem('activeCampaign');
+  }
 
 
     

@@ -2,6 +2,7 @@ import { Component } from '@angular/core';
 import { MatDialog } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
 import { UserInfoService } from 'src/app/service/user-info.service';
+import { DeleteAccountdialogComponent } from '../pop-ups/delete-accountdialog/delete-accountdialog.component';
 
 @Component({
   selector: 'app-profile',
@@ -97,6 +98,12 @@ export class ProfileComponent {
         this.isUserInfoLoaded = true;
 
       }
+    });
+  }
+  removeProfile(){
+    const dialog = this.dialog.open(DeleteAccountdialogComponent, {
+      
+      backdropClass: 'backdrop-background',
     });
   }
 
