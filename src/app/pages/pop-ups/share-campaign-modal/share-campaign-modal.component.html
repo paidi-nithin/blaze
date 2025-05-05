@@ -1,0 +1,166 @@
+<div class="share-modal-container default-modal">
+    <div class="header">
+        <div class="icon">
+            <img src="../../../../assets/icons/shareTopIcon.svg" alt="" />
+        </div>
+        <div class="label">
+            <p>Share with your teammates</p>
+            <span>Share with your teammates</span>
+        </div>
+        <div class="close-button">
+            <button (click)="dialogRef.close()" class="alore_blue_Close_Button">
+                <img src="../../../../assets/icons/alore_Blue_Close.svg" alt="" />
+            </button>
+        </div>
+    </div>
+    <div class="body share-dailog-body">
+        <!-- filter user section -->
+        <mat-form-field class="search-user" appearance="outline">
+            <input matInput placeholder="Search for a team mate by name or email" aria-label="State"
+                [matAutocomplete]="auto" [formControl]="searchUser" />
+            <div matSuffix class="search-suffix">
+                <img src="../../../assets/icon/search-icon.svg" alt="" />
+            </div>
+            <mat-autocomplete class="search-user-selection-container scroll-vertical" #auto="matAutocomplete">
+                <mat-option style="
+              background-color: transparent!important;
+              box-shadow: none!important; padding: 10px 13px 13px 10px;" class="custom-option"
+                    *ngIf="mailSelectionVisibility">
+                    <div class="invite-mail">
+                        <div class="desc">
+                            <span>
+                                {{searchUser.value}} isn't a teammate
+                            </span>
+                            <p>
+                                Click on invite to invite as user & provide access
+                            </p>
+                        </div>
+                        <button (click)="inviteUserByEmail()" class="popup_Primary_Extra_Small_Button">
+                            Invite
+                        </button>
+                    </div>
+                </mat-option>
+                <mat-option (click)="inviteUser(searchUser)" class="search-user-selection-item"
+                    *ngFor="let searchUser of filteredUser | async" [value]="searchUser.userName">
+                    <div class="user-data">
+                        <div class="avatar">
+                            {{ getUserLabel(searchUser?.userName || "") || "DD" }}
+                        </div>
+                        <div class="user-label">
+                            <div class="user-label-name">
+                                {{
+                                searchUser.userName?.trim()
+                                ? searchUser.userName
+                                : searchUser.useremailid
+                                }}
+                            </div>
+                            <div class="user-label-email">
+                                {{ searchUser.useremailid }}
+                            </div>
+                        </div>
+                        <mat-icon> expand_more </mat-icon>
+                    </div>
+                </mat-option>
+            </mat-autocomplete>
+        </mat-form-field>
+
+        <!-- user list data -->
+        <div class="user-list-container">
+
+
+            <div [style.padding-right.px]="invitedUserList.length >= 3 ? 10 : 0" class=" scroll-vertical">
+                <div *ngFor="let user of invitedUserList" class="user-data">
+                    <mat-checkbox style="
+                    margin-top: -16px;
+                    margin-left: -6px;
+                " (change)="
+              $event
+                ? (user.isUserSelected = !user?.isUserSelected || false)
+                : null
+            " [checked]="user?.isUserSelected" class="checkbox checkbox_Large_button" (click)="selectValue(user)">
+                    </mat-checkbox>
+                    <div class="avatar">
+                        {{ getUserLabel(user?.firstName || user.emailId) || "DD" }}
+                    </div>
+                    <div class="user-label">
+                        <span>
+                            {{user.firstName &&
+                            user.lastName ? user.firstName+' '+user.lastName :
+                            user.emailId
+                            }}
+                        </span>
+
+                    </div>
+                    <!-- <mat-form-field
+                class="select-input"
+                appearance="outline"
+                floatLabel="never"> -->
+
+                    <button class="dropdown-button" [matMenuTriggerFor]="menu"
+                        (click)="selectedUser = user; expand = true">
+                        <div class="button-text">
+                            {{ getRoleLabel(user.role) }}
+                        </div>
+                        <mat-icon>
+                            {{selectedUser?.emailId === user.emailId ? 'expand_less' : 'expand_more'}}
+                        </mat-icon>
+                    </button>
+
+                    <!-- <mat-select
+                    [(value)]="user.role"
+                    placeholder="Select a type of block">
+                    <mat-select-trigger>
+                      {{getRoleLabel(user.role)}}
+                    </mat-select-trigger>
+                    <mat-option
+                        *ngFor="let access of shareAccess"
+                        [value]="access.value">
+                        <div class="custom-select-container">
+                            <div class="custom-select-text">
+                                <span>{{access.label}}</span>
+                            </div>
+                        </div>
+                    </mat-option>
+                </mat-select> -->
+                    <!-- </mat-form-field> -->
+                </div>
+            </div>
+            <div *ngIf="!invitedUserList.length" class="empty-user-list">
+                <img src="../../../../assets/empty-states-imgaes/shared-empty.svg" alt="" />
+                <span> You havn’t shared this Type of asset with anyone yet! </span>
+            </div>
+        </div>
+    </div>
+    <div class="action-button">
+        <button (click)="updateUserPermission(); sendDeselectedUserList()"
+            class="popup_Primary_Extra_Small_Button width_ex_sm">
+            Save
+        </button>
+        <button (click)="dialogRef.close()" class="popup_Secondary_Extra_Small_Button width_ex_sm">
+            Cancel
+        </button>
+    </div>
+</div>
+
+<mat-menu class="moreOption moreOptionBase" #menu="matMenu">
+    <div >
+        <div class="custom-select-container" *ngFor="let each of shareAccess" (click)="selectUser(each.value)">
+            <button class="menu-button" style="display: flex; align-items: flex-start; height: 54px !important; margin: 5px !important;
+            flex-direction: column;
+            gap: 3px;">
+                <p style="    font-family: Inter;
+          font-size: 14px;
+          font-weight: 600;
+          line-height: 15.68px;
+          letter-spacing: .02em;
+          text-align: left;">{{each.label}}</p>
+                <span style="    font-family: Inter;
+          font-size: 12px;
+          font-weight: 400;
+          line-height: 13.44px;
+          text-align: left;
+          color: #181818b2;">{{each.access}}</span>
+            </button>
+        </div>
+    </div>
+</mat-menu>

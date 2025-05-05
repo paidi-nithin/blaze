@@ -1,0 +1,146 @@
+.campaign-create{
+    font-family: 'Inter';
+    display: flex;
+    flex-direction: column;
+    width: 550px;
+    background-color: white;
+    border-radius: 20px;
+    padding-top: 40px;
+    padding-right: 32px;
+    padding-bottom: 40px;
+    padding-left: 32px;
+
+    .header{
+        text-align: center;
+        margin-bottom: 30px;
+
+        small{
+            display: block;
+            font-size: 16px!important;
+            margin-bottom: 30px;
+            color: #04950A!important;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            font-family: 'Inter';
+        }
+
+        span{
+            display: block;
+            margin-top: 22px;
+            color: #505157;
+        }
+    }
+
+    .footer{
+        display: flex;
+        justify-content: center;
+
+        mat-spinner{
+            display: inline-block;
+        }
+        ::ng-deep .mat-progress-spinner circle, .mat-spinner circle {
+            stroke: #e6e6e6;
+        }
+    }
+}
+
+.close-button-wrapper {
+    display: flex;
+    width: auto;
+    width: fit-content;
+    align-self: end;
+
+  .alore_blue_Close_Button {
+    cursor: pointer;
+    margin-left: auto;
+  }
+}
+.body{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.outer-intro-step-holder{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid rgba(24, 24, 24, 0.1);
+    border-radius: 10px;
+    padding: 13px;
+    .desription-data{
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        h3{
+            margin: 0px;
+            font-size: 18px;
+            font-weight: 600;
+            font-size: 18px;
+            color: #181818;
+            font-family: "Inter";
+
+
+        }
+        p{
+            font-family: "Inter";
+            font-style: normal;
+            font-weight: 400;
+            font-size: 14px;
+            line-height: 116%;
+            margin: 0px !important;
+            color: #181818cc;
+            margin: 0px;
+        
+        }
+    }
+
+}
+.footer{
+    justify-content: left !important;
+    gap: 20px;
+    button{
+        cursor: pointer;
+    }
+}
+.icon_Inside_Header {
+    width: 50px;
+    height: 50px;
+    background: rgba(51, 75, 250, 0.2);
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 10px;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+
+    img {
+        width: 20px;
+        height: 20px;
+       
+        fill: var(--alore-main-blue);
+    }
+}
+.header{
+    h1{
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 132%;
+    color: #181818;
+    margin: 0px;
+    height: 37px;
+    }p{
+        font-family: "Inter";
+        font-style: normal;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 116%;
+        margin: 0;
+        color: #181818cc;
+    }
+}

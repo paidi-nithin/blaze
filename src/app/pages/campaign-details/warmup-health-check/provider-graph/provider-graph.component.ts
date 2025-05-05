@@ -251,6 +251,8 @@ export class ProviderGraphComponent implements OnInit {
 
     switch (this.providerIndex) {
       case 0:
+        this.getGraphData('getSentReportGmail', startDate, endDate);
+        this.getGraphData('getReplyReportGmail', startDate, endDate);
         // this.layoutService.emailIntegrationStatus
         //   .pipe(first())
         //   .subscribe((data: any) => {
@@ -263,7 +265,7 @@ export class ProviderGraphComponent implements OnInit {
         //     }
         //   });
 
-        // break;
+        break;
 
       case 1:
 

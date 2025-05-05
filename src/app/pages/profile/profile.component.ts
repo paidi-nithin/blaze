@@ -3,6 +3,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { Subscription } from 'rxjs';
 import { UserInfoService } from 'src/app/service/user-info.service';
 import { DeleteAccountdialogComponent } from '../pop-ups/delete-accountdialog/delete-accountdialog.component';
+import { CommonService } from 'src/app/service/common.service';
 
 @Component({
   selector: 'app-profile',
@@ -24,6 +25,7 @@ export class ProfileComponent {
   constructor(
     private userInfoService: UserInfoService,
     private dialog: MatDialog,
+    private commonService: CommonService,
     
   ) { }
 
@@ -33,6 +35,8 @@ export class ProfileComponent {
     this.subscription = this.userInfoService.methodCalled$.subscribe(() => {
       this.getUserProfile();
     });
+    this.commonService.currentSource='';
+    this.commonService.currentCampaignId=''
 
     this.breadcrumbData = [
       {

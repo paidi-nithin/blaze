@@ -3,32 +3,34 @@
     <div class="first-name">
         <h5>Time Zone</h5>
     </div>
-    
+     <mat-form-field appearance="outline" class="timeZoneInput">
       <mat-select
-            #timezoneInput
-            placeholder="Select a timezone"
-            class="timeZoneDropDown"
-            [formControl]="timezone"
-            name="item"
-            (focusout)="triggerEvent($event)"
-          >
-            <div class="inputContainer">
-              <input
-                type="text"
-                (focus)="(true)"
-                (keyup)="onKeyDown($event.target)"
-                placeholder="Search for timezones"
-              />
-            </div>
-            <mat-option
-              (click)="currentselectedTime = null"
-              class="timeZoneOptions"
-              *ngFor="let item of onlyTimeZoneNames"
-              [value]="item"
-            >
-              {{ item }}
-            </mat-option>
-       </mat-select>
+      #timezoneInput
+      placeholder="Select a timezone"
+      class="timeZoneDropDown"
+      [formControl]="timezone"
+      name="item"
+      (focusout)="triggerEvent($event)"
+    >
+      <!-- <div class="inputContainer">
+        <input
+          type="text"
+          (focus)="(true)"
+          (keyup)="onKeyDown($event.target)"
+          placeholder="Search for timezones"
+        />
+      </div> -->
+      <mat-option
+        (click)="currentselectedTime = null"
+        class="timeZoneOptions"
+        *ngFor="let item of onlyTimeZoneNames"
+        [value]="item"
+      >
+        {{ item }}
+      </mat-option>
+ </mat-select>
+      </mat-form-field>
+     
     
     
     <!-- </mat-form-field> -->

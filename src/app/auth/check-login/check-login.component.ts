@@ -45,12 +45,14 @@ export class CheckLoginComponent implements OnInit {
         const usrCompObj: UserCompObj = {
           companyId: resp.object.companyId,
           userId: resp.object.userId,
-          token: token
+          token: token,
+          onboarding: resp.object.onboarding
         }
         const userCompTemp: userLocal = {
           companyId: resp.object.companyId,
           userId: resp.object.userId,
-          token: token
+          token: token,
+          onboarding: resp.onboarding
         }
 
         if (this.userlist.length == 0) {

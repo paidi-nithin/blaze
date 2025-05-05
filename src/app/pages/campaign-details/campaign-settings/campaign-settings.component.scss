@@ -104,7 +104,7 @@
   
           label {
             display: block;
-            margin-bottom: 10px;
+            // margin-bottom: 10px;
           }
         }
   
@@ -115,6 +115,9 @@
   
         .form-field {
           flex: 1;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
         }
       }
   
@@ -328,9 +331,9 @@
   .settings-table-fifth-col {
     min-width: 250px;
   
-    @media (min-width: 1700px) {
-      min-width: 540px;
-    }
+    // @media (min-width: 1700px) {
+    //   min-width: 540px;
+    // }
   }
   
   .f-5-setting {
@@ -489,7 +492,7 @@
                 }
   
                 .text_Input_Extra_Small {
-                  margin-top: 10px !important;
+                  margin-top: 0px !important;
                 }
               }
             }
@@ -713,9 +716,9 @@
     .medail-pd-20 {
       padding-top: 20px;
     }
-    .froal-mat{
-      margin-bottom: 18px !important;
-    }
+    // .froal-mat{
+    //   margin-bottom: 18px !important;
+    // }
     .warmup-setting{
       gap: 10px !important;
     }
@@ -723,7 +726,7 @@
       margin-top: 26px;
     }
     .mt-17{
-      margin-top: 17px;
+      margin-top: 0px;
     }
   
   
@@ -896,6 +899,11 @@
   
     .slider-container {
       margin-top: 40px;
+      .mat-mdc-slider{
+      width: 100%;
+
+
+      }
     }
   }
   
@@ -947,4 +955,26 @@
   
       
     }
+  }
+  .mat-range-slider{
+    width: 100%;
+  }
+  .form-field{
+    label{
+      font-family: "Inter";
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 15.68px;
+      color: var(--alore-para);
+    }
+  }
+
+
+  .error_State_Text {
+    font-family: "Inter";
+    font-style: normal;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: 18px;
+    color: #fa336f;
   }

@@ -24,7 +24,7 @@ export class AuthGuard implements CanActivate {
       } else {
         localStorage.removeItem('usrCompObj')
         this.router.navigate(['/login']);
-        return true;
+        return false;
       };
   }
   

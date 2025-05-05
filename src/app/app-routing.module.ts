@@ -5,6 +5,8 @@ import { LoginPageComponent } from './auth/login-page/login-page.component';
 import { AuthGuard } from './guards/auth.guard';
 import { NotFoundComponent } from './pages/not-found/not-found.component';
 import { InternalServerErrorComponent } from './internal-server-error/internal-server-error.component';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
+import { TermsSerivceComponent } from './terms-serivce/terms-serivce.component';
 
 const routes: Routes = [
   
@@ -21,6 +23,15 @@ const routes: Routes = [
   {
     path: 'chk-credentials/:userId/:companyId/:token',
     component: CheckLoginComponent,
+  },
+  {
+    path: 'privacy-Policy',
+    component: PrivacyPolicyComponent,
+  },
+ 
+  {
+    path: 'terms-of-service',
+    component: TermsSerivceComponent,
   },
   {
     path:'404',

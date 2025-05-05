@@ -25,15 +25,15 @@
     <div class="proCardsContainer scroll-vertical">
       <div class="proFlexContainer" >
         <div class="proCard stateClass" (click)="getPresentUserData(i)" *ngFor="let item of userListData; let i = index">
-          <button class="small_Avatar_No_Image_Not_Online round_{{ item?.firstName[0].toLowerCase() }}">
+          <button class="small_Avatar_No_Image_Not_Online round_{{ item?.firstname[0].toLowerCase() }}">
             <span class="small_Avatar_No_Image_Not_Online_Initial">
-              {{ item?.firstName[0] }}{{ item?.lastName[0] }}
+              {{ item?.firstname[0]}}{{ item?.lastname[0] }}
   
             </span>
           </button>
           <div class="cardDetails">
-            <h3 class="proCardName">{{ item.fistName }} {{item.lastName}}</h3>
-            <h3 class="proCardEmail">{{ item.userEmailId }}</h3>
+            <h3 class="proCardName">{{ item.firstname }} {{item.lastname}}</h3>
+            <h3 class="proCardEmail">{{ item.useremailid }}</h3>
           </div>
           <button (click)="signOutSpecificUser(item.userId); $event.stopPropagation()" class="signoutButton">sign out</button>
         </div>
@@ -52,8 +52,8 @@
       <button class="secondary_Normal_Button_Blue" (click)="doLogout(userDetails)">Signout of {{ userDetails?.emailId }}</button>
       <button class="secondary_Normal_Button_Purple" (click)="emptyUserData()" >Signout of all account</button>
       <div class="privacy">
-        <button class="privacyButton">Privacy Policy</button>
-        <button class="termButton">Terms of Service</button>
+        <button class="privacyButton" (click)="router.navigateByUrl('/privacy-Policy')">Privacy Policy</button>
+        <button class="termButton" (click)="router.navigateByUrl('/terms-of-service')" >Terms of Service</button>
       </div>
     </div>
   </div>

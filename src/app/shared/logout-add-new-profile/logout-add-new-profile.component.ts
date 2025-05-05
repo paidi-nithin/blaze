@@ -32,7 +32,7 @@ export class LogoutAddNewProfileComponent implements OnInit {
 
 
   constructor(
-    private router: Router,
+    public router: Router,
     public layoutService: LayoutService,
     public dialogRef: MatDialogRef<ProfileComponent>,
     public userData: UserInfoService,
@@ -103,6 +103,8 @@ export class LogoutAddNewProfileComponent implements OnInit {
         });
       }
     })
+
+    console.log("this.userListData",this.userListData)
   }
 
 
@@ -158,8 +160,10 @@ export class LogoutAddNewProfileComponent implements OnInit {
   }
 
   emptyUserData() {
+    (window as any).fcWidget.user.clear()
     this.layoutService.saveLogOutActivity(1).subscribe((resp: any) => {
       if (resp.responseCodeJson.code === 200) {
+      
         localStorage.clear();
         // this.router.navigateByUrl('login')
         this.dialogRef.close();
@@ -173,19 +177,14 @@ export class LogoutAddNewProfileComponent implements OnInit {
 
 
   getPresentUserData(index: number) {
-      const sidebarDataString = localStorage.getItem('sidebarData');
-      if (sidebarDataString) {
-        let sourcesList = JSON.parse(sidebarDataString);
-        sourcesList = sourcesList.map((source: any) => ({
-          ...source,
-          expand: false  // Set expand to false for each object
-        }));
-        localStorage.setItem('sidebarData', JSON.stringify(sourcesList));
-      }
+      
     this.list.forEach((obj: any) => {
       if (obj.userId == this.userListData[index].userId) {
+        (window as any).fcWidget.user.clear()
         localStorage.setItem('usrCompObj', JSON.stringify(obj));
-        window.location.reload();
+        this.router.navigate(['#/work-campaign-base'], {
+          queryParams: { refresh: true }
+        });
       }
 
     });

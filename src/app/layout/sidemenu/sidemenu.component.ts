@@ -10,6 +10,7 @@ import { LogoutAddNewProfileComponent } from 'src/app/shared/logout-add-new-prof
 import { Store } from '@ngrx/store';
 import { loadData } from 'src/app/store/actions/data.actions';
 import { selectDataState } from 'src/app/store/selectors/data.selectors';
+import { WelcomeDialogComponent } from 'src/app/pages/pop-ups/welcome-dialog/welcome-dialog.component';
 @Component({
   selector: 'app-sidemenu',
   templateUrl: './sidemenu.component.html',
@@ -75,6 +76,7 @@ export class SidemenuComponent {
 
      // Dispatch the action to load data
      this.store.dispatch(loadData());
+     
     
 
 
@@ -87,6 +89,7 @@ export class SidemenuComponent {
 
    
   }
+
 
   
   getuserprofileimage(){
@@ -152,19 +155,7 @@ export class SidemenuComponent {
       backdropClass: 'backdrop-background',
   
     })
-    // const alert = this.layoutService.openAlertDialog(
-    //   'You are attempting to log out of Scrapper',
-    //   'Are you sure want to logout ?',
-    //   true,
-    //   'number_Mail_Icon',
-    //   'Log out',
-    //   false
-    // );
-    // alert.afterClosed().subscribe((result: any) => {
-    //   if (result) {
-    //     this.layoutService.doLogout();
-    //   }
-    // });
+
   }
 
   redirectToUrl(url : string) {

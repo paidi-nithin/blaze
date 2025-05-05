@@ -5,7 +5,7 @@
             <img src = "../../../../assets/icons/discard.svg">
         </div>
         <div class="Text_Inside_Header">
-          <p>Delete</p>
+          <p>Delete Campaign</p>
           <span>Hold On</span>
         </div>
       </section>
@@ -21,7 +21,7 @@
 
 <div class="alternateText ">
     <span>
-       Are you sure you want to Delete?
+       Are you sure you want to delete the campaign?
     </span> <br>
     
 </div>
@@ -30,13 +30,13 @@
 <!-- only for save template popup  -->
 
 <div class="actionButtons">
-  <button 
+  <button (click)="dialogRef.close(true)"
       class="primary_Normal_Button_Blue">
-      <div class="spinner localSpinner" *ngIf="loader"></div>
-          <span *ngIf="!loader"> Delete</span>
+      <!-- <div class="spinner localSpinner" *ngIf="loader"></div> -->
+          <span> Delete</span>
   </button>
   <button
-      class="secondary_Normal_Button_Blue cancel-button" (click)="dialogRef.close()">
+      class="secondary_Normal_Button_Blue cancel-button" (click)="dialogRef.close(false)">
           Cancel
   </button>
   

@@ -1,1 +1,662 @@
-<p>domain-health-check works!</p>
+<div *ngIf="statusLoader" class="domain-health-loader">
+    <div class="content">
+      <div class="skeleton-box"></div>
+      <div class="skeleton-box"></div>
+      <div class="skeleton-box"></div>
+      <div class="skeleton-box"></div>
+      <div class="skeleton-box"></div>
+    </div>
+    <div class="table-loader">
+      <table>
+        <tr>
+          <th>
+            <div class="skeleton-box"></div>
+          </th>
+        </tr>
+        <tr>
+          <td>
+            <div class="skeleton-box"></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="skeleton-box"></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="skeleton-box"></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="skeleton-box"></div>
+          </td>
+        </tr>
+        <tr>
+          <td>
+            <div class="skeleton-box"></div>
+          </td>
+        </tr>
+      </table>
+    </div>
+  </div>
+  
+  <div *ngIf="!statusLoader" class="domain-health-check">
+  
+    <section id = "domain-info-overview">
+      <h2>Domain Info</h2>
+  
+      <div class="templateDivs">
+  
+        <svg style="margin-left: 5px" width="20" height="20" viewBox="0 0 54 53" fill="black"
+          xmlns="http://www.w3.org/2000/svg">
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M27.207 2.79248C14.0903 2.79248 3.45703 13.4257 3.45703 26.5425C3.45703 39.6592 14.0903 50.2925 27.207 50.2925C40.3238 50.2925 50.957 39.6592 50.957 26.5425C50.957 13.4257 40.3238 2.79248 27.207 2.79248ZM0.957031 26.5425C0.957031 12.045 12.7096 0.29248 27.207 0.29248C41.7045 0.29248 53.457 12.045 53.457 26.5425C53.457 41.04 41.7045 52.7925 27.207 52.7925C12.7096 52.7925 0.957031 41.04 0.957031 26.5425ZM27.207 22.7925C27.8974 22.7925 28.457 23.3521 28.457 24.0425V36.5425C28.457 37.2328 27.8974 37.7925 27.207 37.7925C26.5167 37.7925 25.957 37.2328 25.957 36.5425V24.0425C25.957 23.3521 26.5167 22.7925 27.207 22.7925ZM27.207 19.0425C28.5877 19.0425 29.707 17.9232 29.707 16.5425C29.707 15.1618 28.5877 14.0425 27.207 14.0425C25.8263 14.0425 24.707 15.1618 24.707 16.5425C24.707 17.9232 25.8263 19.0425 27.207 19.0425Z"
+            fill="black" />
+        </svg>
+  
+  
+        <div class="name">
+          <span>Domain Age</span>
+        </div>
+  
+  
+        <div class="date1">
+          <span class="heading">{{domainDate}}</span>
+  
+        </div>
+  
+      </div>
+  
+  
+  
+      <div class="templateDivs">
+  
+  
+        <div class="body-widget">
+          <p *ngIf="isParkDomainPresent === 'No'">
+            <img style="background-color: #24ca491a;" src="../../../../assets/icons/icon-tick.svg">
+          </p>
+          <p *ngIf="isParkDomainPresent === 'Yes'">
+            <img style="background-color: #fa336f1a;" src="../../../../assets/icons/icon-errors.svg">
+          </p>
+        </div>
+  
+  
+        <div class="name">
+          <span>Park Domian</span>
+        </div>
+  
+  
+        <div class="date1">
+          <span class="heading">{{isParkDomainPresent}}</span>
+        </div>
+  
+      </div>
+  
+  
+  
+  
+      <div class="templateDivs">
+  
+        <div styleclass="body-widget">
+          <p *ngIf="isSSLInfoPresent === 'Yes'">
+            <img style="background-color: #24ca491a;" src="../../../../assets/icons/icon-tick.svg">
+          </p>
+          <p *ngIf="isSSLInfoPresent === 'No'">
+            <img style="background-color: #fa336f1a;" src="../../../../assets/icons/icon-errors.svg">
+          </p>
+        </div>
+  
+  
+        <div class="name">
+          <span>SSL Info</span>
+        </div>
+  
+  
+        <div class="date1">
+          <span class="heading">{{isSSLInfoPresent}}</span>
+        </div>
+  
+      </div>
+    </section>
+    <div id = "domain-health-overview" class="domain-health">
+    <h2 style="margin-top: 50px;">Domain Health Check</h2>
+    <div class="widget-container">
+      <div (click)="onSelectWidget(status)" [class.active]="status.label === selectedStatus.label"
+        *ngFor="let status of emailStatus" class="email-widget" id = {{status.id}}>
+            
+        <div class="header-widget">
+          {{status.label}}
+        </div>
+        <div class="body-widget">
+          <p *ngIf="status.label !=='Email Status'">
+            <img src="../../../../assets/icons/icon-tick.svg">
+            {{status.passed}} Passed
+          </p>
+          <p *ngIf="status.label == 'Email Status'" >
+            <img src="../../../../assets/icons/icon-tick.svg">
+            {{successCount}} Passed
+          </p>
+          <p>
+            <img src="../../../../assets/icons/icon-warning.svg">
+            <!-- {{status.warning}} Warning -->
+            {{status.warning}} Warning
+          </p>
+          <p *ngIf="status.label !== 'Email Status'">
+            <img src="../../../../assets/icons/icon-errors.svg">
+            {{status.errors}} Errors
+          </p>
+  
+          <p *ngIf="status.label == 'Email Status'">
+            <img src="../../../../assets/icons/icon-errors.svg">
+            {{errorCount}} Errors
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+    <div *ngIf="selectedStatus?.label" class="table-status-list">
+      <div class="campaign-detail-container">
+        <!-- <h3>{{selectedStatus.label}}</h3> -->
+  
+  
+        <div class="table-container">
+          <div class="
+                        responsive-table-container
+                        scroll-horiz
+                        mail-server-table
+                    ">
+            <table mat-table [dataSource]="dataSource">
+  
+  
+              <!-- Problems Rendering -->
+  
+              <section *ngIf="selectedStatus?.label === 'Problems'">
+                <ng-container *ngFor="let column of column1; let i = index;" [matColumnDef]="column">
+                  <th mat-header-cell *matHeaderCellDef [class.text-center]="column !== 'date'" class="th-{{column}}">
+                    <span *ngIf="column !== 'status' && column !== 'warning'">
+                      {{filterTableHeader(column)}}
+                    </span>
+  
+                  </th>
+                  <td mat-cell *matCellDef="let element" [class.no-border]="column === 'date'">
+                    <div *ngIf="!columnVisibility(column)" class="column-visibilty"
+                      [class.align-center-td]="column !== 'date' && column !== 'type_of_mail'">
+  
+                      <!-- total status section -->
+                      <div class="text-center" style="width: 75px;" *ngIf="column === 'status'">
+                        <div class="count">
+                          <p class="img-class-td">
+                            <img class="img-class-status" [ngClass]="element.img" [src]="'../../../../assets/icons/icon-' + element.img + '.svg'" />
+                          </p>
+                        </div>
+                      </div>
+  
+                      <!-- total host section -->
+                      <div class="date-copy">
+                        <div>
+                            
+                        </div>
+                        <p class="date-text">{{element.host}}</p>
+                        <!-- <p class="date-text">{{element.record}}</p>
+                                      <p class="date-text">{{element.str}}</p>
+                                      <p class="date-text">{{element.engine}}</p> -->
+                      </div>
+  
+                      <!-- total result section -->
+                      <div class="date-copy">
+                        <div>
+                          <p class="date-text">
+                            <span>{{element.result}}</span>
+  
+                          </p>
+                        </div>
+                      </div>
+  
+                      <!-- total info section -->
+                      <div style="width: 80px;" class="date-copy" *ngIf="column === 'warning'">
+                        <div>
+                          <mat-icon class="warning" (click)="redirectLinkOnTable(element?.Url)">
+                            error_outline
+                          </mat-icon>
+                        </div>
+                      </div>
+                    </div>
+  
+                  </td>
+                </ng-container>
+  
+                <tr mat-header-row *matHeaderRowDef="column1; sticky: true">
+                </tr>
+                <tr mat-row *matRowDef="let row; columns: column1;">
+                </tr>
+              </section>
+  
+              <!--Http tracker section-->
+              <section *ngIf="selectedStatus?.label === 'Http Tracker'">
+                <ng-container *ngFor="let column of column1; let i = index;" [matColumnDef]="column">
+                  <th mat-header-cell *matHeaderCellDef [class.text-center]="column !== 'date'" class="th-{{column}}">
+                    <span *ngIf="column !== 'status' && column !== 'warning'">
+                      {{filterTableHeader(column)}}
+                    </span>
+  
+                  </th>
+                  <td mat-cell *matCellDef="let element" [class.no-border]="column === 'date'">
+                    <div *ngIf="!columnVisibility(column)" class="column-visibilty"
+                      [class.align-center-td]="column !== 'date' && column !== 'type_of_mail'">
+  
+                      <!-- total status section -->
+                      <div class="text-center" style="width: 75px;" *ngIf="column === 'status'">
+                        <div class="count">
+                          <p class="img-class-td">
+                            <img class="img-class-status" [ngClass]="element.img" [src]="'../../../../assets/icons/icon-' + element.img + '.svg'" />
+                          </p>
+                        </div>
+                      </div>
+  
+                      <!-- total host section -->
+                      <div class="date-copy" *ngIf="column === 'host'">
+                        <div>
+                          <p class="date-text">{{element.str}}</p>
+                        </div>
+                      </div>
+  
+                      <!-- total result section -->
+                      <div class="date-copy" *ngIf="column === 'result'">
+                        <div>
+                          <p class="date-text">
+                            <span *ngIf="element.result">{{element.result}}</span>
+                            <span *ngIf="!element.result">OK</span>
+                          </p>
+                        </div>
+  
+  
+                      </div>
+  
+  
+  
+                      <!-- total info section -->
+                      <div style="width: 80px;" class="date-copy" *ngIf="column === 'warning'">
+                        <div>
+                          <mat-icon class="warning" (click)="redirectLinkOnTable(element?.Url)">
+                            error_outline
+                          </mat-icon>
+                        </div>
+                      </div>
+                    </div>
+  
+                  </td>
+                </ng-container>
+  
+                <tr mat-header-row *matHeaderRowDef="column1; sticky: true">
+                </tr>
+                <tr mat-row *matRowDef="let row; columns: column1;">
+                </tr>
+              </section>
+  
+              <!-- DNS and MX Record Rendering -->
+  
+              <section *ngIf="selectedStatus?.label === 'DNS' || selectedStatus?.label === 'MX Records'">
+                <ng-container *ngFor="let column of column2; let i = index;" [matColumnDef]="column">
+                  <th mat-header-cell *matHeaderCellDef [class.text-center]="column !== 'date'" class="th-{{column}}">
+                    <span *ngIf="column !== 'status' && column !== 'warning'">
+                      {{column}}
+                    </span>
+  
+                  </th>
+                  <td mat-cell *matCellDef="let element" [class.no-border]="column === 'date'">
+                    <div *ngIf="!columnVisibility(column)" class="column-visibilty"
+                      [class.align-center-td]="column !== 'date' && column !== 'type_of_mail'">
+  
+                      <!-- total status section -->
+                      <div class="text-center" style="width: 75px;" *ngIf="column === 'status'">
+                        <div class="count">
+                          <p class="img-class-td">
+                            <img class="img-class-status" [ngClass]="element.img" [src]="'../../../../assets/icons/icon-' + element.img + '.svg'" />
+                          </p>
+                        </div>
+                      </div>
+  
+                      <!-- total host section -->
+                      <div class="date-copy" *ngIf="column === 'host'">
+                        <div>
+                          <p class="date-text">{{element.host}}</p>
+                        </div>
+                      </div>
+  
+                      <!-- total target section -->
+                      <div class="date-copy" *ngIf="column === 'target'">
+                        <div>
+                          <p class="date-text">
+                            <span *ngIf="element.target">{{element.target}}</span>
+                            <span *ngIf="!element.target">OK</span>
+                          </p>
+                        </div>
+  
+  
+                      </div>
+  
+  
+  
+                      <!-- total info section -->
+                      <div style="width: 80px;" class="date-copy" *ngIf="column === 'warning'">
+                        <div>
+                          <mat-icon class="warning" (click)="redirectLinkOnTable(element?.Url)">
+                            error_outline
+                          </mat-icon>
+                        </div>
+                      </div>
+                    </div>
+  
+                  </td>
+                </ng-container>
+  
+                <tr mat-header-row *matHeaderRowDef="column2; sticky: true">
+                </tr>
+                <tr mat-row *matRowDef="let row; columns: column2;">
+                </tr>
+              </section>
+  
+  
+              <!-- DMARC redering -->
+  
+              <section *ngIf="selectedStatus?.label === 'DMARC'">
+                <ng-container *ngFor="let column of columnDmarc; let i = index;" [matColumnDef]="column">
+                  <th mat-header-cell *matHeaderCellDef [class.text-center]="column !== 'date'" class="th-{{column}}">
+                    <span *ngIf="column !== 'status' && column !== 'warning'">
+                      {{filterTableHeader(column)}}
+                    </span>
+  
+                  </th>
+                  <td mat-cell *matCellDef="let element" [class.no-border]="column === 'date'">
+                    <div *ngIf="!columnVisibility(column)" class="column-visibilty"
+                      [class.align-center-td]="column !== 'date' && column !== 'type_of_mail'">
+  
+                      <!-- total status section -->
+                      <div class="text-center" style="width: 75px;" *ngIf="column === 'status'">
+                        <div class="count">
+                          <p class="img-class-td">
+                            <img class="img-class-status" [ngClass]="element.img" [src]="'../../../../assets/icons/icon-' + element.img + '.svg'" />
+                          </p>
+                        </div>
+                      </div>
+  
+                      <!-- total host section -->
+                      <div class="date-copy" *ngIf="column === 'host'">
+                        <div>
+                          <p class="date-text">{{element.host}}</p>
+                        </div>
+                      </div>
+  
+                      <!-- total target section -->
+                      <div class="date-copy" *ngIf="column === 'txt'">
+                        <div>
+                          <p class="date-text">
+                            <span *ngIf="element.txt">{{element.txt}}</span>
+                            <span *ngIf="!element.txt">-</span>
+                          </p>
+                        </div>
+  
+  
+                      </div>
+  
+  
+  
+                      <!-- total info section -->
+                      <div style="width: 80px;" class="date-copy" *ngIf="column === 'warning'">
+                        <div>
+                          <mat-icon class="warning" (click)="redirectLinkOnTable(element?.Url)">
+                            error_outline
+                          </mat-icon>
+                        </div>
+                      </div>
+                    </div>
+  
+                  </td>
+                </ng-container>
+  
+                <tr mat-header-row *matHeaderRowDef="columnDmarc; sticky: true">
+                </tr>
+                <tr mat-row *matRowDef="let row; columns: columnDmarc;">
+                </tr>
+              </section>
+  
+  
+              <!-- Mail Server Rendering -->
+  
+              <section *ngIf="selectedStatus?.label === 'SPF'">
+                <ng-container *ngFor="let column of columnSpf; let i = index;" [matColumnDef]="column">
+                  <th mat-header-cell *matHeaderCellDef [class.text-center]="column !== 'date'" class="th-{{column}}">
+                    <span *ngIf="column !== 'status' && column !== 'warning'">
+                      {{filterTableHeader(column)}}
+                    </span>
+  
+                  </th>
+                  <td mat-cell *matCellDef="let element" [class.no-border]="column === 'date'">
+                    <div *ngIf="!columnVisibility(column)" class="column-visibilty"
+                      [class.align-center-td]="column !== 'date' && column !== 'type_of_mail'">
+  
+                      <!-- total status section -->
+                      <div class="text-center" style="width: 75px;" *ngIf="column === 'status'">
+                        <div class="count">
+                          <p class="img-class-td">
+                            <!-- <img class="img-class-status" [ngClass]="element.img"
+                              [src]="'../../../assets/icon/icon-'+element.img+'.svg'"> -->
+                              <img class="img-class-status" [ngClass]="element.img" [src]="'../../../../assets/icons/icon-' + element.img + '.svg'" />
+                            </p>
+                        </div>
+                      </div>
+  
+                      <!-- total host section -->
+                      <div class="date-copy" *ngIf="column === 'record'">
+                        <div>
+                          <p class="date-text">{{element.record}}</p>
+                        </div>
+                      </div>
+  
+                      <!-- total target section -->
+                      <div class="date-copy" *ngIf="column === 'domains'">
+                        <div>
+                          <p class="date-text">
+                            <span *ngIf="element.domains">{{element.domains}}</span>
+                            <span *ngIf="!element.domains">-</span>
+                          </p>
+                        </div>
+  
+  
+                      </div>
+  
+  
+  
+                      <!-- total info section -->
+                      <div style="width: 80px;" class="date-copy" *ngIf="column === 'warning'">
+                        <div>
+                          <mat-icon class="warning" (click)="redirectLinkOnTable(element?.Url)">
+                            error_outline
+                          </mat-icon>
+                        </div>
+                      </div>
+                    </div>
+  
+                  </td>
+                </ng-container>
+  
+                <tr mat-header-row *matHeaderRowDef="columnSpf; sticky: true">
+                </tr>
+                <tr mat-row *matRowDef="let row; columns: columnSpf;">
+                </tr>
+              </section>
+  
+  
+              <!-- Rendering Blacklist -->
+  
+              <section *ngIf="selectedStatus?.label === 'Blacklist'">
+                <ng-container *ngFor="let column of Blacklist; let i = index;" [matColumnDef]="column">
+                  <th mat-header-cell *matHeaderCellDef [class.text-center]="column !== 'date'" class="th-{{column}}">
+                    <span *ngIf="column !== 'status' && column !== 'warning'">
+                      {{filterTableHeader(column)}}
+                    </span>
+  
+                  </th>
+                  <td mat-cell *matCellDef="let element" [class.no-border]="column === 'date'">
+                    <div *ngIf="!columnVisibility(column)" class="column-visibilty"
+                      [class.align-center-td]="column !== 'date' && column !== 'type_of_mail'">
+  
+                      <!-- total status section -->
+                      <div class="text-center" style="width: 75px;" *ngIf="column === 'status'">
+                        <div class="count">
+                          <p class="img-class-td">
+                            <!-- <img class="img-class-status" [ngClass]="element.img"
+                              [src]="'../../../../assets/icons/icon-'+element.img+'.svg'"> -->
+                              <img class="img-class-status" [ngClass]="element.img" [src]="'../../../../assets/icons/icon-' + element.img + '.svg'" />
+                            
+                              <!-- <img src = "../../../../assets/icons/"/> -->
+
+                          </p>
+                        </div>
+                      </div>
+  
+
+
+
+                      <!-- total host section -->
+                      <div class="date-copy" *ngIf="column === 'engine'">
+                        <div>
+                          <p class="date-text">{{element.engine}}</p>
+                        </div>
+                      </div>
+  
+                      <!-- total target section -->
+                      <div class="date-copy" *ngIf="column === 'reference'">
+                        <div>
+                          <p class="date-text">
+                            <span *ngIf="element.reference">{{element.reference}}</span>
+                            <span *ngIf="!element.reference">-</span>
+                          </p>
+                        </div>
+  
+  
+                      </div>
+  
+  
+  
+                      <!-- total info section -->
+                      <div style="width: 80px;" class="date-copy" *ngIf="column === 'warning'">
+                        <div>
+                          <mat-icon class="warning" (click)="redirectLinkOnTable(element?.Url)">
+                            error_outline
+                          </mat-icon>
+                        </div>
+                      </div>
+                    </div>
+  
+                  </td>
+                </ng-container>
+  
+                <tr mat-header-row *matHeaderRowDef="Blacklist; sticky: true">
+                </tr>
+                <tr mat-row *matRowDef="let row; columns: Blacklist;">
+                </tr>
+              </section>
+  
+              <!-- Rendering SMTP  -->
+  
+              <section *ngIf="selectedStatus?.label === 'Email Status'">
+                <ng-container *ngFor="let column of columnEmailStatus; let i = index;" [matColumnDef]="column">
+                  <th mat-header-cell *matHeaderCellDef [class.text-center]="column !== 'date'" class="th-{{column}}">
+                    <span *ngIf="column !== 'status' && column !== 'warning'">
+                      {{filterTableHeader(column)}}
+                    </span>
+  
+                  </th>
+                  <td mat-cell *matCellDef="let element" [class.no-border]="column === 'date'">
+                    <div *ngIf="!columnVisibility(column)" class="column-visibilty"
+                      [class.align-center-td]="column !== 'date' && column !== 'type_of_mail'">
+  
+                      <!-- total status section -->
+                      <div class="text-center" style="width: 75px;" *ngIf="column === 'status'">
+                        <div class="count">
+                          <p class="img-class-td">
+                            <!-- <img class="img-class-status" [ngClass]="element.img"
+                              [src]="'../../../assets/icon/icon-'+element.img+'.svg'"> -->
+                          </p>
+                        </div>
+                      </div>
+  
+                      <!-- total host section -->
+                      <div class="date-copy" *ngIf="column === 'field'">
+                        <div>
+                          <p class="date-text">{{element.field}}</p>
+                        </div>
+                      </div>
+  
+                      <!-- total target section -->
+                      <div class="date-copy" *ngIf="column === 'value'">
+                        <div>
+                          <p class="date-text">
+                            <span *ngIf="element.value">{{element.value}}</span>
+                            <span *ngIf="!element.value">false</span>
+                          </p>
+                        </div>
+  
+  
+                      </div>
+  
+  
+  
+                      <!-- total info section -->
+                      <div style="width: 80px;" class="date-copy" *ngIf="column === 'warning'">
+                        <div>
+                          <mat-icon class="warning" (click)="redirectLinkOnTable(element?.Url)">
+                            error_outline
+                          </mat-icon>
+                        </div>
+                      </div>
+                    </div>
+  
+                  </td>
+                </ng-container>
+  
+                <tr mat-header-row *matHeaderRowDef="columnEmailStatus; sticky: true">
+                </tr>
+                <tr mat-row *matRowDef="let row; columns: columnEmailStatus;">
+                </tr>
+              </section>
+  
+            </table>
+          </div>
+        </div>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+      </div>
+  
+      <!-- <div class="table-mobile-view">
+            <div
+                *ngFor="let data of dataSourceMobileLayout"
+                class="table-data">
+                <p>
+                    <span>Category</span>
+                    -
+                </p>
+                <p>
+                    <span>Host</span>
+                    {{data.host}}
+                </p>
+                <p>
+                    <span>Result</span>
+                    {{data?.result || '-'}}
+                </p>
+            </div>
+        </div> -->
+    </div>
+  
+  

@@ -21,7 +21,7 @@
             <h3>Choose Base
                 <span class="info_icon" matTooltipClass="small_Primary_Tooltip_unique" mat-raised-button matTooltipPosition="above"
                     matTooltip="Choose where do you want to add your campaign">
-                    <img src="../../../../assets/icon/info_About_Time_Zone.svg" alt="">
+                    <img src="../../../../assets/icons/info_About_Time_Zone.svg" alt="">
                 </span>
             </h3>
             <mat-form-field appearance="outline" class="full-width">
@@ -37,14 +37,13 @@
 
         <div class="form-group mb-1">
             <h3>Campaign Name
-                <span class="required-star">*</span>
                 <span class="info_icon" matTooltipClass="small_Primary_Tooltip_unique" mat-raised-button matTooltipPosition="above"
-                    matTooltip="Enter campaign Name">
-                    <img src="../../../../assets/icon/info_About_Time_Zone.svg" alt="">
+                    matTooltip="Enter campaign name">
+                    <img src="../../../../assets/icons/info_About_Time_Zone.svg" alt="">
                 </span>
             </h3>
             <mat-form-field appearance="outline" class="full-width campaign-name-text-filed" >
-                <input matInput formControlName="campaign_name" placeholder="Enter Campaign Name" required>
+                <input matInput formControlName="campaign_name" placeholder="Enter campaign name" required>
                 <mat-error *ngIf="campaignForm.get('campaign_name')?.hasError('required')">
                     Campaign name is required
                 </mat-error>
@@ -56,27 +55,16 @@
                 </mat-error>
             </mat-form-field>
         </div>
-        <emoji-mart class="emojiPicker emoji-selection custom-emoji-select-box" *ngIf="showEmoji" set="apple" [totalFrequentLines]=1
-    [showPreview]=false (emojiSelect)="onSelectEmoji($event)" [darkMode]="false" [style]="{
-        position: 'relative',
-        width: '100%',
-        height: '200px'
-    }" [i18n]="{
-        search: 'Search',
-        categories: {
-            search: 'Search results',
-            recent: 'Frequently Used'
-        }
-    }" [skin]="1"></emoji-mart>
+        
 
         <div class="form-group  mb-2 " >
             <h3>Choose Emoji
                 <span class="info_icon" matTooltipClass="small_Primary_Tooltip_unique" mat-raised-button matTooltipPosition="above"
                     matTooltip="Select Emoji">
-                    <img src="../../../../assets/icon/info_About_Time_Zone.svg" alt="">
+                    <img src="../../../../assets/icons/info_About_Time_Zone.svg" alt="">
                 </span>
             </h3>
-            <button type="button" (click)="emojiHandler()" class="text_Input_Extra_Small" style="margin-top: 0px;">
+            <button [matMenuTriggerFor]="emojiSelection" type="button" (click)="emojiHandler()" class="text_Input_Extra_Small" style="margin-top: 0px;">
                 <ngx-emoji input [size]=24 [emoji]="campaignForm.get('campaign_icon_unicode')?.value" set="apple">
                 </ngx-emoji>
                 <img src="../../../../assets/icon/more_Dropdown.svg" alt="" />
@@ -89,7 +77,7 @@
             <h3>Choose Color
                 <span class="info_icon" matTooltipClass="small_Primary_Tooltip_unique" mat-raised-button matTooltipPosition="above"
                     matTooltip="Select Color">
-                    <img src="../../../../assets/icon/info_About_Time_Zone.svg" alt="">
+                    <img src="../../../../assets/icons/info_About_Time_Zone.svg" alt="">
                 </span>
             </h3>
             <button type="button" (click)="showColorPicker = true; showEmoji = false; $event.stopPropagation()" 
@@ -124,6 +112,21 @@
             <div class="color-element" [ngStyle]="{ 'background-color': colors }"></div>
         </button>
     </div>
+</mat-menu>
+
+<mat-menu  #emojiSelection="matMenu" [hasBackdrop]="false">
+    <emoji-mart class="emojiPicker emoji-selection custom-emoji-select-box"  set="apple" [totalFrequentLines]=1
+    [showPreview]=false (emojiSelect)="onSelectEmoji($event)" [darkMode]="false" [style]="{
+        position: 'relative',
+        width: '100%',
+        height: '200px'
+    }" [i18n]="{
+        search: 'Search',
+        categories: {
+            search: 'Search results',
+            recent: 'Frequently Used'
+        }
+    }" [skin]="1"></emoji-mart>
 </mat-menu>
 
 <svg display="none">

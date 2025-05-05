@@ -1,5 +1,5 @@
 import { createReducer, on } from '@ngrx/store';
-import { loadData, loadDataSuccess, loadDataFailure, addToFavorites, addToArchives, deleteCampaign, addToTrash, addNewCampaign, updateCampaign } from '../actions/data.actions';
+import { loadData, loadDataSuccess, loadDataFailure, addToFavorites, addToArchives, deleteCampaign, addToTrash, addNewCampaign, updateCampaign, updateCampaignStatus, removeFromFavorites, removeFromArchives } from '../actions/data.actions';
 import { DataState } from '../models/data.model';
 
 export const initialState: any = {
@@ -53,11 +53,23 @@ export const dataReducer = createReducer(
     lastUpdated: new Date().toISOString()
   })),
 
+  on(removeFromFavorites, (state, { campaignDetails }) => ({
+    ...state,
+    myfavoriteCampaignbasedata: state.myfavoriteCampaignbasedata.filter((item:any) => item.campaignId !== campaignDetails.campaignId),
+    lastUpdated: new Date().toISOString()
+  })),
+
   on(addToArchives, (state, { campaignDetails }) => ({
     ...state,
     archiveCampaignbasedata: [...state.archiveCampaignbasedata, campaignDetails],
     lastUpdated: new Date().toISOString()
   }))   ,
+
+  on(removeFromArchives, (state, { campaignDetails }) => ({
+    ...state,
+    archiveCampaignbasedata: state.archiveCampaignbasedata.filter((item:any) => item.campaignId !== campaignDetails.campaignId),
+    lastUpdated: new Date().toISOString()
+  })),
 
   on(addToTrash, (state, { campaignDetails }) => ({
     ...state,
@@ -160,26 +172,46 @@ export const dataReducer = createReducer(
     
     // If source doesn't match any state property, return state unchanged
     return state;
+  }),
+
+  on(updateCampaignStatus, (state, { source, campaignDetails }) => {
+    // Create a mapping between source names and state properties
+    const sourceToStateMap: Record<string, keyof DataState> = {
+      'work-campaign-base': 'workCampaignbasedata',
+      'my-fav': 'myfavoriteCampaignbasedata',
+      'shared-with-me': 'sharedwithmeCampaignbasedata',
+      'shared-by-me': 'sharedbymeCampaignbasedata',
+      'my-campaign-base': 'myCampaignbasedata',
+      'archive': 'archiveCampaignbasedata',
+      'trash': 'trashCampaignbasedata'
+    };
+    
+    // Get the corresponding state property for the source
+    const stateProperty = sourceToStateMap[source];
+    
+    if (stateProperty && state[stateProperty]) {
+      // Create a new state object with the updated array
+      return {
+        ...state,
+        [stateProperty]: state[stateProperty].map((item: any) => {
+          if (item.campaignId == campaignDetails.campaignId) {
+            // Create a completely new object with all properties
+            console.log("item",item)
+            console.log("campaignDetails",campaignDetails)
+            console.log("stateProperty",stateProperty)
+
+            return {
+              ...item,
+              status: campaignDetails.status
+            };
+          }
+          return item;
+        }),
+        lastUpdated: new Date().toISOString()
+      };
+    }
+    
+    // Return unchanged state if source or state property not found
+    return state;
   })
-  
-  
-
-
-  
-
-
-
-  // on(updateItem, (state, { id, changes, itemType }) => ({
-  //   ...state,
-  //   [itemType]: state[itemType].map((item: any) => 
-  //     item.listId === id ? { ...item, ...changes } : item
-  //   ),
-  //   lastUpdated: new Date().toISOString()
-  // })),
-  
-  // on(deleteItem, (state, { id, itemType }) => ({
-  //   ...state,
-  //   [itemType]: state[itemType].filter((item: any) => item.listId !== id),
-  //   lastUpdated: new Date().toISOString()
-  // }))
-);
+)

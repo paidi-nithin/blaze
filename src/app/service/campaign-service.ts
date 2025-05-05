@@ -9,7 +9,9 @@ import { environment } from 'src/environments/environment.prod';
 export class CampaignService {
 
   constructor(private httpClient: HttpClient) { }
-
+  
+  parentDetail: number = 0;
+  activityBadge: Number = 0;
   
 
 
@@ -83,6 +85,15 @@ export class CampaignService {
     return this.httpClient.post(
       environment.coreBackendUrl + '/campaign/updateCampaign',
       payload
+    );
+  }
+
+  getSharedCampaignData(campaignId: string): Observable<any> {
+    let params = new HttpParams()
+      .set('campaignId', campaignId)
+
+    return this.httpClient.get(
+      environment.coreBackendUrl + '/share/sharedWithCount?'+ params
     );
   }
 
@@ -296,7 +307,7 @@ export class CampaignService {
 
   updateCampaignStatus(data: any): Observable<any> {
     let userData = JSON.parse(localStorage.getItem('usrCompObj') || '');
-
+    
     let payload = {
       campaignId: data.campaignId,
       dailyIncFactor: data.dailyIncFactor,
@@ -304,9 +315,9 @@ export class CampaignService {
       companyId: userData.companyId,
       campaignStatus: data.campaignStatus,
       userId: userData.userId,
-      promptSubTypeId: data.subTypeId
-      // promptSubTypeId: data.promptSubTypeId
+      promptSubTypeId: data.promptSubTypeId
     };
+    
 
     return this.httpClient
       .post(
@@ -400,6 +411,241 @@ export class CampaignService {
       environment.coreBackendUrl + '/integration/getSignature?' + params
     );
   }
+
+  addUserForDailyCampaign(campaignId:any,recipient: string, isDaily = true): Observable<any> {
+    const userData = JSON.parse(localStorage.getItem('usrCompObj') || '');
+    const days = isDaily
+      ? [
+          'sunday',
+          'monday',
+          'tuesday',
+          'wednesday',
+          'thrusday',
+          'friday',
+          'saturday',
+        ]
+      : ['friday'];
+    const flag = isDaily ? 0 : 1;
+    const payload = {
+      campaignId: campaignId,
+      companyId: userData.companyId,
+      days,
+      preferredTime: '17:00:00',
+      recipients: [recipient],
+      flag,
+    };
+    return this.httpClient.post(
+      environment.coreBackendUrl + '/report/addCampaignReportSetting',
+      payload
+    );
+  }
+
+
+  getEmailType():Observable<any>{
+    return this.httpClient.get(environment.coreBackendUrl + '/promptTypes/getAllTypes');
+  }
+
+  verifyAccount(accountId: any, campaignId: any) {
+    let params = new HttpParams()
+      .set('accountId', accountId)
+      .set('campaignId', campaignId)
+      
+    return this.httpClient.get(
+      environment.coreBackendUrl + '/emailEngine/verifyAccount?' + params
+    );
+  }
+
+  // domain check apis
+  getMailServerStatus(domainName:string):Observable<any>{
+    let params = new HttpParams().set('domainName', domainName);
+    return this.httpClient.get(
+      environment.coreBackendUrl + '/apiVoid/spfRecord?' + params
+    );
+  }
+
+  getDnsStatus(domainName:string):Observable<any>{
+    let params = new HttpParams().set('domainName', domainName);
+    return this.httpClient.get(
+      environment.coreBackendUrl + '/apiVoid/dnsRecord?' + params
+    );
+  }
+  getDmarcStatus(domainName:string):Observable<any>{ 
+    let params = new HttpParams().set('domainName', domainName);   
+    return this.httpClient.get(
+      environment.coreBackendUrl + '/apiVoid/dmarcRecord?' + params
+    )
+  }
+  getMXRecordStatus(domainName:string):Observable<any>{
+    let params = new HttpParams().set('domainName', domainName);
+      return this.httpClient.get(
+      environment.coreBackendUrl + '/apiVoid/mxRecord?' + params
+    )
+  }
+  getSmtpRecord(campaignId:string):Observable<any>{
+   
+    let params = new HttpParams().set('campaignId', campaignId);
+    return this.httpClient.get(environment.coreBackendUrl + '/apiVoid/smtpRecord?' + params);
+  }
+
+  getEmailStatus(domainName: string): Observable<any> {
+    const blacklist = this.getCheckReputation(domainName);
+    const mailServer = this.getSpf(domainName);   
+    const dns = this.getDns(domainName);
+    const dmarc = this.getDmarc(domainName);
+    const httpTracker = this.getHttpTracker(domainName);    
+    const mxRecords = this.getMxRecords(domainName);
+    
+    return forkJoin({
+      mailServer: mailServer,
+      dns: dns,
+      dmarc: dmarc,
+      mxRecords: mxRecords,
+      blacklist: blacklist,
+      httpTracker: httpTracker
+    });
+  }
+
+  getCheckReputation(domainName: string): Observable<any> {
+    let params = new HttpParams().set('domainName', domainName);
+    return this.httpClient.get(
+      environment.coreBackendUrl + '/apiVoid/checkReputation?' + params
+    );
+  }
+
+  getSpf(domainName: string): Observable<any> {
+    let params = new HttpParams().set('domainName', domainName);
+    return this.httpClient.get(
+      environment.coreBackendUrl + '/apiVoid/spfValidator?' + params
+    );
+  }
+  getSpfRecord(domainName: string): Observable<any> {
+    let params = new HttpParams().set('domainName', domainName);
+    return this.httpClient.get(
+      environment.coreBackendUrl + '/apiVoid/spfRecord?' + params
+    );
+  }
+  getDns(domainName: string): Observable<any> {
+    let params = new HttpParams().set('domainName', domainName);
+    return this.httpClient.get(
+      environment.coreBackendUrl + '/apiVoid/dnsLookupAny?' + params
+    );
+  }
+  getDmarc(domainName: string): Observable<any> {
+    let params = new HttpParams().set('domainName', domainName);
+    return this.httpClient.get(
+      environment.coreBackendUrl + '/apiVoid/dnsLookupDMARC?' + params
+    );
+  }
+  getHttpTracker(domainName: string): Observable<any> {
+    let params = new HttpParams().set('domainName', domainName);
+    return this.httpClient.get(
+      environment.coreBackendUrl + '/apiVoid/httpTracker?' + params
+    );
+  }
+  getMxRecords(domainName: string): Observable<any> {
+    let params = new HttpParams().set('domainName', domainName);
+    return this.httpClient.get(
+      environment.coreBackendUrl + '/apiVoid/dnsMX?' + params
+    );
+  }
+
+  getDomianInfo(domainName: string){
+    const sslInfo = this.getSslInfo(domainName);
+    const parkedDomain = this.getParkedDomain(domainName);
+    const domainAge = this.getDomainAge(domainName);
+
+    return forkJoin({
+      sslInfo: sslInfo,
+      parkedDomain: parkedDomain,
+      domainAge: domainAge,
+    })
+
+  }
+  getParkedDomain(domainName: string): Observable<any> {
+    let params = new HttpParams().set('domainName', domainName);
+    return this.httpClient.get(
+      environment.coreBackendUrl + '/apiVoid/parkedDomain?' + params
+    );
+  }
+  getSslInfo(domainName: string): Observable<any> {
+    let params = new HttpParams().set('domainName', domainName);
+    return this.httpClient.get(
+      environment.coreBackendUrl + '/apiVoid/SSLInfo?' + params
+    );
+  }
+  getDomainAge(domainName: string): Observable<any> {
+    let params = new HttpParams().set('domainName', domainName);
+    return this.httpClient.get(
+      environment.coreBackendUrl + '/apiVoid/domainAge?' + params
+    );
+  }
+
+  getActivityBadgeCount(campId: string) {
+    let params = new HttpParams().set('campaignId', campId)
+    return this.httpClient.get(
+      environment.coreBackendUrl + `/activity/getNotViewedActivities?${params}`
+    );
+  }
+
+
+  activityBadgeCount(campaignId: string) {
+    this.getActivityBadgeCount(campaignId).subscribe((res: any) => {
+      if (res.responseCodeJson.code === 200) {
+        this.activityBadge = res.object;
+      } else {
+        this.activityBadge = 0;
+      }
+    })
+  }
+
+  removeFromFav(campaignId: string): Observable<any> {
+    let params = new HttpParams()
+      .set('campaignId', campaignId)
+
+    return this.httpClient.post(
+      environment.coreBackendUrl + '/favourite/remove?'+ params, {}
+    );
+  }
+
+  addToWorkBase(campaignId: string): Observable<any> {
+    let params = new HttpParams()
+      .set('campaignId', campaignId)
+
+    return this.httpClient.post(
+      environment.coreBackendUrl + '/workBase/addToBase?' + params, {}
+    );
+  }
+
+  removeFromWorkBase(campaignId: string): Observable<any> {
+    let params = new HttpParams()
+      .set('campaignId', campaignId)
+
+    return this.httpClient.post(
+      environment.coreBackendUrl + '/workBase/remove?'+ params, {}
+    );
+  }
+
+  removeFromTrash(campaignId: string){
+    
+    return this.httpClient.get(
+      ` ${environment.coreBackendUrl}/trash/restore?campaignId=`+campaignId
+    );
+  }
+  removeFromArchive(campaignId: string) {
+
+    let removeArch = new HttpParams()
+      .set('campaignId', campaignId)
+
+    return this.httpClient.get(
+      `${environment.coreBackendUrl}/archive/restore?${removeArch}`
+      , {});
+  }
+
+
+
+
+
+  
 
 
   

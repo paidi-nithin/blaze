@@ -1,4 +1,5 @@
 <div [style.width.px]="width" class="main-sidebar">
+    <div class="header-top">
     <div class="header">
         <p>Blaze by Alore</p>
         <button  class="menu_Collapse_Button_Large display_Flex item_Center content_Center button-collapse"
@@ -8,7 +9,16 @@
                     d="M8.23119 13.501C7.79526 13.8933 7.08846 13.8933 6.65253 13.501L0.326947 7.80797C-0.108982 7.41563 -0.108982 6.77952 0.326947 6.38718L6.65253 0.694155C7.08846 0.301818 7.79526 0.301818 8.23119 0.694155C8.66712 1.08649 8.66712 1.72261 8.23119 2.11495L3.81121 6.09292H14.8837C15.5002 6.09292 16 6.54273 16 7.09758C16 7.65242 15.5002 8.10223 14.8837 8.10223H3.81121L8.23119 12.0802C8.66712 12.4726 8.66712 13.1086 8.23119 13.501Z" />
             </svg>
         </button>
+
+        
+        
     </div>
+    <mat-form-field class="search-input search-campaign" appearance="outline">
+        <input (click)="opensearchdialog()" matInput readonly="true" placeholder="Search campaign "/>
+        <img src ="../../../assets/icons/search_icon.svg"/>
+
+    </mat-form-field>
+</div>
 
     <div class="navigation-menu scroll-vertical data">
         <ng-container *ngIf="!loading">
@@ -24,6 +34,12 @@
                         </div>
                         <span>{{each.name}}</span>
                     </div>
+
+                    <!-- <div class="expand-icon add-icon-data" >
+                        <mat-icon>
+                           add
+                        </mat-icon>
+                    </div> -->
                 </div>
                 <div *ngIf="each.expanded" class="sub-menu">
                     <div *ngIf="each.childrens.length >0" class="core">
@@ -38,58 +54,59 @@
                                 <p>{{sub.name}}</p>
                             </div>
 
-                            <mat-icon [matMenuTriggerFor]="menu" (click)="$event.stopPropagation()">more_vert</mat-icon>
+                            <mat-icon style="height: 21px;" [matMenuTriggerFor]="menu"  class="three-dots" (click)="$event.stopPropagation()">more_vert</mat-icon>
                             <mat-menu #menu="matMenu" class="moreOption side-bar-options">
-                                <button  (click)="openInNewTab(sub,menu,$event,each.path)">
+                                <button class="menu-button"   (click)="openInNewTab(sub,menu,$event,each.path)">
 
                                     <img src="../../../assets/icons/open-in-new-tab.svg" />
                                     <span>Open in new tab</span>
                                 </button>
-                                <button (click)="addToFavorites(sub,menu,$event)" *ngIf="each.path != 'my-fav' && each.path != 'archive' && each.path != 'trash'">
+                                <button class="menu-button"  (click)="addToFavorites(sub,menu,$event)" *ngIf="each.path != 'my-fav' && each.path != 'archive' && each.path != 'trash'">
                                     <div class="spinner" *ngIf="favloader"></div>
                                     <img src="../../../assets/icons/fav-icon.svg" />
                                     <span>Add to favorites</span>
                                 </button>
-                                <button  *ngIf="each.path == 'my-fav'" >
-                                    <!-- <div class="spinner" *ngIf="favloader"></div> -->
+                                <button class="menu-button"   *ngIf="each.path == 'my-fav'" (click)="removeFromFavorites(sub,menu,$event)" >
+                                    <div class="spinner" *ngIf="favloader"></div>
                                     <img src="../../../assets/icons/removefrom-fav.svg" />
                                     <span>Remove from favorites</span>
                                 </button>
         
         
-                                <button (click)="archive(sub,menu,$event)" *ngIf="each.path != 'archive' && each.path != 'trash'">
+                                <button class="menu-button"  (click)="archive(sub,menu,$event)" *ngIf="each.path != 'archive' && each.path != 'trash'">
                                     <img src="../../../assets/mat-icons/mat-archive-icon.svg" />
                                     <div class="spinner" *ngIf="archiveloader" ></div>
                                     <span>Archive</span>
                                 </button>
 
-                                <button *ngIf="each.path == 'archive'" >
-                                    <!-- <div class="spinner" *ngIf="archiveloader"></div> -->
+                                <!-- <button class="menu-button"  *ngIf="each.path == 'archive'" >
+                                    <div class="spinner" *ngIf="archiveloader"></div>
                                     <img src="../../../assets/mat-icons/mat-archive-icon.svg" />
                                     <span>Remove from archive</span>
-                                </button>
+                                </button> -->
 
-                                <button *ngIf="each.path == 'my-campaign-base'" >
-                                    <!-- <div class="spinner" *ngIf="archiveloader"></div> -->
+                                <button class="menu-button"  class="menu-button"  *ngIf="each.path == 'my-campaign-base'" (click)="addtowb(sub,menu,$event)" >
+                                    <div class="spinner" *ngIf="addtowbloader"></div>
                                     <img src="../../../assets/mat-icons/mat-add-icon.svg" />
-                                    <span>Add to Work Campaign base</span>
+                                    <span>Add to work campaign base</span>
                                 </button>
 
-                                <button *ngIf="each.path == 'trash'" >
-                                    <!-- <div class="spinner" *ngIf="restoreloader"></div> -->
-                                    <img src="../../../assets/icons/restore-icon.svg" />
-                                    <span>Restore</span>
-                                </button>
+                               
 
-                                <button (click)="trash(sub,menu,$event,each.path)" *ngIf="each.path != 'archive' && each.path != 'trash'">
+                                <button class="menu-button"  (click)="trash(sub,menu,$event,each.path)" *ngIf="each.path != 'archive' && each.path != 'trash'">
                                     <img src="../../../assets/mat-icons/mat-delete-icon.svg" />
                                     <div class="spinner" *ngIf="trashloader"></div>
                                     <span>Trash</span>
                                 </button>
-                                <button (click)="deleteCampaign(sub,menu,$event,each.path)"  *ngIf="each.path != 'archive' && each.path != 'trash'">
+                                <button class="menu-button"  (click)="openDeleteAlert(sub,menu,$event,each.path)"  *ngIf="each.path != 'archive' && each.path != 'trash'">
                                     <div class="spinner" *ngIf="deleteloader"></div>
                                     <img src="../../../assets/mat-icons/mat-delete-icon.svg" />
                                     <span>Delete campaign</span>
+                                </button>
+                                <button class="menu-button"  (click)="removefrombase(sub,menu,$event,each.path)" *ngIf="each.path == 'work-campaign-base'" >
+                                    <div class="spinner" *ngIf="removebaseloader"></div>
+                                    <img src="../../../assets/mat-icons/mat-delete-icon.svg" />
+                                    <span>Remove from work campaign base</span>
                                 </button>
                             </mat-menu>
                         </div>
@@ -106,6 +123,7 @@
 
 
                 </div>
+               
 
 
             </div>
@@ -133,11 +151,10 @@
                 <div class="icon-wrapper" style="align-items: center; display: flex; gap: 10px;">
 
                     <div class="svg-exception">
-                        <svg style="margin-right:0px ; margin-top:8px;" width="25" height="25" viewBox="0 0 25 25"
-                            fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path fill-rule="evenodd" clip-rule="evenodd"
-                                d="M3.32729 0.139709C1.68006 0.139709 0.344727 1.47505 0.344727 3.12227C0.344727 4.51045 1.2931 5.67712 2.57728 6.00974V16.8153V16.8483C2.57728 17.9404 2.57727 18.8059 2.63427 19.5036C2.69256 20.2169 2.81417 20.8206 3.095 21.3717C3.5504 22.2655 4.27706 22.9922 5.17083 23.4476C5.722 23.7284 6.32563 23.85 7.03902 23.9083C7.73663 23.9653 8.60213 23.9653 9.69426 23.9653H9.72728H14.7878H14.8208C15.9129 23.9653 16.7784 23.9653 17.476 23.9083C18.1894 23.85 18.793 23.7284 19.3442 23.4476C20.238 22.9922 20.9646 22.2655 21.42 21.3717C21.7009 20.8206 21.8225 20.2169 21.8808 19.5036C21.9378 18.8059 21.9378 17.9404 21.9377 16.8483V16.8153V6.00974C23.2219 5.67713 24.1703 4.51045 24.1703 3.12227C24.1703 1.47504 22.835 0.139709 21.1877 0.139709H3.32729ZM20.4377 6.10483H4.07728V16.8153C4.07728 17.9478 4.07787 18.752 4.12929 19.3814C4.18 20.002 4.27638 20.3863 4.43151 20.6908C4.7431 21.3023 5.24029 21.7995 5.85182 22.1111C6.15629 22.2662 6.54054 22.3626 7.16117 22.4133C7.79055 22.4647 8.5948 22.4653 9.72728 22.4653H14.7878C15.9202 22.4653 16.7245 22.4647 17.3539 22.4133C17.9745 22.3626 18.3587 22.2662 18.6632 22.1111C19.2747 21.7995 19.7719 21.3023 20.0835 20.6908C20.2387 20.3863 20.335 20.002 20.3857 19.3814C20.4372 18.752 20.4377 17.9478 20.4377 16.8153V6.10483ZM21.1877 4.60483C22.0065 4.60483 22.6703 3.94106 22.6703 3.12227C22.6703 2.30347 22.0065 1.63971 21.1877 1.63971H3.32729C2.50849 1.63971 1.84473 2.30347 1.84473 3.12227C1.84473 3.94106 2.50849 4.60483 3.32729 4.60483H21.1877ZM8.15868 9.81994C8.15868 9.40573 8.49447 9.06994 8.90868 9.06994H15.6064C16.0206 9.06994 16.3564 9.40573 16.3564 9.81994C16.3564 10.2342 16.0206 10.5699 15.6064 10.5699H8.90868C8.49447 10.5699 8.15868 10.2342 8.15868 9.81994Z" />
-                        </svg>
+                        <svg width="25" height="25" style="margin-right:0px ; margin-top:8px;" viewBox="0 0 23 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10.2298 3.03984e-06L10.121 -0.000104845C9.60842 -0.000870287 9.15851 -0.00154209 8.75762 0.156125C8.40709 0.29399 8.09677 0.517654 7.85513 0.806607C7.57878 1.13706 7.43715 1.5641 7.27577 2.05064L7.24147 2.15389L6.95943 3H3.5H1.5C1.08579 3 0.75 3.33579 0.75 3.75C0.75 4.16422 1.08579 4.5 1.5 4.5H2.79282L3.39693 14.7699L3.39881 14.8017C3.45958 15.8349 3.5078 16.6549 3.59968 17.3152C3.69376 17.9913 3.84057 18.5613 4.13159 19.0787C4.60467 19.9197 5.3227 20.5968 6.1901 21.0196C6.72368 21.2798 7.30125 21.3929 7.98175 21.4471C8.64635 21.5 9.4677 21.5 10.5027 21.5H10.5346H12.4654H12.4973C13.5323 21.5 14.3537 21.5 15.0182 21.4471C15.6987 21.3929 16.2763 21.2798 16.8099 21.0196C17.6773 20.5968 18.3953 19.9197 18.8684 19.0787C19.1594 18.5613 19.3062 17.9913 19.4003 17.3152C19.4922 16.6549 19.5404 15.8351 19.6012 14.802L19.6012 14.8019L19.6031 14.7699L20.2072 4.5H21.5C21.9142 4.5 22.25 4.16422 22.25 3.75C22.25 3.33579 21.9142 3 21.5 3H19.5H16.0406L15.7585 2.15389L15.7242 2.05063C15.5629 1.56409 15.4212 1.13706 15.1449 0.806607C14.9032 0.517654 14.5929 0.29399 14.2424 0.156125C13.8415 -0.00154209 13.3916 -0.000870287 12.879 -0.000104845L12.7702 3.03984e-06H10.2298ZM15.4825 4.5C15.4941 4.50027 15.5057 4.50028 15.5173 4.5H18.7046L18.1057 14.6818C18.0426 15.754 17.9973 16.5142 17.9146 17.1085C17.8332 17.6937 17.7226 18.0561 17.561 18.3433C17.2373 18.9188 16.7461 19.382 16.1526 19.6713C15.8564 19.8157 15.4881 19.9049 14.8991 19.9518C14.3011 19.9995 13.5394 20 12.4654 20H10.5346C9.46057 20 8.69893 19.9995 8.10087 19.9518C7.51191 19.9049 7.1436 19.8157 6.84742 19.6713C6.25394 19.382 5.76265 18.9188 5.43897 18.3433C5.27743 18.0561 5.16679 17.6937 5.08537 17.1085C5.00269 16.5142 4.95741 15.754 4.89434 14.6818L4.29541 4.5H7.4827C7.49433 4.50028 7.50594 4.50027 7.51751 4.5H15.4825ZM14.4594 3L14.3355 2.62823C14.1186 1.9774 14.0633 1.85153 13.9942 1.76887C13.9137 1.67255 13.8102 1.598 13.6934 1.55204C13.5931 1.51261 13.4562 1.5 12.7702 1.5H10.2298C9.54379 1.5 9.40691 1.51261 9.30663 1.55204C9.18979 1.598 9.08635 1.67255 9.0058 1.76887C8.93668 1.85153 8.88144 1.9774 8.66449 2.62823L8.54057 3H14.4594Z" fill="#181818" fill-opacity="0.35"/>
+                            </svg>
+                            
 
                     </div>
                     <span>Trash</span>
@@ -161,7 +178,7 @@
 
 
     <div class="footer">
-        <button id="new-warmup-campaign-trigger" (click)="createCampaign()"
+        <button id="new-warmup-campaign-trigger" [disabled]="loading" (click)="createCampaign()"
             class="alt_Button_Blue_With_Icon_Left new-campaign-button">
             <span class="alt_Button_Blue_With_Icon_Left_Text">
                 <mat-icon>add</mat-icon>

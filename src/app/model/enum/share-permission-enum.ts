@@ -1,5 +1,6 @@
 export enum SharePermissionEnum {
-  OWNER = '1',
-  EDITOR = '2',
-  VIEWER = '3'
+  SUPERADMIN = '1',
+  ADMIN = '2',
+  EDITOR = '4',
+  VIEWER = '5'
 }

@@ -1,0 +1,134 @@
+<section class="alert-container">
+    <div class="header_Customize_Days">
+        <section class="icon_And_Header">
+            <div class="icon_Inside_Header">
+                <img src="../../../../assets/icons/search_icon.svg" alt="" />
+            </div>
+            <div class="Text_Inside_Header">
+                <p>Search Campaigns </p>
+                <span> Easily find campaigns by entering a name and applying filters such as sender, owner, or campaign
+                    base.</span>
+            </div>
+        </section>
+
+        <button class="alore_blue_Close_Button" (click)="dialogRef.close()">
+            <img src="../../../../assets/icons/alore_Blue_Close.svg" alt="" />
+        </button>
+    </div>
+
+    <div class="search-campaign-containe-holder">
+        <div class="input-container">
+            <mat-form-field appearance="outline" class="full-width search-campaing-data">
+                <input #listnameInput matInput [formControl]="searchCamp"
+                    placeholder="Search by campaign name, sender, owner, or base..." name="searchName" required>
+                <img src="../../../../assets/icons/search_icon.svg" alt="" />
+            </mat-form-field>
+        </div>
+        <div class="body-section">
+            <div class="filter-container">
+                <!-- Created By Filter -->
+                <mat-form-field appearance="outline" [ngClass]="{'disable-selector-button': disabledButton == false, 'disable-selector-button-archive' : teamspaceIndex == 5, 'disable-selector-button-trash' : teamspaceIndex == 6}">
+                    <mat-select [formControl]="createdByControl" placeholder="Created by"  [disabled]="isDisabled()">
+                        <mat-option *ngFor="let creator of creatorsList; let i = index" [value]="creator.id"
+                            (click)="selectCreatedBy(i)">
+                            {{creator.firstname}} {{creator.lastname}}
+                        </mat-option>
+                    </mat-select>
+                    <button  *ngIf="createdByControl.value" matSuffix mat-icon-button aria-label="Clear"
+                        (click)="clearCreatedByValue($event)">
+                        <img src="../../../../assets/icons/alore_Blue_Close.svg" alt="" />
+                    </button>
+                </mat-form-field>
+
+                <!-- Sender Filter -->
+                <mat-form-field appearance="outline" [ngClass]="{'disable-selector-button': disabledButton == false, 'disable-selector-button-archive' : teamspaceIndex == 5, 'disable-selector-button-trash' : teamspaceIndex == 6}">
+                    <mat-select [formControl]="senderControl" placeholder="Sender" >
+                        <mat-option *ngFor="let sender of sendersList; let i = index" [value]="sender.id"
+                            (click)="selectSender(i)">
+                            {{sender.useremailid}}
+                        </mat-option>
+                    </mat-select>
+                    <button *ngIf="senderControl.value" matSuffix mat-icon-button aria-label="Clear"
+                        (click)="clearSenderValue($event)">
+                        <img src="../../../../assets/icons/alore_Blue_Close.svg" alt="" />
+                    </button>
+                </mat-form-field>
+
+                <!-- Campaign Base Filter -->
+                <mat-form-field appearance="outline">
+                    <mat-select [formControl]="teamspaceControl" placeholder="Campaign Base">
+                        <mat-option *ngFor="let base of teamspaceList; let i = index" [value]="i"
+                            (click)="selectTeamspace(i)">
+                            {{base}}
+                        </mat-option>
+                    </mat-select>
+                </mat-form-field>
+
+                <!-- Date Filter -->
+                <mat-form-field appearance="outline" [ngClass]="{'disable-selector-button': disabledButton == false, 'disable-selector-button-archive' : teamspaceIndex == 5, 'disable-selector-button-trash' : teamspaceIndex == 6}">
+                    <input matInput [matMenuTriggerFor]="datePicker" [formControl]="dateControl" placeholder="Choose a date">
+                    <button *ngIf="dateControl.value" matSuffix mat-icon-button aria-label="Clear" style="background-color: white; border: none; margin-left: -35px;"
+                        (click)="clearDateValue($event)">
+                        <img src="../../../../assets/icons/alore_Blue_Close.svg" alt="" />
+                    </button>
+                </mat-form-field>
+            </div>
+            <section class="campaign-list-container scroll-vertical">
+                <div *ngIf="searchLength == 0 && !isLoading" class="empty-msg">
+                    <img src="../../../../assets/empty-states-imgaes/shared-empty.svg" alt="">
+                    <span *ngIf="disabledButton == true">
+                        No campaigns found matching your criteria.
+                    </span>
+                    <span *ngIf="disabledButton == false" class="search-hint">
+                        Please enter at least 4 characters to start searching.
+                    </span>
+                </div>
+
+                <section class="spinner-loader" *ngIf="isLoading">
+                    <div class="skeleton-box"></div>
+                   <div class="skeleton-box"></div>
+                   <div class="skeleton-box"></div>
+                    <!-- <div *ngIf="isLoading" class="spinner"></div> -->
+                </section>
+
+                <section>
+                    <div *ngFor="let campaign of searchResults; let i = index" (click)="redirectToCampaign(i,campaign.campaignId)"
+                        class="campaign-details">
+                        <div class="emoji-div">
+                            <ngx-emoji [emoji]="campaign.emoji || ''" [size]="40" [set]="'google'">
+                            </ngx-emoji>
+                        </div>
+
+                        <div class="particular-campaign-detail">
+                            <span class="campaign-name">{{ campaign.campaignName }}</span>
+                            <div class="campaign-data">
+                                <span>Owner: {{ campaign.ownerName }}</span>
+                                <span class="content-divider">|</span>
+                                <span>Start date: {{ getDateInString(campaign.date) }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </section>
+        </div>
+    </div>
+
+    <!-- Search Results Section -->
+
+    <section class="count-section">
+        <span>Total: {{ searchLength }}</span>
+    </section>
+
+    <svg display="none">
+        <symbol id="info-icon">
+            <path fill-rule="evenodd" clip-rule="evenodd"
+                d="M9 1.75C5.27208 1.75 2.25 4.77208 2.25 8.5C2.25 12.2279 5.27208 15.25 9 15.25C12.7279 15.25 15.75 12.2279 15.75 8.5C15.75 4.77208 12.7279 1.75 9 1.75ZM0.75 8.5C0.75 3.94365 4.44365 0.25 9 0.25C13.5563 0.25 17.25 3.94365 17.25 8.5C17.25 13.0563 13.5563 16.75 9 16.75C4.44365 16.75 0.75 13.0563 0.75 8.5ZM9 7C9.41421 7 9.75 7.33579 9.75 7.75V11.5C9.75 11.9142 9.41421 12.25 9 12.25C8.58579 12.25 8.25 11.9142 8.25 11.5V7.75C8.25 7.33579 8.58579 7 9 7ZM9 6.25C9.41421 6.25 9.75 5.91421 9.75 5.5C9.75 5.08579 9.41421 4.75 9 4.75C8.58579 4.75 8.25 5.08579 8.25 5.5C8.25 5.91421 8.58579 6.25 9 6.25Z"
+                fill="#334BFA" />
+        </symbol>
+    </svg>
+</section>
+
+<mat-menu #datePicker="matMenu">
+    <app-date-range-picker (selectedRangeValueChange)="receivedDate($event)">
+    </app-date-range-picker>
+</mat-menu>

@@ -1,0 +1,42 @@
+<div class="campaign-create default-modal">
+    <button class="alore_blue_Close_Button cursor_Pointer" style = "align-self: flex-end;" (click)="onClose()">
+        <img class="alore_blue_Close_Button_Img" src="../../../../assets/icons/alore_Blue_Close.svg" alt="" />
+
+    </button>
+<div class="header">
+
+    <div>
+        <h1>
+            <ngx-emoji [size]=28 emoji="1F389" set="apple">
+            </ngx-emoji>
+            Let's Get Started
+
+        </h1>
+        <p>Set up your email warming campaign in just a few steps.</p>
+    </div>
+</div>
+
+<div class="body">
+    <div class="outer-intro-step-holder" *ngFor=" let each of steps; let i = index;">
+        <div class="icon_Inside_Header" [ngStyle]="i === 2 ? { width: '54px' } : {}"><img src={{each.imageUrl}} alt="" class="header-wallet-icon"></div>
+
+        <div class="desription-data">
+            <h3>{{each.title}}</h3>
+            <p>{{each.text}}</p>
+        </div>
+
+    </div>
+    <!-- (click)="startTrail()" -->
+    <div class="footer">
+        <button class="primary_Normal_Button_Blue" (click)="Skip()" >Done</button>   
+        <button class="secondary_Normal_Button_Blue" (click)="Skip()">cancel</button>
+
+    </div>
+
+</div>
+
+
+
+
+
+</div>

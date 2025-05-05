@@ -1,371 +1,354 @@
 <div class="setting-warming-campaign-container">
-    <h2>
-      Settings
-    </h2>
-    <div class="setting-desc">
-    
-      <p>
-        <b>
-          Alore’s use and transfer to any other app of information received from Google Accounts will adhere to <a
-            (click)="goToGoogleGuide()">Google API Services User Data Policy</a>, including the Limited Use requirements.
-        </b>
-      </p>
-    </div>
+  <h2>
+    Settings
+  </h2>
+  <div class="setting-desc">
+
+    <p>
+      <b>
+        Alore’s use and transfer to any other app of information received from Google Accounts will adhere to <a
+          (click)="goToGoogleGuide()">Google API Services User Data Policy</a>, including the Limited Use requirements.
+      </b>
+    </p>
   </div>
-  
-  <svg display="none">
-    <symbol id="trash">
-          <path  fill-rule="evenodd" clip-rule="evenodd" d="M9.47982 0.000213009L9.37102 0.000105124C8.85842 -0.000660319 8.40851 -0.00133212 8.00762 0.156335C7.65709 0.2942 7.34677 0.517864 7.10513 0.806817C6.82878 1.13727 6.68715 1.5643 6.52577 2.05085L6.49147 2.1541L6.20943 3.00021H2.75H0.75C0.335786 3.00021 0 3.336 0 3.75021C0 4.16443 0.335786 4.50021 0.75 4.50021H2.04282L2.64693 14.7701L2.64881 14.802C2.70958 15.8351 2.7578 16.6551 2.84968 17.3154C2.94376 17.9915 3.09057 18.5615 3.38159 19.0789C3.85467 19.9199 4.5727 20.597 5.4401 21.0198C5.97368 21.28 6.55125 21.3931 7.23175 21.4473C7.89635 21.5002 8.7177 21.5002 9.75268 21.5002H9.78459H11.7154H11.7473C12.7823 21.5002 13.6037 21.5002 14.2682 21.4473C14.9487 21.3931 15.5263 21.28 16.0599 21.0198C16.9273 20.597 17.6453 19.9199 18.1184 19.0789C18.4094 18.5615 18.5562 17.9915 18.6503 17.3154C18.7422 16.6551 18.7904 15.8353 18.8512 14.8022L18.8512 14.8021L18.8531 14.7701L19.4572 4.50021H20.75C21.1642 4.50021 21.5 4.16443 21.5 3.75021C21.5 3.336 21.1642 3.00021 20.75 3.00021H18.75H15.2906L15.0085 2.1541L14.9742 2.05084C14.8129 1.5643 14.6712 1.13727 14.3949 0.806817C14.1532 0.517864 13.8429 0.2942 13.4924 0.156335C13.0915 -0.00133212 12.6416 -0.000660319 12.129 0.000105124L12.0202 0.000213009H9.47982ZM14.7325 4.50021C14.7441 4.50048 14.7557 4.50048 14.7673 4.50021H17.9546L17.3557 14.682C17.2926 15.7542 17.2473 16.5145 17.1646 17.1087C17.0832 17.6939 16.9726 18.0563 16.811 18.3435C16.4873 18.919 15.9961 19.3822 15.4026 19.6715C15.1064 19.8159 14.7381 19.9051 14.1491 19.952C13.5511 19.9997 12.7894 20.0002 11.7154 20.0002H9.78459C8.71057 20.0002 7.94893 19.9997 7.35087 19.952C6.76191 19.9051 6.3936 19.8159 6.09742 19.6715C5.50394 19.3822 5.01265 18.919 4.68897 18.3435C4.52743 18.0563 4.41679 17.6939 4.33537 17.1087C4.25269 16.5145 4.20741 15.7542 4.14434 14.682L3.54541 4.50021H6.7327C6.74433 4.50048 6.75594 4.50048 6.76751 4.50021H14.7325ZM13.7094 3.00021L13.5855 2.62844C13.3686 1.97761 13.3133 1.85174 13.2442 1.76908C13.1637 1.67276 13.0602 1.59821 12.9434 1.55225C12.8431 1.51282 12.7062 1.50021 12.0202 1.50021H9.47982C8.79379 1.50021 8.65691 1.51282 8.55663 1.55225C8.43979 1.59821 8.33635 1.67276 8.2558 1.76908C8.18668 1.85174 8.13144 1.97761 7.91449 2.62844L7.79057 3.00021H13.7094Z" fill="#FA336F"></path>
-    </symbol>
-  
-    <symbol id="edit">
-      <path
-        d="M10.7425 2.76466L2.68073 11.2977C2.37633 11.6218 2.08175 12.26 2.02283 12.7019L1.65951 15.8834C1.53186 17.0323 2.35669 17.8178 3.49575 17.6215L6.6576 17.0814C7.09948 17.0028 7.7181 16.6788 8.0225 16.3449L16.0843 7.81185C17.4786 6.33893 18.1071 4.65981 15.937 2.60755C13.7767 0.574928 12.1368 1.29175 10.7425 2.76466Z"
-        stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round" />
-    </symbol>
-  </svg>
-  
-  <div class="settings-table-wrapper scroll-horiz">
-    <table class="settings-table" *ngIf="!campaingdetilasLoader">
-      <tr class="settings-table-row h-120" id = "mail-intergating-guide-trigger">
-        <td class="settings-table-first-col">
-          <div class="settings-mail-integration mb-20 mt-26">
-            <img src="../../../../assets/icons/integration-icon.svg" alt="">
-            <p class="settings-mail-integration-copy">Mail Integration</p>
-          </div>
-        </td>
-        <td class="settings-table-second-col">
-          <p class="settings-integrated-using p-left mb-20 mt-26">Integrated using:</p>
-        </td>
-        <td class="settings-table-third-col">
-          <div class="settings-mail-integration mb-20 mt-26">
-            <img *ngIf="emailIntegrationData?.provider === 'google' || emailIntegrationData?.provider === 'gmail'" src="../../../../assets/icons/icon-google.svg" alt="">
-            <img class="img-mail" *ngIf="emailIntegrationData?.provider.toLowerCase() == 'outlook'"
-              src="../../../../assets/icons/outlook.png" alt="">
-            <img class="img-mail"
-              *ngIf="emailIntegrationData?.provider !== 'google' && emailIntegrationData?.provider.toLowerCase() !== 'microsoft' && emailIntegrationData?.provider != 'gmail' && emailIntegrationData?.provider.toLowerCase() != 'outlook'"
-              src="../../../../assets/icons/others.png" alt="">
-            <p class="mail-name-integration">{{emailIntegrationData?.UserEmail}}</p>
-          </div>
-        </td>
-        <td class="settings-table-fourth-col">
-          <p class="mail-name-integration text-capitalize {{campaignStatus}}_State_Text mb-20 text-align mt-26">
-            {{campaignStatus}}</p>
-        </td>
-        <td class="text-center settings-table-fifth-col">
-          <button class="primary_Normal_Button_Blue  w-120px mb-20 mt-26" (click)="onReintegrate()">
-            <span *ngIf="!integrationloader"> Re-integrate</span>
-            <div *ngIf="integrationloader" class="spinner" style="height: 20px; width: 20px; margin-left: 37px;"></div>
-          </button>
-        </td>
-      </tr>
-  
-      <!-- toggle button for sending week dailyReportSetting -->
-  
-      <tr class="settings-table-row">
-        <td class="vertical-baseline">
-          <table class="w-full">
-            <tr class="setting-nested-row h-120">
-              <td class="settings-table-first-col">
-                <div class="settings-mail-integration mt-5">
-                  <img src="../../../../assets/icons/icon-daily-report.svg" alt="">
-                  <p class="settings-mail-integration-copy">Weekdays only</p>
-  
-                </div>
-  
-              </td>
-            </tr>
-          </table>
-        </td>
-        <td class="vertical-baseline" colspan="3">
-          <table class="w-full">
-            <tr class="h-80">
-              <td>
-                <div class="p-left media-mt-30">
-                  <p class="email-address">Send Emails Week Days Only</p>
-                  <p class="label-desc-notif"> Send the warmup emails on weekdays for a more natural sending pattern</p>
-                </div>
-              </td>
-            </tr>
-  
-          </table>
-        </td>
-        <td class="vertical-baseline">
-          <table class="w-full">
-            <tr class="h-80">
-              <td class="text-center">
-                <form [formGroup]="WeekDaysFormControl" class="mb-20">
-                  <label class="toggle_Primary_Medium_Label media-mt-30 medail-label-30">
-                    <input type="checkbox" [checked]="weekdaysFlag" class="toggle_Primary_Medium_Input"
-                      formControlName="toggle" />
-                    <span class="toggle_Primary_Medium_Inner round"></span>
-                  </label>
-                </form>
-  
-              </td>
-            </tr>
-          </table>
-        </td>
-      </tr>
-  
-      <!-- toggle button for sending week dailyReportSetting -->
-      <tr class="settings-table-row">
-        <td class="vertical-baseline">
-          <table class="w-full">
-            <tr class="setting-nested-row h-110">
-              <td>
-                <div class="settings-mail-integration mt-5">
-                    <img src="../../../../assets/icons/icon-daily-report.svg" alt="">
-                  <p class="settings-mail-integration-copy">Daily Report</p>
-                  <button [disabled]="weeklyAndDailyDataLoader" class="button-add main_Div_Basic_Plus"
-                    (click)="addRecipientsDaily()">
-                    <div *ngIf="weeklyAndDailyDataLoader" class="spinner"></div>
-                    <!-- <div *ngIf="weeklyAndDailyDataLoader"  class="loader triangle">
+</div>
+
+
+
+<div class="settings-table-wrapper scroll-horiz">
+  <table class="settings-table" *ngIf="!campaingdetilasLoader">
+    <tr class="settings-table-row h-120" id="mail-intergating-guide-trigger">
+      <td class="settings-table-first-col">
+        <div class="settings-mail-integration mb-20 mt-26">
+          <img src="../../../../assets/icons/integration-icon.svg" alt="">
+          <p class="settings-mail-integration-copy">Mail Integration</p>
+        </div>
+      </td>
+      <td class="settings-table-second-col">
+        <p class="settings-integrated-using p-left mb-20 mt-26">Integrated using:</p>
+      </td>
+      <td class="settings-table-third-col">
+        <div class="settings-mail-integration mb-20 mt-26">
+          <img *ngIf="emailIntegrationData?.provider === 'google' || emailIntegrationData?.provider === 'gmail'"
+            src="../../../../assets/icons/icon-google.svg" alt="">
+          <img class="img-mail" *ngIf="emailIntegrationData?.provider.toLowerCase() == 'outlook'"
+            src="../../../../assets/icons/outlook.png" alt="">
+          <img class="img-mail"
+            *ngIf="emailIntegrationData?.provider !== 'google' && emailIntegrationData?.provider.toLowerCase() !== 'microsoft' && emailIntegrationData?.provider != 'gmail' && emailIntegrationData?.provider.toLowerCase() != 'outlook'"
+            src="../../../../assets/icons/others.png" alt="">
+          <p class="mail-name-integration">{{emailIntegrationData?.UserEmail}}</p>
+        </div>
+      </td>
+      <td class="settings-table-fourth-col">
+        <p class="mail-name-integration text-capitalize {{campaignStatus}}_State_Text mb-20 text-align mt-26">
+          {{campaignStatus}}</p>
+      </td>
+      <td class="text-center settings-table-fifth-col">
+        <button class="primary_Normal_Button_Blue  w-120px mb-20 mt-26" (click)="onReintegrate()">
+          <span *ngIf="!integrationloader"> Re-integrate</span>
+          <div *ngIf="integrationloader" class="spinner" style="height: 20px; width: 20px; margin-left: 37px;"></div>
+        </button>
+      </td>
+    </tr>
+
+    <!-- toggle button for sending week dailyReportSetting -->
+
+    <tr class="settings-table-row">
+      <td class="vertical-baseline">
+        <table class="w-full">
+          <tr class="setting-nested-row h-120">
+            <td class="settings-table-first-col">
+              <div class="settings-mail-integration mt-5">
+                <img src="../../../../assets/icons/icon-daily-report.svg" alt="">
+                <p class="settings-mail-integration-copy">Weekdays only</p>
+
+              </div>
+
+            </td>
+          </tr>
+        </table>
+      </td>
+      <td class="vertical-baseline" colspan="3">
+        <table class="w-full">
+          <tr class="h-80">
+            <td>
+              <div class="p-left media-mt-30">
+                <p class="email-address">Send Emails Week Days Only</p>
+                <p class="label-desc-notif"> Send the warmup emails on weekdays for a more natural sending pattern</p>
+              </div>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+      <td class="vertical-baseline">
+        <table class="w-full">
+          <tr class="h-80">
+            <td class="text-center">
+              <form [formGroup]="WeekDaysFormControl" class="mb-20">
+                <label class="toggle_Primary_Medium_Label media-mt-30 medail-label-30">
+                  <input type="checkbox" [checked]="weekdaysFlag" class="toggle_Primary_Medium_Input"
+                    formControlName="toggle" />
+                  <span class="toggle_Primary_Medium_Inner round"></span>
+                </label>
+              </form>
+
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+    <!-- toggle button for sending week dailyReportSetting -->
+    <tr class="settings-table-row">
+      <td class="vertical-baseline">
+        <table class="w-full">
+          <tr class="setting-nested-row h-110">
+            <td>
+              <div class="settings-mail-integration mt-5">
+                <img src="../../../../assets/icons/icon-daily-report.svg" alt="">
+                <p class="settings-mail-integration-copy">Daily Report</p>
+                <button [disabled]="weeklyAndDailyDataLoader" class="button-add main_Div_Basic_Plus"
+                  (click)="addRecipientsDaily()">
+                  <div *ngIf="weeklyAndDailyDataLoader" class="spinner"></div>
+                  <!-- <div *ngIf="weeklyAndDailyDataLoader"  class="loader triangle">
                         <svg viewBox="0 0 86 80">
                           <polygon points="43 8 79 72 7 72"></polygon>
                         </svg>
                       </div> -->
-                    <mat-icon *ngIf="!weeklyAndDailyDataLoader" class="icon-add">add</mat-icon>
-                  </button>
-                </div>
-                <div class="setting-mail-desc">
-                  <p class="settings-integrated-using font-12px label-desc-notif mt-none">Send reports everyday at 17:00
-                  </p>
-                </div>
-              </td>
-            </tr>
-          </table>
-        </td>
-        <td class="vertical-baseline" colspan="3">
-          <table class="w-full">
-            <tr class="h-80" *ngFor="let user of dailyReportUsers">
-              <td class="medail-pd-20">
-                <p class="email-address p-left">{{normalizeStr(user.recipients)}}</p>
-              </td>
-            </tr>
-            <tr class="h-80" *ngIf="dailyReportUsers?.length === 0">
-              <td>
-                <p class="email-address p-left height-adjustment">No data</p>
-              </td>
-            </tr>
-            <tr *ngIf="dailyReportUsers?.length > 1">
-              <td>
-                <div class="mb-20"></div>
-              </td>
-            </tr>
-          </table>
-        </td>
-        <td class="vertical-baseline">
-          <table class="w-full">
-            <tr class="h-80" *ngFor="let user of dailyReportUsers">
-              <td class="text-center medail-pd-20">
-                <button class="delete_Button width_ex_sm width-120" (click)="removeUserSetting(user.reportSettingId)">
-                  Remove
+                  <mat-icon *ngIf="!weeklyAndDailyDataLoader" class="icon-add">add</mat-icon>
                 </button>
-              </td>
-            </tr>
-          </table>
-        </td>
-      </tr>
-      <tr class="settings-table-row">
-        <td class="vertical-baseline">
-          <table class="w-full">
-            <tr class="setting-nested-row h-110">
-              <td>
-                <div class="settings-mail-integration mt-5">
-                    <img src="../../../../assets/icons/icon-daily-report.svg" alt="">
-                  <p class="settings-mail-integration-copy">Weekly Report</p>
-                  <button class="button-add main_Div_Basic_Plus" [disabled]="weeklyAndDailyDataLoader"
-                    (click)="addRecipientsWeekly()">
-                    <div *ngIf="weeklyAndDailyDataLoader" class="spinner"></div>
-  
-                    <!-- <div *ngIf="weeklyAndDailyDataLoader" class="loader triangle">
+              </div>
+              <div class="setting-mail-desc">
+                <p class="settings-integrated-using font-12px label-desc-notif mt-none">Send reports everyday at 17:00
+                </p>
+              </div>
+            </td>
+          </tr>
+        </table>
+      </td>
+      <td class="vertical-baseline" colspan="3">
+        <table class="w-full">
+          <tr class="h-80" *ngFor="let user of dailyReportUsers">
+            <td class="medail-pd-20">
+              <p class="email-address p-left">{{normalizeStr(user.recipients)}}</p>
+            </td>
+          </tr>
+          <tr class="h-80" *ngIf="dailyReportUsers?.length === 0">
+            <td>
+              <p class="email-address p-left height-adjustment">No data</p>
+            </td>
+          </tr>
+          <tr *ngIf="dailyReportUsers?.length > 1">
+            <td>
+              <div class="mb-20"></div>
+            </td>
+          </tr>
+        </table>
+      </td>
+      <td class="vertical-baseline">
+        <table class="w-full">
+          <tr class="h-80" *ngFor="let user of dailyReportUsers">
+            <td class="text-center medail-pd-20">
+              <button class="delete_Button width_ex_sm width-120" (click)="removeUserSetting(user.reportSettingId)">
+                Remove
+              </button>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <tr class="settings-table-row">
+      <td class="vertical-baseline">
+        <table class="w-full">
+          <tr class="setting-nested-row h-110">
+            <td>
+              <div class="settings-mail-integration mt-5">
+                <img src="../../../../assets/icons/icon-daily-report.svg" alt="">
+                <p class="settings-mail-integration-copy">Weekly Report</p>
+                <button class="button-add main_Div_Basic_Plus" [disabled]="weeklyAndDailyDataLoader"
+                  (click)="addRecipientsWeekly()">
+                  <div *ngIf="weeklyAndDailyDataLoader" class="spinner"></div>
+
+                  <!-- <div *ngIf="weeklyAndDailyDataLoader" class="loader triangle">
                         <svg viewBox="0 0 86 80">
                           <polygon points="43 8 79 72 7 72"></polygon>
                         </svg>
                       </div> -->
-  
-                    <mat-icon *ngIf="!weeklyAndDailyDataLoader" class="icon-add">add</mat-icon>
-                  </button>
-                </div>
-                <div class="setting-mail-desc">
-                  <p class="settings-integrated-using font-12px label-desc-notif mt-none">Send reports every Friday at
-                    17:00</p>
-                </div>
-              </td>
-            </tr>
-          </table>
-        </td>
-        <td class="vertical-baseline" colspan="3">
-          <table class="w-full">
-            <tr class="h-80" *ngFor="let user of weeklyReportUsers">
-              <td class="medail-pd-20">
-                <p class="email-address p-left">{{normalizeStr(user.recipients)}}</p>
-              </td>
-            </tr>
-            <tr class="h-80" *ngIf="weeklyReportUsers?.length === 0">
-              <td>
-                <p class="email-address p-left height-adjustment">No data</p>
-              </td>
-            </tr>
-            <tr *ngIf="weeklyReportUsers?.length > 1">
-              <td>
-                <div class="mb-20"></div>
-              </td>
-            </tr>
-          </table>
-        </td>
-        <td class="vertical-baseline">
-          <table class="w-full">
-            <tr class="h-80" *ngFor="let user of weeklyReportUsers">
-              <td class="text-center medail-pd-20">
-                <button class="delete_Button width_ex_sm width-120"
-                  (click)="removeUserSetting(user.reportSettingId, false)">
-                  Remove
+
+                  <mat-icon *ngIf="!weeklyAndDailyDataLoader" class="icon-add">add</mat-icon>
                 </button>
-              </td>
-            </tr>
-          </table>
-        </td>
-      </tr>
-      <!-- open rate-->
-  
-      <tr class="settings-table-row">
-        <td class="vertical-baseline">
-          <table class="w-full">
-            <tr class="setting-nested-row h-110">
-              <td>
-                <div class="settings-mail-integration mt-5">
-                  <img src="../../../../assets/icons/openrate-icon.svg" alt="">
-                  <p class="settings-mail-integration-copy"> Open Rate</p>
-  
-                </div>
-                <div class="setting-mail-desc">
-                  <p class="settings-integrated-using font-12px label-desc-notif mt-none">How many of your warmup emails
-                    to open</p>
-                </div>
-  
-              </td>
-            </tr>
-          </table>
-        </td>
-        <td class="vertical-baseline" colspan="3">
-          <table class="w-full">
-            <tr class="h-80 text-description weekly-toggle-text">
-              <div class="matslider-container">
-                <mat-slider class="example-margin" [max]="100" [min]="0" [step]="1" 
-                  [(ngModel)]="openRateMailCOunt" (input)="onSliderChange($event,'openrate')"
-                  [displayWith]="formatLabel.bind(this)" (change)="updateRate('openrate',$event)">
-                  <div matSliderThumb></div>
-                  <!-- <input matSliderThumb> -->
-                </mat-slider>
-  
-                <p>{{openRateMailCOunt}}%</p>
-  
-                <!-- <div class="slider-dots">
-                  <span *ngFor="let tick of tickMarks; let i = index" class="slider-dot"
-                    [ngClass]="{'zero-dot': i == 0 && openRateMailCOunt ==0}"
-                    [ngClass]="getclassName(tick.value,i,'openrate',tick.isActive)"
-                    [style.left]="getLeftPosition(tick.value,i)" (click)="setrange(tick.value,'openrate',i)"
-                    [ngStyle]="{'display': (i == 0 || i == 4) ? 'block' : 'none'}"></span>
-  
-                  <span *ngFor="let tick of tickMarks;let i = index"
-                    [ngStyle]="{'display': (i == 0 || i == 4  && openRateMailCOunt!=100) ? 'block' : 'none'}"
-                    class="slider-label" [style.left]="getLeftPosition(tick.value,i)">{{ tick.value }}</span>
-                </div> -->
-  
               </div>
-  
-  
-            </tr>
-  
-  
-          </table>
-        </td>
-        <td class="vertical-baseline">
-          <table class="w-full">
-            <tr class="h-80">
-              <td class="text-center">
-                <div *ngIf="openRateMailCOuntloader" class="spinner-container percentage">
-                  <div class="spinner"></div>
-                </div>
-                <!-- <p *ngIf="!openRateMailCOuntloader" class = "percentage">{{openRateMailCOunt}}% Mails</p> -->
-              </td>
-            </tr>
-          </table>
-        </td>
-  
-      </tr>
-  
-      <!-- open rate -->
-      <!-- Reply Rate-->
-  
-      <tr class="settings-table-row">
-        <td class="vertical-baseline">
-          <table class="w-full">
-            <tr class="setting-nested-row h-110">
-              <td>
-                <div class="settings-mail-integration mt-5">
-                  <img src="../../../../assets/icons/reply_rate.svg" alt="">
-                  <p class="settings-mail-integration-copy"> Reply Rate</p>
-  
-                </div>
-                <div class="setting-mail-desc">
-                  <p class="settings-integrated-using font-12px label-desc-notif mt-none">How many of your warmup emails
-                    to Reply</p>
-                </div>
-  
-              </td>
-            </tr>
-          </table>
-        </td>
-        <td class="vertical-baseline" colspan="3">
-          <table class="w-full">
-            <tr class="h-80 text-description weekly-toggle-text">
-              <div class="matslider-container">
-                <mat-slider class="example-margin" [max]="100" [min]="0" [step]="1" 
-                  [(ngModel)]="ReplyRateMailCOunt" (input)="onSliderChange($event,'replyrate')"
-                  [displayWith]="formatLabel.bind(this)" (change)="updateRate('replyrate',$event)">
-                  <div matSliderThumb></div>
-                </mat-slider>
-                <p>{{ReplyRateMailCOunt}}%</p>
-  
-                <!-- <div class="slider-dots">
-                  <span *ngFor="let tick of ReplyRateMarks; let i = index" class="slider-dot"
-                    [ngClass]="getclassName(tick.value,i,'replyrate',tick.isActive)"
-                    [style.left]="getLeftPosition(tick.value,i)" (click)="setrange(tick.value,'replyrate',i)"
-                    [ngStyle]="{'display': (i == 0 || i == 4) ? 'block' : 'none'}"></span>
-                  <span *ngFor="let tick of tickMarks;let i = index" class="slider-label"
-                    [style.left]="getLeftPosition(tick.value,i)"
-                    [ngStyle]="{'display': (i == 0 || i == 4 && ReplyRateMailCOunt!=100) ? 'block' : 'none'}">{{
-                    tick.value }}</span>
-                </div> -->
-  
+              <div class="setting-mail-desc">
+                <p class="settings-integrated-using font-12px label-desc-notif mt-none">Send reports every Friday at
+                  17:00</p>
               </div>
-  
-            </tr>
-  
-  
-          </table>
-        </td>
-        <td class="vertical-baseline">
-          <table class="w-full">
-            <tr class="h-80">
-              <td class="text-center">
-                <div *ngIf="ReplyRateMailCOuntloader" class="spinner-container percentage">
-                  <div class="spinner"></div>
-                </div>
-                <!-- <p *ngIf="!ReplyRateMailCOuntloader" class = "percentage">{{ReplyRateMailCOunt}}% Mails</p> -->
-              </td>
-            </tr>
-          </table>
-        </td>
-  
-      </tr>
-  
-      <!-- Reply Rate -->
+            </td>
+          </tr>
+        </table>
+      </td>
+      <td class="vertical-baseline" colspan="3">
+        <table class="w-full">
+          <tr class="h-80" *ngFor="let user of weeklyReportUsers">
+            <td class="medail-pd-20">
+              <p class="email-address p-left">{{normalizeStr(user.recipients)}}</p>
+            </td>
+          </tr>
+          <tr class="h-80" *ngIf="weeklyReportUsers?.length === 0">
+            <td>
+              <p class="email-address p-left height-adjustment">No data</p>
+            </td>
+          </tr>
+          <tr *ngIf="weeklyReportUsers?.length > 1">
+            <td>
+              <div class="mb-20"></div>
+            </td>
+          </tr>
+        </table>
+      </td>
+      <td class="vertical-baseline">
+        <table class="w-full">
+          <tr class="h-80" *ngFor="let user of weeklyReportUsers">
+            <td class="text-center medail-pd-20">
+              <button class="delete_Button width_ex_sm width-120"
+                (click)="removeUserSetting(user.reportSettingId, false)">
+                Remove
+              </button>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+
+     <!-- open rate-->
+
+     <tr class="settings-table-row">
+      <td class="vertical-baseline">
+        <table class="w-full">
+          <tr class="setting-nested-row h-110">
+            <td>
+              <div class="settings-mail-integration mt-5">
+                <img src="../../../../assets/icons/openrate-icon.svg" alt="">
+                <p class="settings-mail-integration-copy"> Open Rate</p>
+
+              </div>
+              <div class="setting-mail-desc">
+                <p class="settings-integrated-using font-12px label-desc-notif mt-none">How many of your warmup emails
+                  to open</p>
+              </div>
+
+            </td>
+          </tr>
+        </table>
+      </td>
+      <td class="vertical-baseline" colspan="3">
+        <table class="w-full">
+          <tr class="h-80 text-description weekly-toggle-text">
+            <div class="matslider-container">
+              <mat-slider class="example-margin" [max]="100" [min]="0" [step]="1" 
+              [displayWith]="formatLabel.bind(this)">
+              <input matSliderThumb [formControl]="openRateFormControl" 
+                (input)="onSliderChange($event,'openrate')" 
+                (valueChange)="updateRate('openrate',$event)">
+            </mat-slider>
+            
+
+            <p>{{openRateMailCOunt}}%</p>
+
+
+           
+
+            </div>
+
+
+          </tr>
+
+          
+
+
+        </table>
+      </td>
+      <td class="vertical-baseline">
+        <table class="w-full">
+          <tr class="h-80">
+            <td class="text-center">
+              <div *ngIf="openRateMailCOuntloader" class="spinner-container percentage">
+                <div class="spinner"></div>
+              </div>
+              <!-- <p *ngIf="!openRateMailCOuntloader" class = "percentage">{{openRateMailCOunt}}% Mails</p> -->
+            </td>
+          </tr>
+        </table>
+      </td>
+
+    </tr>
+
+    <!-- open rate -->
+
+
+    <!-- Reply Rate-->
+
+    <tr class="settings-table-row">
+      <td class="vertical-baseline">
+        <table class="w-full">
+          <tr class="setting-nested-row h-110">
+            <td>
+              <div class="settings-mail-integration mt-5">
+                <img src="../../../../assets/icons/reply_rate.svg" alt="">
+                <p class="settings-mail-integration-copy"> Reply Rate</p>
+
+              </div>
+              <div class="setting-mail-desc">
+                <p class="settings-integrated-using font-12px label-desc-notif mt-none">How many of your warmup emails
+                  to Reply</p>
+              </div>
+
+            </td>
+          </tr>
+        </table>
+      </td>
+      <td class="vertical-baseline" colspan="3">
+        <table class="w-full">
+          <tr class="h-80 text-description weekly-toggle-text">
+            <div class="matslider-container">
+             
+
+              <mat-slider class="example-margin" [max]="100" [min]="0" [step]="1" 
+            [displayWith]="formatLabel.bind(this)">
+            <input matSliderThumb  [formControl]="replyRateFormControl"
+            (input)="onSliderChange($event,'replyrate')"
+            (change)="updateRate('replyrate',$event)">
+          </mat-slider>
+
+              <p>{{ReplyRateMailCOunt}}%</p>
+
+
+            </div>
+
+          </tr>
+
+
+        </table>
+      </td>
+      <td class="vertical-baseline">
+        <table class="w-full">
+          <tr class="h-80">
+            <td class="text-center">
+              <div *ngIf="ReplyRateMailCOuntloader" class="spinner-container percentage">
+                <div class="spinner"></div>
+              </div>
+              <!-- <p *ngIf="!ReplyRateMailCOuntloader" class = "percentage">{{ReplyRateMailCOunt}}% Mails</p> -->
+            </td>
+          </tr>
+        </table>
+      </td>
+
+    </tr>
+
+    <!-- Reply Rate -->
+
       <!-- spam protection-->
-  
+
       <tr class="settings-table-row">
         <td class="vertical-baseline">
           <table class="w-full">
@@ -391,23 +374,17 @@
             <tr class="h-80 text-description weekly-toggle-text">
   
               <div class="matslider-container">
+                
                 <mat-slider class="example-margin" [max]="100" [min]="0" [step]="1" 
-                  [(ngModel)]="spamProtectionMailCOunt" (input)="onSliderChange($event,'spamProtection')"
-                  [displayWith]="formatLabel.bind(this)" (change)="updateRate('spamProtection',$event )">
-                  <div matSliderThumb></div>
+                  [displayWith]="formatLabel.bind(this)">
+                  <input matSliderThumb [formControl]="spamProtectionControl" 
+                  (input)="onSliderChange($event,'spamProtection')"
+                  (change)="updateRate('spamProtection',$event )">
                 </mat-slider>
+
                 <p>{{spamProtectionMailCOunt}}%</p>
   
-                <!-- <div class="slider-dots">
-                  <span *ngFor="let tick of spamProtection; let i = index" class="slider-dot"
-                    [style.left]="getLeftPosition(tick.value,i)" (click)="setrange(tick.value,'spamProtection',i)"
-                    [ngClass]="getclassName(tick.value,i,'spamProtection',tick.isActive)"
-                    [ngStyle]="{'display': (i == 0 || i == 4) ? 'block' : 'none'}"></span>
-                  <span *ngFor="let tick of spamProtection;let i = index" class="slider-label"
-                    [style.left]="getLeftPosition(tick.value,i)"
-                    [ngStyle]="{'display': (i == 0 || i == 4 && spamProtectionMailCOunt!=100) ? 'block' : 'none'}">{{
-                    tick.value }}</span>
-                </div> -->
+              
   
               </div>
   
@@ -432,127 +409,67 @@
       </tr>
   
       <!--  spam protection-->
+
       <!-- Mark important-->
-  
-      <tr class="settings-table-row">
-        <td class="vertical-baseline">
-          <table class="w-full">
-            <tr class="setting-nested-row h-110">
-              <td>
-                <div class="settings-mail-integration mt-5">
-                  <img src="../../../../assets/icons/importantmailicon.svg" alt="">
-                  <p class="settings-mail-integration-copy"> Mark Important</p>
-  
-                </div>
-                <div class="setting-mail-desc">
-                  <p class="settings-integrated-using font-12px label-desc-notif mt-none">How many of your warmup emails
-                    to mark as important</p>
-                </div>
-  
-              </td>
-            </tr>
-          </table>
-        </td>
-        <td class="vertical-baseline" colspan="3">
-          <table class="w-full">
-            <tr class="h-80 text-description weekly-toggle-text">
-              <div class="matslider-container">
-                <mat-slider class="example-margin" [max]="100" [min]="0" [step]="1" 
-                  [(ngModel)]="MarkImportantMailCOunt" (input)="onSliderChange($event,'markImportant')"
-                  [displayWith]="formatLabel.bind(this)" (change)="updateRate('markImportant',$event)">
-                  <div matSliderThumb></div>
-                </mat-slider>
-                <p>{{MarkImportantMailCOunt}}%</p>
-  
-                <!-- <div class="slider-dots">
-                  <span *ngFor="let tick of MarkImportant; let i = index" class="slider-dot"
-                    [style.left]="getLeftPosition(tick.value,i)" (click)="setrange(tick.value,'markImportant',i)"
-                    [ngClass]="getclassName(tick.value,i,'markImportant',tick.isActive)"
-                    [ngStyle]="{'display': (i == 0 || i == 4) ? 'block' : 'none'}"></span>
-                  <span *ngFor="let tick of MarkImportant;let i = index" class="slider-label"
-                    [style.left]="getLeftPosition(tick.value,i)"
-                    [ngStyle]="{'display': (i == 0 || i == 4 && MarkImportantMailCOunt!=100) ? 'block' : 'none'}">{{
-                    tick.value }}</span>
-                </div> -->
-  
+
+    <tr class="settings-table-row">
+      <td class="vertical-baseline">
+        <table class="w-full">
+          <tr class="setting-nested-row h-110">
+            <td>
+              <div class="settings-mail-integration mt-5">
+                <img src="../../../../assets/icons/importantmailicon.svg" alt="">
+                <p class="settings-mail-integration-copy"> Mark Important</p>
+
               </div>
-  
-            </tr>
-  
-  
-          </table>
-        </td>
-        <td class="vertical-baseline">
-          <table class="w-full">
-            <tr class="h-80">
-              <td class="text-center">
-                <div *ngIf="MarkImportantMailloader" class="spinner-container percentage">
-                  <div class="spinner"></div>
-                </div>
-                <!-- <p *ngIf="!MarkImportantMailloader" class = "percentage">{{MarkImportantMailCOunt}}% Mails</p> -->
-              </td>
-            </tr>
-          </table>
-        </td>
-  
-      </tr>
-  
-      <!-- <Mark important-->
-  
-      <!-- star-rate -->
-      <!-- <tr class="settings-table-row">
-        <td class="vertical-baseline">
-          <table class="w-full">
-            <tr class="setting-nested-row h-110">
-              <td>
-                <div class="settings-mail-integration mt-5">
-                  <img src="../../../../assets/icon/mark-as-important-icon.svg" alt="">
-                  <p class="settings-mail-integration-copy"> Starred Rate</p>
-  
-                </div>
-                <div class="setting-mail-desc">
-                  <p class="settings-integrated-using font-12px label-desc-notif mt-none">How many of your warmup emails
-                    to be Starred</p>
-                </div>
-  
-              </td>
-            </tr>
-          </table>
-        </td>
-        <td class="vertical-baseline" colspan="3">
-          <table class="w-full">
-            <tr class="h-80 text-description weekly-toggle-text">
-              <div class="matslider-container">
-                <mat-slider class="example-margin" [max]="100" [min]="0" [step]="1" 
-                  [(ngModel)]="starredMailCount" (input)="onSliderChange($event,'Starred')"
-                  [displayWith]="formatLabel.bind(this)" (change)="updateRate('Starred',$event)">
-                  <div matSliderThumb></div>
-                </mat-slider>
-                <p>{{starredMailCount}}%</p>
-  
-                
+              <div class="setting-mail-desc">
+                <p class="settings-integrated-using font-12px label-desc-notif mt-none">How many of your warmup emails
+                  to mark as important</p>
               </div>
-  
-            </tr>
-  
-  
-          </table>
-        </td>
-        <td class="vertical-baseline">
-          <table class="w-full">
-            <tr class="h-80">
-              <td class="text-center">
-                <div *ngIf="starredMailCountLoader" class="spinner-container percentage">
-                  <div class="spinner"></div>
-                </div>
-              </td>
-            </tr>
-          </table>
-        </td>
-  
-      </tr> -->
-      <!-- /starred rate -->
-  
+
+            </td>
+          </tr>
+        </table>
+      </td>
+      <td class="vertical-baseline" colspan="3">
+        <table class="w-full">
+          <tr class="h-80 text-description weekly-toggle-text">
+            <div class="matslider-container">
+            
+
+              <mat-slider class="example-margin" [max]="100" [min]="0" [step]="1" 
+              [displayWith]="formatLabel.bind(this)">
+              <input matSliderThumb [formControl]="importantRateFormControl" 
+              (input)="onSliderChange($event,'markImportant')"
+              (change)="updateRate('markImportant',$event)">
+            </mat-slider>
+
+              <p>{{MarkImportantMailCOunt}}%</p>
+
+
+            </div>
+
+          </tr>
+
+
+        </table>
+      </td>
+      <td class="vertical-baseline">
+        <table class="w-full">
+          <tr class="h-80">
+            <td class="text-center">
+              <div *ngIf="MarkImportantMailloader" class="spinner-container percentage">
+                <div class="spinner"></div>
+              </div>
+              <!-- <p *ngIf="!MarkImportantMailloader" class = "percentage">{{MarkImportantMailCOunt}}% Mails</p> -->
+            </td>
+          </tr>
+        </table>
+      </td>
+
+    </tr>
+
+    <!-- <Mark important-->
       <tr class="settings-table-row">
         <td class="vertical-baseline">
           <table>
@@ -634,108 +551,121 @@
           </table>
         </td>
       </tr>
-    </table>
-  </div>
-  
-  <div class="setting-warming-campaign-container" *ngIf="!campaingdetilasLoader && !Warmupsettingloader">
-    <div class="setting-card">
-      <div class="form-section">
-        <h2>
-          Warmup Setting
-        </h2>
-        <form [formGroup]="controlWarmupSetting" class="warmup-setting">
-          <div class="warmup-setting-form">
-            <div class="form-field">
-              <label>Daily increase in volume</label>
-              <div class="text_Input_Extra_Small mt-17" [class.error]="dailyIncFactorStatus">
-                <input type="number" min="1" formControlName="dailyIncFactor" placeholder="Ex. 5. (ideal setting)">
-              </div>
-              <mat-error *ngIf="dailyIncFactorStatus">Daily increase volume required</mat-error>
-              <mat-error *ngIf="dailyLimit">Daily limit in your plan: {{planDailyLimit}}.
-                <strong class="upgrade" (click)="upgradePlan()"> Upgrade</strong> now for more!
-              </mat-error>
+
+
+
+  </table>
+
+
+</div>
+
+<div class="setting-warming-campaign-container" *ngIf="!campaingdetilasLoader && !Warmupsettingloader">
+  <div class="setting-card">
+    <div class="form-section">
+      <h2>
+        Warmup Setting
+      </h2>
+      <form [formGroup]="controlWarmupSetting" class="warmup-setting">
+        <div class="warmup-setting-form">
+          <div class="form-field">
+            <label>Daily increase in volume</label>
+            <div class="text_Input_Extra_Small mt-17" [class.error]="dailyIncFactorStatus">
+              <input type="number" min="1" formControlName="dailyIncFactor" placeholder="Ex. 5. (ideal setting)">
             </div>
-            <!-- <div class="form-field">
-  
-              <label>Maximum number of warm up mail to be sent</label>
-             
-              <div class="text_Input_Extra_Small" [class.error]="maxMailToBeSendStatus">
-                <input type="number" formControlName="maxMailToBeSend" placeholder="Ex. 100 (ideal setting)">
-              </div>
-              <mat-error *ngIf="maxMailToBeSendStatus">Max warmup required</mat-error>
-              <mat-error *ngIf="maxLimit">Max limit in your plan: {{planMaxLimit}}.
-                <strong class="upgrade" (click)="upgradePlan()">Upgrade</strong> now for more!</mat-error>
-            </div> -->
-            <div class="form-field ng-5-slider">
-              <label>Adjust warmup email volume</label>
-              <div class="slider-container" style="margin-top: 13px;">
-               
-                <!-- <ng5-slider style="
-                margin: 22px 0 15px"
-             [(value)]="value" [(highValue)]="highValue" [options]="sliderOptions"
-                  (userChangeStart)="onUserChangeStart($event)" (userChangeEnd)="onUserChangeEnd($event)"
-                  (userChange)="onUserChange($event)">
-                </ng5-slider> -->
-  
-  
-  
-  
-  
-              </div>
-  
-  
-            </div>
+            <mat-error *ngIf="dailyIncFactorStatus">Daily increase volume required</mat-error>
+            <mat-error *ngIf="dailyLimit">Daily limit in your plan: {{planDailyLimit}}.
+              <strong class="upgrade" (click)="upgradePlan()"> Upgrade</strong> now for more!
+            </mat-error>
           </div>
-          <div class="warmup-setting-form">
-            <div style="flex: 1;">
-              <!-- <div class="form-field">
-                          <label>
-                              {{emailIntegrationData?.provider === 'gmail' ? 'Google' : 'Outlook'}} Label Name
-                          </label>
-                          <div class="text_Input_Extra_Small" [class.error]="labelStatus">
-                            <input
-                              formControlName="label"
-                              type="text">
-                          </div>
-                          <mat-error *ngIf="labelStatus">{{emailIntegrationData?.provider === 'gmail' ? 'Google' : 'Outlook'}} Label Name Required</mat-error>
-                      </div> -->
-  
-  
-              <div class="bottom-wrapper">
-  
-                <div class="form-field froala-warpper" #froalaEditorContainer>
-                  <label class="froal-mat">Email Signature</label>
-                  <textarea #froalaEditor (froalaInit)="initializeFroala($event)" [froalaEditor]="options"
-                    formControlName="signature">
-                            </textarea>
-                </div>
-                <div style="flex: 1;"></div>
-  
-              </div>
+          <!-- <div class="form-field">
+
+            <label>Maximum number of warm up mail to be sent</label>
+           
+            <div class="text_Input_Extra_Small" [class.error]="maxMailToBeSendStatus">
+              <input type="number" formControlName="maxMailToBeSend" placeholder="Ex. 100 (ideal setting)">
             </div>
+            <mat-error *ngIf="maxMailToBeSendStatus">Max warmup required</mat-error>
+            <mat-error *ngIf="maxLimit">Max limit in your plan: {{planMaxLimit}}.
+              <strong class="upgrade" (click)="upgradePlan()">Upgrade</strong> now for more!</mat-error>
+          </div> -->
+          <div class="form-field ng-5-slider">
+            <label>Adjust warmup email volume</label>
+            <div class="slider-container" >
+              <!-- <div class="slider-dots">
+                <span *ngFor="let tick of RangeMarks; let i = index" class="slider-dot" style="top: 31px;"
+                  [style.left]="getLeftForRangeBarPosition(tick,i)"
+                  [ngClass]="getRangeClassName(tick.value,i,tick.isActive)"
+                  [ngStyle]="{'display': (i == 0 ||i==RangeMarks.length-1) ? 'block' : 'none'}"></span>
+                <span *ngFor="let tick of RangeMarks;let i = index" class="slider-label"
+                  [style.left]="getLeftForRangeBarPosition(tick,i)" style="bottom: -73px;"
+                  [ngStyle]="{'display': (i == 0 && i == RangeMarks.length-1) ? 'flex' : 'none'}">{{tick.value}}</span>
+              </div> -->
+              <!-- <ng5-slider style="
+              margin: 22px 0 15px"
+           [(value)]="value" [(highValue)]="highValue" [options]="sliderOptions"
+                (userChangeStart)="onUserChangeStart($event)" (userChangeEnd)="onUserChangeEnd($event)"
+                (userChange)="onUserChange($event)">
+              </ng5-slider> -->
+              <ngx-slider [(value)]="value" (userChange)="onUserChange($event)" (userChangeStart)="onUserChangeStart($event)" (userChangeEnd)="onUserChangeEnd($event)" [(highValue)]="highValue" [options]="rangeoptions"></ngx-slider>
+            
+
+
+
+
+
+            </div>
+
+
           </div>
-        </form>
-        <div class="flex_btn">
-          <button (click)="updateCampaign()" [disabled]="disablebutton()" class="primary_Normal_Button_Blue width_sm">
-            <div *ngIf="updateLoader" class="spinner"></div>
-            <!-- <div class="loader triangle" *ngIf="updateLoader">
-                      <svg viewBox="0 0 86 80">
-                        <polygon points="43 8 79 72 7 72"></polygon>
-                      </svg>
-                    </div> -->
-  
-            <span *ngIf="!updateLoader">
-              Save changes
-            </span>
-          </button>
-          <!-- <p>min-vaue {{value}} max-value {{highValue}}</p> -->
-          <!-- <div class="credit_limit_left">
-              <span class="upgrade" (click)="upgradePlan()">Upgrade</span>
-            </div> -->
         </div>
-  
+        <div class="warmup-setting-form">
+          <div style="flex: 1;">
+            <!-- <div class="form-field">
+                        <label>
+                            {{emailIntegrationData?.provider === 'gmail' ? 'Google' : 'Outlook'}} Label Name
+                        </label>
+                        <div class="text_Input_Extra_Small" [class.error]="labelStatus">
+                          <input
+                            formControlName="label"
+                            type="text">
+                        </div>
+                        <mat-error *ngIf="labelStatus">{{emailIntegrationData?.provider === 'gmail' ? 'Google' : 'Outlook'}} Label Name Required</mat-error>
+                    </div> -->
+
+
+            <div class="bottom-wrapper">
+
+              <div class="form-field froala-warpper" #froalaEditorContainer>
+                <label class="froal-mat">Email Signature</label>
+                <textarea #froalaEditor (froalaInit)="initializeFroala($event)" [froalaEditor]="options"
+                  formControlName="signature">
+                          </textarea>
+              </div>
+              <div style="flex: 1;"></div>
+
+            </div>
+          </div>
+        </div>
+      </form>
+      <div class="flex_btn">
+        <button (click)="updateCampaign()" [disabled]="disablebutton()" class="primary_Normal_Button_Blue width_sm">
+          <div *ngIf="updateLoader" class="spinner"></div>
+          <!-- <div class="loader triangle" *ngIf="updateLoader">
+                    <svg viewBox="0 0 86 80">
+                      <polygon points="43 8 79 72 7 72"></polygon>
+                    </svg>
+                  </div> -->
+
+          <span *ngIf="!updateLoader">
+            Save changes
+          </span>
+        </button>
+        <!-- <p>min-vaue {{value}} max-value {{highValue}}</p> -->
+        <!-- <div class="credit_limit_left">
+            <span class="upgrade" (click)="upgradePlan()">Upgrade</span>
+          </div> -->
       </div>
+
     </div>
   </div>
-  
-  <!-- <app-tabel-loader *ngIf="campaingdetilasLoader"></app-tabel-loader> -->
+</div>

@@ -5,8 +5,8 @@
       </div>
 
       <form [formGroup]="emailForm" (ngSubmit)="connectEmail()" class="login-form">
-        <h1>Connect Your Email</h1>
-        <p class="subtitle">Connect your Gmail, Outlook or other email accounts to get started. Alore follows <span class="goToGoogleGuide"(click)="goToGoogleGuide()">Google API Services User Data Policy </span> for secure data handling.</p>
+        <h1>Connect your Email</h1>
+        <p class="subtitle">Connect your Outlook or other email accounts to get started. Alore follows <span class="goToGoogleGuide"(click)="goToGoogleGuide()">Google API Services User Data Policy </span> for secure data handling.</p>
 
        
 
@@ -17,7 +17,7 @@
           autofocus
                  placeholder="Enter your Full name"
                  formControlName="fullname">
-          <mat-error class="error-spacing" *ngIf="emailForm.get('fullname')?.hasError('required')">
+          <mat-error style="margin-top: 8px;" class="error-spacing" *ngIf="emailForm.get('fullname')?.hasError('required')">
             Fullname is required
           </mat-error>
         </mat-form-field>
@@ -25,22 +25,7 @@
 
         <div class="form-group">
           <h2>Email Address</h2>
-        <!-- <mat-form-field floatLabel="auto" class="form-field" appearance="outline">
-          <input matInput 
-                 type="email" 
-                 placeholder="Enter your business email addess" 
-                 formControlName="email"
-                 aria-label="Email">
-          <mat-error class="error-spacing" *ngIf="emailForm.get('email')?.hasError('required')">
-            Email is required
-          </mat-error>
-          <mat-error class="error-spacing"  *ngIf="emailForm.get('email')?.hasError('email')">
-            Please enter a valid email
-          </mat-error>
-          <mat-error class="error-spacing" *ngIf="emailForm.get('email')?.hasError('alreadyIntegrated')">
-            This email is already integrated
-          </mat-error>
-        </mat-form-field> -->
+       
         <mat-form-field floatLabel="auto" class="form-field" appearance="outline">
           <input matInput 
                  type="email" 
@@ -48,16 +33,14 @@
                  formControlName="email"
                  (input)="onEmailInput()"
                  aria-label="Email">
-          <mat-error class="error-spacing" *ngIf="emailForm.get('email')?.errors?.['required']">
+          <mat-error style="margin-top: 8px;" class="error-spacing" *ngIf="emailForm.get('email')?.errors?.['required']">
             Email is required
           </mat-error>
-          <mat-error class="error-spacing" *ngIf="emailForm.get('email')?.errors?.['email']">
+          <mat-error style="margin-top: 8px;"  class="error-spacing" *ngIf="emailForm.get('email')?.errors?.['email']">
             Please enter a valid email
           </mat-error>
-          <!-- <mat-error class="error-spacing" *ngIf="emailForm.get('email')?.errors?.['alreadyIntegrated']">
-            This email is already integrated
-          </mat-error> -->
-          <mat-error class="error-spacing" *ngIf="emailForm.get('email')?.errors?.['invalidDomain']">
+
+          <mat-error style="margin-top: 8px;" class="error-spacing" *ngIf="emailForm.get('email')?.errors?.['invalidDomain']">
             Please use a business email address.
           </mat-error>
         </mat-form-field>
@@ -79,3 +62,5 @@
       </form>
     </div>
 </div>
+
+

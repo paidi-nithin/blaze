@@ -1,7 +1,7 @@
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { LayoutService } from 'src/app/service/layout.service';
 import { Store } from '@ngrx/store';
-import { addToArchives, addToFavorites, addToTrash, deleteCampaign, loadData } from 'src/app/store/actions/data.actions';
+import { addNewCampaign, addToArchives, addToFavorites, addToTrash, deleteCampaign, loadData, removeFromFavorites } from 'src/app/store/actions/data.actions';
 import { selectWorkCampaigns, selectMyCampaigns, selectFavoriteCampaigns, 
          selectSharedByMeCampaigns, selectSharedWithMeCampaigns, 
          selectLoading,
@@ -17,6 +17,7 @@ import { CampaignService } from 'src/app/service/campaign-service';
 import { MatMenu } from '@angular/material/menu';
 import { NotificationEnum } from 'src/app/model/enum/notification-enum';
 import { ToastNotificationService } from 'src/app/service/toast-notification.service';
+import { SearchCampaignDailogComponent } from 'src/app/pages/pop-ups/search-campaign-dailog/search-campaign-dailog.component';
 
 
 @Component({
@@ -26,7 +27,7 @@ import { ToastNotificationService } from 'src/app/service/toast-notification.ser
 })
 export class SideBarComponent implements OnInit, OnDestroy {
 
-  width = 240;
+  width = 255;
   private subscriptions: Subscription[] = [];
   loading = true;
   currentRoute: string = '';
@@ -35,13 +36,15 @@ export class SideBarComponent implements OnInit, OnDestroy {
   favloader:any=false
   deleteloader:any = false;
   archiveloader:any = false;
+  addtowbloader:any = false;
+  removebaseloader:any = false;
   
   treeData : any[] = [
     {
       name: 'Work Campaign Base',
       childrens : [],
       id: 'work-campaign-base-guide-tip',
-      expanded: true,
+      expanded: false,
       path: 'work-campaign-base'
     },
     {
@@ -354,19 +357,56 @@ trash(campaignDetails: any,menu:MatMenu,event: any,source: any) {
   })
 }
 
+openDeleteAlert(campaignDetails: any, menu: MatMenu, event: any, source: any){
+  event.stopPropagation();
+  const dialogRef = this.dialog.open(DeleteAlertComponent, {
+      backdropClass: 'backdrop-background',
+      data: {
+        // campaignId: this.campaignId
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result =>{
+      if(result){
+        this.deleteloader = true;
+        this.removeIntegration(campaignDetails, menu, event, source);
+        
+        
+      }
+    })
+
+
+}
+
+removeIntegration(campaignDetails: any, menu: MatMenu, event: any, source: any) {
+  this.campaignService
+    .removeEmailIntegration(campaignDetails.id)
+    .subscribe((resp) => {
+      if (resp.code === 200 || resp.code === 402 || resp.code === 409) {
+        // this.setVerifyStatus(false);
+        this.deleteCampaign(campaignDetails, menu, event, source);
+      }
+    });
+}
+
 
 
 
 deleteCampaign(campaignDetails: any, menu: MatMenu, event: any, source: any) {
-  this.deleteloader = true;
-  event.stopPropagation();
+ 
+  
   this.campaignService.deleteCampaign(campaignDetails.id).subscribe((res: any) => {
     this.deleteloader = false;
     if(res.responseCodeJson.code == 200) {
       menu.closed.emit();
-      this.commonService.updateCampaignData(campaignDetails.id)
+      this.commonService.updateCampaignData(campaignDetails.id);
+
       // Pass the source parameter to the action
       this.store.dispatch(deleteCampaign({ source, campaignDetails }));
+      if(this.commonService.currentCampaignId === campaignDetails.id) {
+        this.router.navigate([`#/${source}`]);
+      }
+
       this.toastNotification.addNotification(
         "Campaign Deleted",
         "",
@@ -376,4 +416,76 @@ deleteCampaign(campaignDetails: any, menu: MatMenu, event: any, source: any) {
   });
 }
 
+removeFromFavorites(campaignDetails: any, menu: MatMenu, event: any) {
+  this.favloader=true;
+  event.stopPropagation();
+  this.campaignService.removeFromFav(campaignDetails.id).subscribe((res: any) => {
+    this.favloader=false;
+    if(res.responseCodeJson.code ==200){
+      menu.closed.emit();
+      this.store.dispatch(removeFromFavorites({ campaignDetails }));
+      this.toastNotification.addNotification(
+        "Removed from Favorites",
+        "",
+        NotificationEnum.SUCCESS
+      );
+    }
+  })
+
+}
+
+addtowb(campaignDetails: any, menu: MatMenu, event: any) {
+  this.addtowbloader=true;
+  event.stopPropagation();
+  this.campaignService.addToWorkBase(campaignDetails.id).subscribe((res: any) => {
+    this.addtowbloader=false;
+    if(res.responseCodeJson.code ==200){
+      this.store.dispatch(deleteCampaign({ source:'my-campaign-base', campaignDetails }));
+      this.store.dispatch(addNewCampaign({ source:'workCampaignbasedata', campaignDetails:  { ...campaignDetails,id:campaignDetails.campaignId }}));
+      this.commonService.callCampaignData(true)
+      menu.closed.emit();
+      this.toastNotification.addNotification(
+        "Added to workbase",
+        "",
+        NotificationEnum.SUCCESS
+      );
+    }
+  })
+}
+
+removefrombase(campaignDetails: any, menu: MatMenu, event: any,source:string) {
+  this.removebaseloader=true;
+  event.stopPropagation();
+  this.campaignService.removeFromWorkBase(campaignDetails.id).subscribe((res: any) => {
+    this.removebaseloader=false;
+    if(res.responseCodeJson.code ==200){
+      this.store.dispatch(deleteCampaign({ source, campaignDetails }));
+      this.commonService.updateCampaignData(campaignDetails.id);
+      menu.closed.emit();
+      this.toastNotification.addNotification(
+        "Removed from workbase",
+        "",
+        NotificationEnum.SUCCESS
+      );
+    }
+  })
+}
+
+opensearchdialog(){
+  this.dialog.open(SearchCampaignDailogComponent, {
+    backdropClass: 'backdrop-background',
+    
+  });
+}
+
+
+
+// @HostListener('window:keydown', ['$event'])
+// handleKeyboardEvent(event: KeyboardEvent) {
+//   // Check if Ctrl+K is pressed
+//   if (event.ctrlKey && event.key === 'k') {
+//     event.preventDefault(); // Prevent default browser behavior
+//     this.opensearchdialog();
+//   }
+// }
 }

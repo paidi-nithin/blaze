@@ -1,0 +1,252 @@
+
+
+.alert-container {
+    width: auto;
+    min-width: 514px;
+    height: 100%;
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 40px 32px;
+    row-gap: 37px;
+    display: flex;
+    flex-direction: column;
+    .header_Customize_Days {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    //   margin-bottom: 40px;
+    svg{
+        margin-top: 130px;
+        margin-left: 16px;
+    
+    }
+      .icon_And_Header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .icon_Inside_Header {
+          width: 50px;
+          height: 50px;
+          background: var(--alore-light-blue);
+          border-radius: 10px;
+          display: flex;
+          justify-content: center;
+          align-items: center;
+          margin-right: 10px;
+        }
+        .Text_Inside_Header p {
+          font-family: "Inter";
+          font-style: normal;
+          font-weight: 600;
+          font-size: 24px;
+          line-height: 132%;
+          color: #181818;
+          margin: 0px !important;
+          // margin-bottom: 20px;
+        }
+        .Text_Inside_Header span {
+          font-family: "Inter";
+          font-style: normal;
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 116%;
+          color: rgba(24, 24, 24, 0.8);
+          margin-top: 4px;
+        }
+      }
+    }
+.alertHeader{
+    color: #181818;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 132%;
+    color: #181818;
+    font-family: "Inter";
+}
+.alternateText{
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 165%;
+    color: #181818cc;
+    text-align: start;
+    font-family: "Inter";
+
+    ::ng-deep{
+      .mat-mdc-form-field-subscript-wrapper{
+        display: none;
+      }
+    }
+}
+.actionButtons{
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    gap: 24px;
+    align-items: center;
+    .primary_Normal_Button_Blue{
+        width: 100px;
+        background-color: var(--alore-main-blue);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .secondary_Normal_Button_Blue {
+      width: 100px;
+      height: 43px;
+      border: 2px solid var(--alore-main-blue);
+      color: var(--alore-main-blue);
+    }
+    .secondary_Normal_Button_Blue:active {
+        background: var(--alore-main-blue) !important;
+        color: #ffffff !important;
+        
+    }
+
+    .saveTemp {
+      width: 230px;
+    }
+}
+}
+.hidebtn{
+display: none;
+}
+
+.localSpinner{
+  width: 25px;
+  height: 25px;
+  
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  h3 {
+      font-family: 'Inter';
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 15.68px;
+      color: var(--alore-para);
+
+      .required-star {
+          color: #FA336F;
+      }
+  }
+}
+.width_ex_sm{
+  width: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.alore_blue_Close_Button{
+  align-self: baseline;
+}
+.search-campaing-data{
+    display: flex;
+    ::ng-deep{
+        .mat-mdc-form-field-infix{
+            display: flex !important;
+        }
+    }
+}
+.filter-container{
+    display: flex;
+    flex-direction: row;
+    gap: 50px;
+    
+}
+.campaign-list-container{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    // justify-content: center;
+    // align-items: center;
+    height:30vh;
+    overflow-y: scroll;
+}
+.body-section{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.search-hint{
+    color: #FA336F;
+    font-family: 'Inter';
+    font-size: 14px;
+    font-weight: 400;
+    
+}
+.empty-msg{
+    font-family: "Inter";
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20.8px;
+    letter-spacing: 0.03em;
+    text-align: left;
+    text-underline-position: from-font;
+    -webkit-text-decoration-skip-ink: none;
+    text-decoration-skip-ink: none;
+    color: #FA336F;
+
+    display: flex;
+    justify-content: center;
+    flex-direction: column  ;
+    align-items: center;
+}
+.count-section{
+    color: #181818b2;
+    margin-top: 20px;
+    font-size: 18px;
+    font-family: 'Inter';
+}
+.campaign-details{
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  padding: 10px 0px;;
+  border-top: 1px solid rgba(24, 24, 24, .2);
+  cursor: pointer;
+  align-items: center;
+
+.campaign-name {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 135%;
+    color: #181818;
+}
+}
+.campaign-data{
+  
+  span{
+    color: #18181880;
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 135%;
+  }
+}
+.skeleton-box{
+  height: 4em;
+  width: 100%;
+  border-radius: 5px;
+}
+
+.campaign-details:hover{
+  background: var(--alore-light-blue);
+  span{
+    color: var(--alore-main-blue) !important;
+  }
+}
+.campaign-details:active{
+  background: var(--alore-main-blue);
+  box-shadow: inset 0px 4px 4px rgba(0, 0, 0, 0.5);
+  span{
+    color: white !important;
+  }
+}

@@ -1,1 +1,6 @@
-<p>verify-code works!</p>
+<div class="message-generate-campaign">
+    <strong style="font-size: 20px;">{{message}}</strong>
+    <p *ngIf="message === 'generating email...'">
+        Don't close this page
+    </p>
+</div>

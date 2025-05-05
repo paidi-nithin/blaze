@@ -1,6 +1,7 @@
 import { Component, Inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { CampaignService } from 'src/app/service/campaign-service';
 import { ToastNotificationService } from 'src/app/service/toast-notification.service';
@@ -50,6 +51,7 @@ export class CreateCampaignComponent implements OnInit {
     private toastNotification: ToastNotificationService,
     private campaignService: CampaignService,
     private store:Store,
+    private router: Router,
   ) { }
 
   ngOnInit(): void {
@@ -86,13 +88,15 @@ export class CreateCampaignComponent implements OnInit {
 
     // Set random color
     this.color = this.colorSelections[Math.floor(Math.random() * this.colorSelections.length)];
-
+    const currentPath = this.router.url;
+    const defaultType = currentPath.includes('my-campaign-base') ? 
+      'My Campaign Base' : 'Work Campaign Base';
     this.campaignForm = this.fb.group({
       campaign_name: [
         null,
         [Validators.required, Validators.pattern('^[a-zA-Z0-9_ -]*$')]
       ],
-      type: ['Work Campaign Base', Validators.required],
+      type: [defaultType, Validators.required],
       campaign_icon_unicode: [randomEmoji, Validators.required],
       dailyIncFactor: ['']
     });
@@ -142,6 +146,7 @@ export class CreateCampaignComponent implements OnInit {
     // Define the source based on the campaign type
     let source = this.campaignForm.value.type === 'My Campaign Base' ? 
       'myCampaignbasedata' : 'workCampaignbasedata';
+     let redirectionpath = this.campaignForm.value.type === 'My Campaign Base' ?'my-campaign-base':'work-campaign-base'
       
     if (this.campaignForm.value.type === 'My Campaign Base') {
       type = 1;
@@ -157,15 +162,12 @@ export class CreateCampaignComponent implements OnInit {
         if (resp.responseCodeJson.code === 200) {
           this.loader = false;
           // Dispatch the action with the correct source and campaign details
-          console.log({
-            ...resp.object
-
-          })
-          console.log({
-          
-          })
+         
+         
           this.store.dispatch(addNewCampaign({ source, campaignDetails:  { ...resp.object,id:resp.object.campaignId }}));
           this.dialogRef.close(resp);
+          this.router.navigate([`${redirectionpath}/campaign-details/${resp.object.campaignId}`]);
+
         } else if (resp.responseCode === 409) {
           const campaignName = this.campaignForm.get('campaign_name');
           campaignName?.setErrors({ sameValue: true });

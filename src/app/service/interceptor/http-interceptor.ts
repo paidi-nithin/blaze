@@ -47,12 +47,16 @@ export class HttpConfigInterceptor implements HttpInterceptor {
       catchError((error: HttpErrorResponse) => {
         console.log(error);
         if (error.error.status == 403 && error.error.error == 'Forbidden') {
-          
+          (window as any).fcWidget.user.clear()
           this.router.navigateByUrl('/login');
           localStorage.clear();
         } 
         else if (error.error.status == 500){
-          // this.router.navigateByUrl('500');
+          this.toastNotification.addNotification(
+            '500',
+            "Internal Server Error",
+            NotificationEnum.WARNING
+          );
         }
         else if (error.status === 0) {
           // Network error

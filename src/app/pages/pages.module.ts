@@ -58,6 +58,18 @@ import { VerifyCodeComponent } from './verify-code/verify-code.component';
 import { MatSliderModule } from '@angular/material/slider';
 import { Ng5SliderModule } from 'ng5-slider';
 import { FroalaEditorModule, FroalaViewModule } from 'angular-froala-wysiwyg';
+import { DailyReportsComponent } from './campaign-details/campaign-settings/daily-reports/daily-reports.component';
+import { WeeklyReportsComponent } from './campaign-details/campaign-settings/weekly-reports/weekly-reports.component';
+import { NgxSliderModule } from '@angular-slider/ngx-slider';
+import { ShareCampaignModalComponent } from './pop-ups/share-campaign-modal/share-campaign-modal.component';
+import { ResetModalComponent } from './pop-ups/reset-modal/reset-modal.component';
+import { MatAutocompleteModule } from '@angular/material/autocomplete';
+import { CampaignIntegrationSetUpComponent } from './pop-ups/campaign-integration-set-up/campaign-integration-set-up.component';
+import { LimitExcededComponent } from './pop-ups/limit-exceded/limit-exceded.component';
+import { WelcomeDialogComponent } from './pop-ups/welcome-dialog/welcome-dialog.component';
+import { SearchCampaignDailogComponent } from './pop-ups/search-campaign-dailog/search-campaign-dailog.component';
+import { DateTimePickerComponent } from '../shared/date-time-picker/date-time-picker.component';
+import { MatTooltipModule } from '@angular/material/tooltip';
 
 
 let materialModule = [
@@ -84,6 +96,8 @@ let materialModule = [
   MatIconModule,
   MatTableModule,
   MatSliderModule,
+  MatAutocompleteModule,
+  MatTooltipModule,
 
   
 ]
@@ -120,7 +134,16 @@ let materialModule = [
     CampaignSettingsComponent,
     ConnectMailComponent,
     VerifyCodeComponent,
-  ],  imports: [
+    DailyReportsComponent,
+    WeeklyReportsComponent,
+    ShareCampaignModalComponent,
+    ResetModalComponent,
+    CampaignIntegrationSetUpComponent,
+    LimitExcededComponent,
+    WelcomeDialogComponent,
+    SearchCampaignDailogComponent,
+  ], 
+   imports: [
     CommonModule,
     NgChartsModule,
     NgApexchartsModule,
@@ -129,9 +152,9 @@ let materialModule = [
     PickerModule,
     EmojiModule,
     InfiniteScrollModule,
-    Ng5SliderModule,
     FroalaEditorModule.forRoot(),
     FroalaViewModule.forRoot(),
+    NgxSliderModule,
 
 
     

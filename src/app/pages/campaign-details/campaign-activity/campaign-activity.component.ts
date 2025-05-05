@@ -54,7 +54,7 @@ export class CampaignActivityComponent {
             }
           }
         });
-        // this.campaignService.activityBadgeCount(this.campId);
+        this.campaignService.activityBadgeCount(this.campId);
       }
     })
   }

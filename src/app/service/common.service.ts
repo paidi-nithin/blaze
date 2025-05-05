@@ -11,9 +11,13 @@ export class CommonService implements OnInit {
 
   currentCampaignId:any = '';
   currentSource:any = '';
+  loader:any=false;
 
   private callForRemovethecampaign = new Subject<any>();
   callForRemovethecampaignObservable$ = this.callForRemovethecampaign.asObservable();
+
+  private callForgetData = new Subject<any>();
+  callForretrivingthecampaignObservable$ = this.callForgetData.asObservable();
 
   constructor( 
     private httpClient:HttpClient,
@@ -92,5 +96,9 @@ updateCampaignData(campaignId: any) {
 
 
 
+}
+
+callCampaignData(status:any) {
+  this.callForgetData.next(status);
 }
 }

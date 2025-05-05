@@ -1,0 +1,102 @@
+<section class="alert-container">
+    <div>
+        <div class="header_Customize_Days">
+            <!-- <section class="icon_And_Header">
+              <div class="icon_Inside_Header">
+                  <img src="../../../../assets/icons/setting_Icon_Popup_Modal.svg" alt="Settings Icon">
+              </div>
+              <div class="Text_Inside_Header">
+                  <p>Warmup Setting</p>
+                  <span>Integration successfully done! <ngx-emoji [size]=16 emoji="1F389" set="apple"></ngx-emoji></span>
+              </div>
+            </section> -->
+            <div></div>
+
+
+            <button class="alore_blue_Close_Button" (click)="dialogRef.close()">
+                <img src="../../../../assets/icons/alore_Blue_Close.svg" alt="Close" />
+            </button>
+        </div>
+        <div class="top-success-msg">
+            <span>Integration successfully done! <ngx-emoji [size]=16 emoji="1F389" set="apple"></ngx-emoji></span>
+            <h1>Warmup Settings </h1>
+        </div>
+    </div>
+
+
+
+    <div class="alternateText">
+        <form class="body_Div_Tag form-body" [formGroup]="settingsForm" *ngIf="!detailsLoader">
+            <!-- Daily increase in volume -->
+            <div class="form-group">
+                <h3>Daily increase in volume</h3>
+                <mat-form-field appearance="outline" class="full-width">
+                    <input matInput type="number" formControlName="dialyIncreaseInvolume"
+                        placeholder="Enter daily increase in volume" required>
+                    <mat-error *ngIf="settingsForm.get('dialyIncreaseInvolume')?.hasError('required')">
+                        Daily increase is required
+                    </mat-error>
+                    <mat-error *ngIf="settingsForm.get('dialyIncreaseInvolume')?.hasError('min')">
+                        Value must be at least 1
+                    </mat-error>
+                    <mat-error *ngIf="settingsForm.get('dialyIncreaseInvolume')?.hasError('exceedsDailyLimit')">
+                        Value exceeds your plan's daily limit of {{planDailyLimit}}
+                    </mat-error>
+                </mat-form-field>
+            </div>
+
+            <!-- Adjust warmup email volume slider -->
+            <div class="form-group">
+                <h3>Adjust warmup email volume</h3>
+
+                <ngx-slider *ngIf="!hideSlider" [(value)]="value" [(highValue)]="highValue" [options]="rangeoptions"
+                    (userChange)="onUserChange($event)" (userChangeStart)="onUserChangeStart($event)"
+                    (userChangeEnd)="onUserChangeEnd($event)">
+                </ngx-slider>
+
+                <div class="skeleton-box" *ngIf="hideSlider" style="height: 30px;"></div>
+
+
+            </div>
+
+            <!-- Email Type Dropdown -->
+            <div class="form-group">
+                <h3>Email type</h3>
+                <mat-form-field appearance="outline" class="full-width">
+                    <mat-select formControlName="typeofmail" required>
+                        <mat-option *ngIf="listOfEmailType.length === 0 && !loader" disabled>
+                            No email types available
+                        </mat-option>
+                        <mat-option *ngIf="loader" disabled>
+                            <span class="loading-text">Loading email types...</span>
+                        </mat-option>
+                        <mat-option *ngFor="let type of listOfEmailType" [value]="type.subTypeId">
+                            {{type.subType}}
+                        </mat-option>
+                    </mat-select>
+                    <mat-error *ngIf="settingsForm.get('typeofmail')?.hasError('required')">
+                        Email type is required
+                    </mat-error>
+                </mat-form-field>
+            </div>
+        </form>
+
+        <div class="skeleton-holder" *ngIf="detailsLoader">
+            <div class="skeleton-box" ></div>
+            <div class="skeleton-box"></div>
+            <div class="skeleton-box" ></div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="actionButtons">
+        <button  *ngIf="!detailsLoader" type="submit" (click)="submit()" class="popup_Primary_Extra_Small_Button width_ex_sm">
+            <div class="spinner localSpinner" *ngIf="loader"></div>
+            <span *ngIf="!loader">Save and start the campaign </span>
+        </button>
+       
+        <!-- <button class="secondary_Normal_Button_Blue cancel-button" (click)="dialogRef.close()">
+            Cancel
+        </button> -->
+    </div>
+</section>

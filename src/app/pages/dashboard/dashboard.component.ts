@@ -7,11 +7,13 @@ import { filter } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
 import { selectArchiveCampaigns, selectFavoriteCampaigns, selectLoading, selectSharedByMeCampaigns, selectSharedWithMeCampaigns, selectTrashCampaigns } from 'src/app/store/selectors/data.selectors';
 import { MatMenu } from '@angular/material/menu';
-import { addToArchives, addToFavorites, addToTrash, deleteCampaign } from 'src/app/store/actions/data.actions';
+import { addNewCampaign, addToArchives, addToFavorites, addToTrash, deleteCampaign, loadData, removeFromFavorites } from 'src/app/store/actions/data.actions';
 import { ToastNotificationService } from 'src/app/service/toast-notification.service';
 import { NotificationEnum } from 'src/app/model/enum/notification-enum';
 import { CreateCampaignComponent } from '../pop-ups/create-campaign/create-campaign.component';
 import { MatDialog } from '@angular/material/dialog';
+import { SearchCampaignDailogComponent } from '../pop-ups/search-campaign-dailog/search-campaign-dailog.component';
+import { DeleteAlertComponent } from '../pop-ups/delete-alert/delete-alert.component';
 
 @Component({
   selector: 'app-dashboard',
@@ -30,10 +32,15 @@ export class DashboardComponent implements OnInit, OnDestroy {
   hasMoreData: boolean = true;
   private routeSubscription: Subscription | undefined;
   private subscriptions: Subscription[] = [];
-  trashloader:any=false
-  favloader:any=false
-  deleteloader:any = false;
-  archiveloader:any = false;
+  trashloader: any = false
+  favloader: any = false;
+  removefavloader: any = false;
+  deleteloader: any = false;
+  archiveloader: any = false;
+  workCampaignBaseLoader: any = false;
+  restoreloader: any = false;
+  removebaseloader: any = false;
+  removearchiveloader: any = false;
 
 
   constructor(
@@ -47,30 +54,41 @@ export class DashboardComponent implements OnInit, OnDestroy {
   ) { }
 
   ngOnInit(): void {
-    // Initial load of source from current route
     this.updateSourceFromRoute();
-  
 
+
+    this.loader = true;
     // subscriber to remove the campaign from the  campaign Data if the source is work base or my campaign base
     this.subscriptions.push(
-      this.commonService.callForRemovethecampaignObservable$.subscribe((campaignId:any)=>{
+      this.commonService.callForRemovethecampaignObservable$.subscribe((campaignId: any) => {
         this.campaignData = this.campaignData.filter((campaign: any) => campaign.campaignId !== campaignId);
       })
     )
 
 
+    this.subscriptions.push(
+      this.commonService.callForretrivingthecampaignObservable$.subscribe((res: any) => {
+        this.updateSourceFromRoute();
+      })
+    )
 
-     this.subscriptions.push(
-          this.store.select(selectLoading).subscribe(isLoading => {
-            this.loader = isLoading;
-            console.log('Loading state:', isLoading);
-          })
-        );
+
+
+    this.subscriptions.push(
+      this.store.select(selectLoading).subscribe(isLoading => {
+        if(this.source != 'my-campaign-base'&& this.source != 'work-campaign-base') {
+          this.loader = isLoading;
+        }
+       
+      })
+    );
 
     // Subscribe to route changes to update source
     this.routeSubscription = this.router.events.pipe(
       filter(event => event instanceof NavigationEnd)
     ).subscribe(() => {
+
+      this.loader = true;
       this.updateSourceFromRoute();
     });
 
@@ -82,26 +100,30 @@ export class DashboardComponent implements OnInit, OnDestroy {
     if (this.routeSubscription) {
       this.routeSubscription.unsubscribe();
     }
-    
+
     // Clean up all other subscriptions
     this.subscriptions.forEach(sub => sub.unsubscribe());
   }
 
   updateSourceFromRoute(): void {
     // Get source from current route parameters
+    this.loader = true;
     this.source = this.activateroute.snapshot.params['source'];
+    console.log(`Source updated from route: ${this.source}`);
     this.commonService.currentSource = this.source;
+    this.commonService.currentCampaignId = '';
+    this.shiftProfile()
 
     console.log('Source updated:', this.source);
     this.loader = true;
     // Reset data and load based on new source
     this.resetData();
     this.updateBreadcrumbData();
-    
+
     // Clear previous subscriptions before loading new data
     this.subscriptions.forEach(sub => sub.unsubscribe());
     this.subscriptions = [];
-    
+
     this.loadDataBasedOnSource();
   }
 
@@ -123,9 +145,9 @@ export class DashboardComponent implements OnInit, OnDestroy {
       this.getSharedByMe();
     } else if (this.source === 'my-campaign-base') {
       this.getuserCampaignList();
-    } else if(this.source === 'trash'){
+    } else if (this.source === 'trash') {
       this.getTrashList();
-    } else if(this.source === 'archive'){
+    } else if (this.source === 'archive') {
       this.getArchiveList();
     }
   }
@@ -141,7 +163,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
       },
       {
         name: formattedSourceName,
-        link: '',
+        link: `#/${this.source}`,
       },
     ];
   }
@@ -198,7 +220,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
       if (res.responseCodeJson.code == 200) {
         if (res.list && res.list.length > 0) {
-          res.list.forEach((item:any) => this.campaignData.push(item));
+          res.list.forEach((item: any) => this.campaignData.push(item));
           console.log("this.campaign-data", this.campaignData);
         } else {
           // No more data to load
@@ -209,14 +231,14 @@ export class DashboardComponent implements OnInit, OnDestroy {
         this.hasMoreData = false;
       }
     });
-    
+
     // Add this subscription to our tracking array
     this.subscriptions.push(subscription);
   }
 
   getFavCampaign() {
     this.isLoadingMore = false;
-   
+
     // Use take(1) to automatically complete after first emission
     const subscription = this.store.select(selectFavoriteCampaigns).subscribe((data: any) => {
       this.loader = false;
@@ -224,7 +246,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
         this.campaignData = data;
       }
     });
-    
+
     this.subscriptions.push(subscription);
   }
 
@@ -232,11 +254,11 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.isLoadingMore = false;
     const subscription = this.store.select(selectSharedWithMeCampaigns).subscribe((data: any) => {
       this.loader = false;
-      if (data ) {
+      if (data) {
         this.campaignData = data;
       }
     });
-    
+
     this.subscriptions.push(subscription);
   }
 
@@ -248,7 +270,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
         this.campaignData = data;
       }
     });
-    
+
     this.subscriptions.push(subscription);
   }
 
@@ -257,7 +279,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     const subscription = this.campaignService.getPaginatedmyCampaignList(this.pagenumber).subscribe((res: any) => {
       this.loader = false;
       this.isLoadingMore = false;
-      
+
       if (res.responseCodeJson.code == 200) {
         if (res.list && res.list.length > 0) {
           this.campaignData = [...this.campaignData, ...res.list];
@@ -270,7 +292,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
         this.hasMoreData = false;
       }
     });
-    
+
     this.subscriptions.push(subscription);
   }
 
@@ -278,7 +300,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.isLoadingMore = false;
     const subscription = this.store.select(selectTrashCampaigns).subscribe((data: any) => {
       this.loader = false;
-      if (data ) {
+      if (data) {
         this.campaignData = data;
       }
     });
@@ -289,7 +311,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
     this.isLoadingMore = false;
     const subscription = this.store.select(selectArchiveCampaigns).subscribe((data: any) => {
       this.loader = false;
-      if (data ) {
+      if (data) {
         this.campaignData = data;
       }
     });
@@ -356,22 +378,22 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   openInNewTab(campaignDetails: any, menu: MatMenu, event: any) {
     const url = this.router.serializeUrl(
-      this.router.createUrlTree([`${ this.source}/campaign-details/${campaignDetails.campaignId}`])
+      this.router.createUrlTree([`${this.source}/campaign-details/${campaignDetails.campaignId}`])
     );
-    
+
     window.open(url, '_blank');
-    
+
     menu.closed.emit();
   }
 
 
-  addToFavorites(campaignDetails: any,menu:MatMenu,event: any) {
-    this.favloader=true;
+  addToFavorites(campaignDetails: any, menu: MatMenu, event: any) {
+    this.favloader = true;
     event.stopPropagation();
     console.log(campaignDetails.campaignId)
     this.campaignService.addToFav(campaignDetails.campaignId).subscribe((res: any) => {
-      this.favloader=false;
-      if(res.responseCodeJson.code ==200){
+      this.favloader = false;
+      if (res.responseCodeJson.code == 200) {
         menu.closed.emit();
         this.store.dispatch(addToFavorites({ campaignDetails }));
         this.toastNotification.addNotification(
@@ -379,90 +401,217 @@ export class DashboardComponent implements OnInit, OnDestroy {
           "",
           NotificationEnum.SUCCESS
         );
-  
-  
-      } else if(res.responseCodeJson.code ==409){
+
+
+      } else if (res.responseCodeJson.code == 409) {
         this.toastNotification.addNotification(
           "Campaign already in favourites",
           "",
           NotificationEnum.DANGER
         );
-  
-  
+
+
       }
-      
+
     })
-   
+
   }
 
-  archive(campaignDetails: any,menu:MatMenu,event: any) {
-    this.archiveloader=true;
+  archive(campaignDetails: any, menu: MatMenu, event: any) {
+    this.archiveloader = true;
     event.stopPropagation();
     console.log('campaignDetails', campaignDetails)
     this.campaignService.addToArchive(campaignDetails.campaignId).subscribe((res: any) => {
-        this.archiveloader=false;
-        if(res.code ==200){
-          menu.closed.emit();
-          this.store.dispatch(addToArchives({ campaignDetails }));
-          this.toastNotification.addNotification(
-            "Campaign Archived",
-            "",
-            NotificationEnum.SUCCESS
-          );
-        }
-      })
+      this.archiveloader = false;
+      if (res.code == 200) {
+        menu.closed.emit();
+        this.store.dispatch(addToArchives({ campaignDetails }));
+        this.toastNotification.addNotification(
+          "Campaign Archived",
+          "",
+          NotificationEnum.SUCCESS
+        );
+      }
+    })
 
   }
 
 
-trash(campaignDetails: any,menu:MatMenu,event: any) {
-  this.trashloader=true;
-  console.log('campaignDetails', campaignDetails)
-  event.stopPropagation();
-  this.campaignService.addToTrash(campaignDetails.campaignId).subscribe((res: any) => {
-    this.trashloader=false;
-    if(res.responseCodeJson.code ==200){
-      menu.closed.emit();
-      this.store.dispatch(addToTrash({ campaignDetails }));
-      this.store.dispatch(deleteCampaign({ source:this.source, campaignDetails }));
-      this.campaignData = this.campaignData.filter((item: any) => item.campaignId != campaignDetails.campaignId);
-      this.toastNotification.addNotification(
-        "Campaign Trashed",
-        "",
-        NotificationEnum.SUCCESS
-      );
-    }
-  })
-}
+  trash(campaignDetails: any, menu: MatMenu, event: any) {
+    this.trashloader = true;
+    console.log('campaignDetails', campaignDetails)
+    event.stopPropagation();
+    this.campaignService.addToTrash(campaignDetails.campaignId).subscribe((res: any) => {
+      this.trashloader = false;
+      if (res.responseCodeJson.code == 200) {
+        menu.closed.emit();
+        this.store.dispatch(addToTrash({ campaignDetails }));
+        this.store.dispatch(deleteCampaign({ source: this.source, campaignDetails }));
+        this.campaignData = this.campaignData.filter((item: any) => item.campaignId != campaignDetails.campaignId);
+        this.toastNotification.addNotification(
+          "Campaign Trashed",
+          "",
+          NotificationEnum.SUCCESS
+        );
+      }
+    })
+  }
 
-deleteCampaign(campaignDetails: any, menu: MatMenu, event: any) {
-  this.deleteloader = true;
-  event.stopPropagation();
-  this.campaignService.deleteCampaign(campaignDetails.campaignId).subscribe((res: any) => {
-    this.deleteloader = false;
-    if(res.responseCodeJson.code == 200) {
-      menu.closed.emit();
-      this.store.dispatch(deleteCampaign({ source:this.source, campaignDetails }));
-      this.campaignData = this.campaignData.filter((item: any) => item.campaignId != campaignDetails.campaignId);
-      this.toastNotification.addNotification(
-        "Campaign Deleted",
-        "",
-        NotificationEnum.DANGER // Note: Fixed the enum value to match your notification types
-      );
-    }
-  });
-}
 
-createCampaign(){
+  openDeleteAlert(campaignDetails: any, menu: MatMenu, event: any) {
+    event.stopPropagation();
+    const dialogRef = this.dialog.open(DeleteAlertComponent, {
+      backdropClass: 'backdrop-background',
+      data: {
+        // campaignId: this.campaignId
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.deleteloader = true;
+        this.deleteCampaign(campaignDetails, menu, event);
+
+
+      }
+    })
+
+
+  }
+
+  deleteCampaign(campaignDetails: any, menu: MatMenu, event: any) {
+    this.deleteloader = true;
+
+    this.campaignService.deleteCampaign(campaignDetails.campaignId).subscribe((res: any) => {
+      this.deleteloader = false;
+      if (res.responseCodeJson.code == 200) {
+        menu.closed.emit();
+        this.store.dispatch(deleteCampaign({ source: this.source, campaignDetails }));
+        this.campaignData = this.campaignData.filter((item: any) => item.campaignId != campaignDetails.campaignId);
+        this.toastNotification.addNotification(
+          "Campaign Deleted",
+          "",
+          NotificationEnum.DANGER // Note: Fixed the enum value to match your notification types
+        );
+      }
+    });
+  }
+
+  createCampaign() {
     this.dialog.open(CreateCampaignComponent, {
       backdropClass: 'backdrop-background',
-      
+
     })
-}
+  }
 
-openCampaign(campaignDetails: any) {
-  this.router.navigate([`${this.source}/campaign-details/${campaignDetails.campaignId}`]);
+  openCampaign(campaignDetails: any) {
+    this.router.navigate([`${this.source}/campaign-details/${campaignDetails.campaignId}`]);
 
 
-}
+  }
+
+  removeFromFavorites(campaignDetails: any, menu: MatMenu, event: any) {
+    this.favloader = true;
+    event.stopPropagation();
+    this.campaignService.removeFromFav(campaignDetails.campaignId).subscribe((res: any) => {
+      this.favloader = false;
+      if (res.responseCodeJson.code == 200) {
+        menu.closed.emit();
+        this.store.dispatch(removeFromFavorites({ campaignDetails }));
+        this.toastNotification.addNotification(
+          "Removed from Favorites",
+          "",
+          NotificationEnum.SUCCESS
+        );
+      }
+    })
+  }
+
+  addToWorkCampaignBase(campaignDetails: any, menu: MatMenu, event: any) {
+    this.workCampaignBaseLoader = true;
+    event.stopPropagation();
+    this.campaignService.addToWorkBase(campaignDetails.campaignId).subscribe((res: any) => {
+      this.workCampaignBaseLoader = false;
+      if (res.responseCodeJson.code == 200) {
+        menu.closed.emit();
+        this.store.dispatch(deleteCampaign({ source:'my-campaign-base', campaignDetails }));
+        this.store.dispatch(addNewCampaign({ source:'workCampaignbasedata', campaignDetails:  { ...campaignDetails,id:campaignDetails.campaignId }}));
+        this.toastNotification.addNotification(
+          "Added to Work Campaign Base",
+          "",
+          NotificationEnum.SUCCESS
+        );
+      }
+    })
+  }
+
+  restoreCampaign(campaignDetails: any, menu: MatMenu, event: any) {
+    this.restoreloader = true;
+    event.stopPropagation();
+    this.campaignService.removeFromTrash(campaignDetails.campaignId).subscribe((res: any) => {
+      this.restoreloader = false;
+      if (res.responseCodeJson.code == 200) {
+        menu.closed.emit();
+        this.campaignData = this.campaignData.filter((item: any) => item.campaignId != campaignDetails.campaignId);
+        this.store.dispatch(loadData());
+        this.toastNotification.addNotification(
+          "Campaign Restored",
+          "",
+          NotificationEnum.SUCCESS
+        );
+      }
+    })
+  }
+
+  removefrombase(campaignDetails: any, menu: MatMenu, event: any) {
+    this.removebaseloader = true;
+    event.stopPropagation();
+    this.campaignService.removeFromWorkBase(campaignDetails.campaignId).subscribe((res: any) => {
+      this.removebaseloader = false;
+      if (res.responseCodeJson.code == 200) {
+        menu.closed.emit();
+        this.store.dispatch(deleteCampaign({ source: this.source, campaignDetails }));
+        this.campaignData = this.campaignData.filter((item: any) => item.campaignId != campaignDetails.campaignId);
+        this.toastNotification.addNotification(
+          "Removed from Work Campaign Base",
+          "",
+          NotificationEnum.SUCCESS
+        );
+      }
+    })
+  }
+
+  removeFromArchive(campaignDetails: any, menu: MatMenu, event: any) {
+    this.removearchiveloader = true;
+    event.stopPropagation();
+    this.campaignService.removeFromArchive(campaignDetails.campaignId).subscribe((res: any) => {
+      this.removearchiveloader = false;
+      if (res.code == 200) {
+        menu.closed.emit();
+        this.campaignData = this.campaignData.filter((item: any) => item.campaignId != campaignDetails.campaignId);
+        this.toastNotification.addNotification(
+          "Campaign Removed from Archive",
+          "",
+          NotificationEnum.SUCCESS
+        );
+      }
+    })
+  }
+
+
+  // refresh the code for shifting the profile
+  shiftProfile() {
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const refreshParam = urlParams.get('refresh');
+
+    if (refreshParam === 'true') {
+
+      const currentUrl = window.location.pathname;
+      window.history.replaceState({}, document.title, currentUrl);
+
+
+      window.location.reload();
+    }
+  }
 }

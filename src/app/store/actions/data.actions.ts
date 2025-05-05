@@ -29,8 +29,18 @@ export const addToFavorites = createAction(
   props<{ campaignDetails: any }>()
 );
 
+export const removeFromFavorites = createAction(
+  '[Data] remove From Favorites',
+  props<{ campaignDetails: any }>()
+);
+
 export const addToArchives = createAction(
   '[Data] Add To Favorites',
+  props<{ campaignDetails: any }>()
+);
+
+export const removeFromArchives = createAction(
+  '[Data] remove From Favorites',
   props<{ campaignDetails: any }>()
 );
 
@@ -52,6 +62,11 @@ export const addNewCampaign = createAction(
 
 export const updateCampaign = createAction(
   '[Data] Update Campaign',
+  props<{ source: string; campaignDetails: any }>()
+);
+
+export const updateCampaignStatus = createAction(
+  '[Data] Update Campaign Status',
   props<{ source: string; campaignDetails: any }>()
 );
 

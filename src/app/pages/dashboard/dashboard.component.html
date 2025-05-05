@@ -6,14 +6,15 @@
 
 
         </div>
-        <button class="alt_Button_Blue_With_Icon_Left new-campaign-button" *ngIf="source=='my-campaign-base' || source == 'work-campaign-base'" (click)="createCampaign()">
+        <button class="alt_Button_Blue_With_Icon_Left new-campaign-button" [disabled]="loader"
+            *ngIf="source=='my-campaign-base' || source == 'work-campaign-base'" (click)="createCampaign()">
             <span class="alt_Button_Blue_With_Icon_Left_Text">
                 <mat-icon>add</mat-icon>
                 New Warming Campaign
             </span>
         </button>
 
-       
+
 
     </div>
 
@@ -26,68 +27,78 @@
 
                     <mat-menu #menu="matMenu" class="moreOption side-bar-options">
                         <!-- Open in new tab - always visible for all sources -->
-                        <button (click)="openInNewTab(campaign,menu,$event)">
+                        <button *ngIf="source != 'trash'" class="menu-button" (click)="openInNewTab(campaign,menu,$event)">
                             <img src="../../../assets/icons/open-in-new-tab.svg" />
                             <span>Open in new tab</span>
                         </button>
-                        
+
                         <!-- Only show if source is not my-fav, archive, or trash -->
-                        <button (click)="addToFavorites(campaign,menu,$event)" *ngIf="source != 'my-fav' && source != 'archive' && source != 'trash'">
+                        <button class="menu-button" (click)="addToFavorites(campaign,menu,$event)"
+                            *ngIf="source != 'my-fav' && source != 'archive' && source != 'trash'">
                             <div class="spinner" *ngIf="favloader"></div>
                             <img src="../../../assets/icons/fav-icon.svg" />
                             <span>Add to favorites</span>
                         </button>
-                        
+
                         <!-- Only show if source is my-fav -->
-                        <button  *ngIf="source == 'my-fav'">
-                            <div class="spinner" *ngIf="favloader"></div>
+                        <button class="menu-button" *ngIf="source == 'my-fav'" (click)="removeFromFavorites(campaign,menu,$event)">
+                            <div class="spinner" *ngIf="removefavloader"></div>
                             <img src="../../../assets/icons/removefrom-fav.svg" />
                             <span>Remove from favorites</span>
                         </button>
-                        <button *ngIf="source == 'my-campaign-base'" >
-                            <!-- <div class="spinner" *ngIf="archiveloader"></div> -->
+                        <button class="menu-button" *ngIf="source == 'my-campaign-base'" (click)="addToWorkCampaignBase(campaign,menu,$event)">
+                            <div class="spinner" *ngIf="workCampaignBaseLoader"></div>
                             <img src="../../../assets/mat-icons/mat-add-icon.svg" />
                             <span>Add to work campaign base</span>
                         </button>
                         <!-- Archive option - only show if not in archive or trash -->
-                        <button (click)="archive(campaign,menu,$event)" *ngIf="source != 'archive' && source != 'trash'">
+                        <button class="menu-button" (click)="archive(campaign,menu,$event)"
+                            *ngIf="source != 'archive' && source != 'trash'">
                             <div class="spinner" *ngIf="archiveloader"></div>
                             <img src="../../../assets/mat-icons/mat-archive-icon.svg" />
                             <span>Archive</span>
                         </button>
                         
+
                         <!-- Remove from archive option - only show if in archive -->
-                        <button *ngIf="source == 'archive'" >
-                            <!-- <div class="spinner" *ngIf="archiveloader"></div> -->
+                        <button class="menu-button" *ngIf="source == 'archive'" (click)="removeFromArchive(campaign,menu,$event)">
+                            <div class="spinner" *ngIf="removearchiveloader"></div>
                             <img src="../../../assets/mat-icons/mat-archive-icon.svg" />
                             <span>Remove from archive</span>
                         </button>
 
 
-                        
+
                         <!-- Restore from trash option - only show if in trash -->
-                        <button *ngIf="source == 'trash'" >
-                            <!-- <div class="spinner" *ngIf="restoreloader"></div> -->
+                        <button class="menu-button" *ngIf="source == 'trash'" (click)= "restoreCampaign(campaign,menu,$event)">
+                            <div class="spinner" *ngIf="restoreloader"></div>
                             <img src="../../../assets/icons/restore-icon.svg" />
                             <span>Restore</span>
                         </button>
-                        
+
                         <!-- Trash option - only show if not in archive or trash -->
-                        <button (click)="trash(campaign,menu,$event)" *ngIf="source != 'archive' && source != 'trash'">
+                        <button class="menu-button" (click)="trash(campaign,menu,$event)"
+                            *ngIf="source != 'archive' && source != 'trash'">
                             <div class="spinner" *ngIf="trashloader"></div>
                             <img src="../../../assets/mat-icons/mat-delete-icon.svg" />
                             <span>Trash</span>
                         </button>
-                        
+
                         <!-- Delete campaign option - only show if not in archive or trash -->
-                        <button (click)="deleteCampaign(campaign,menu,$event)" *ngIf="source != 'archive' && source != 'trash'">
+                        <button class="menu-button" (click)="openDeleteAlert(campaign,menu,$event)"
+                            *ngIf="source != 'archive' && source != 'trash'">
                             <div class="spinner" *ngIf="deleteloader"></div>
                             <img src="../../../assets/mat-icons/mat-delete-icon.svg" />
                             <span>Delete campaign</span>
                         </button>
+                        <button class="menu-button"  (click)="removefrombase(campaign,menu,$event)" *ngIf="source == 'work-campaign-base'" >
+                            <div class="spinner" *ngIf="removebaseloader"></div>
+                            <img src="../../../assets/mat-icons/mat-delete-icon.svg" />
+                            <span>Remove from work campaign base</span>
+                        </button>
                     </mat-menu>
-                    
-                    
+
+
 
 
                 </div>
@@ -150,7 +161,7 @@
 
     </div>
 
-    <div class="skeleton-set-up" *ngIf="loader">
+    <div class="skeleton-set-up" *ngIf="loader && campaignData.length == 0">
         <div class="skeleton-box">
         </div>
         <div class="skeleton-box">

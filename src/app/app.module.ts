@@ -37,6 +37,8 @@ import { MatTableModule } from '@angular/material/table';
 import { MatSliderModule } from '@angular/material/slider';
 import { Ng5SliderModule } from 'ng5-slider';
 import { FroalaEditorModule, FroalaViewModule } from 'angular-froala-wysiwyg';
+import { PrivacyPolicyComponent } from './privacy-policy/privacy-policy.component';
+import { TermsSerivceComponent } from './terms-serivce/terms-serivce.component';
 
 
 let materialModule = [
@@ -71,7 +73,9 @@ let materialModule = [
     ToastNotificationComponent,
     ToastNotificationItemComponent,
     AlertComponent,
-    InternalServerErrorComponent
+    InternalServerErrorComponent,
+    PrivacyPolicyComponent,
+    TermsSerivceComponent
     
     
   ],
