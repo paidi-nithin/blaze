@@ -6,7 +6,7 @@
             <p>User Profile</p>
             <br>
             <div>
-              <!-- <app-breadcrumb [data]="breadcrumbData"></app-breadcrumb> -->
+              <app-breadcrumb [data]="breadcrumbData"></app-breadcrumb>
             </div>
           </div>
         <button style= "width: 100px" (click)="removeProfile()"  class="delete_Button width_ex_sml"  [disabled]="disabledButton == true">
@@ -15,7 +15,7 @@
       </div>
       </div>
       <section class="tab_Status_Modal">
-        <div class="tab_Layout">
+        <div class="tab_Layout" style="margin-top: 19px;">
           <div
             class="tab_Layout_Item borderClassLeft"
             [class.tab_Layout_Item_Active]="tabLayoutActive === 0"

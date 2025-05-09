@@ -29,6 +29,10 @@ const routes: Routes = [
         path: ':source/campaign-details/:campaignid',
         component:CampaignDetailsComponent
       },
+      // {
+      //   path: 'campaign-detail/:campaignid',
+      //   component:CampaignDetailsComponent
+      // },
      
       // {
       //   path:'**',

@@ -44,8 +44,8 @@
           {{campaignStatus}}</p>
       </td>
       <td class="text-center settings-table-fifth-col">
-        <button class="primary_Normal_Button_Blue  w-120px mb-20 mt-26" (click)="onReintegrate()">
-          <span *ngIf="!integrationloader"> Re-integrate</span>
+        <button [disabled]=" campaignDetails.role== 5" class="primary_Normal_Button_Blue  w-120px mb-20 mt-26" (click)="onReintegrate()">
+          <span *ngIf="!integrationloader" > Re-integrate</span>
           <div *ngIf="integrationloader" class="spinner" style="height: 20px; width: 20px; margin-left: 37px;"></div>
         </button>
       </td>
@@ -85,12 +85,14 @@
         <table class="w-full">
           <tr class="h-80">
             <td class="text-center">
-              <form [formGroup]="WeekDaysFormControl" class="mb-20">
+              <form [formGroup]="WeekDaysFormControl" class="mb-20" >
                 <label class="toggle_Primary_Medium_Label media-mt-30 medail-label-30">
-                  <input type="checkbox" [checked]="weekdaysFlag" class="toggle_Primary_Medium_Input"
+                  <input  type="checkbox"  [checked]="weekdaysFlag" class="toggle_Primary_Medium_Input"
                     formControlName="toggle" />
                   <span class="toggle_Primary_Medium_Inner round"></span>
                 </label>
+
+                
               </form>
 
             </td>
@@ -108,7 +110,7 @@
               <div class="settings-mail-integration mt-5">
                 <img src="../../../../assets/icons/icon-daily-report.svg" alt="">
                 <p class="settings-mail-integration-copy">Daily Report</p>
-                <button [disabled]="weeklyAndDailyDataLoader" class="button-add main_Div_Basic_Plus"
+                <button [disabled]="weeklyAndDailyDataLoader || campaignDetails.role ==5" class="button-add main_Div_Basic_Plus"
                   (click)="addRecipientsDaily()">
                   <div *ngIf="weeklyAndDailyDataLoader" class="spinner"></div>
                   <!-- <div *ngIf="weeklyAndDailyDataLoader"  class="loader triangle">
@@ -150,7 +152,7 @@
         <table class="w-full">
           <tr class="h-80" *ngFor="let user of dailyReportUsers">
             <td class="text-center medail-pd-20">
-              <button class="delete_Button width_ex_sm width-120" (click)="removeUserSetting(user.reportSettingId)">
+              <button class="delete_Button width_ex_sm width-120" [disabled]="campaignDetails.role==5"  (click)="removeUserSetting(user.reportSettingId)">
                 Remove
               </button>
             </td>
@@ -166,7 +168,7 @@
               <div class="settings-mail-integration mt-5">
                 <img src="../../../../assets/icons/icon-daily-report.svg" alt="">
                 <p class="settings-mail-integration-copy">Weekly Report</p>
-                <button class="button-add main_Div_Basic_Plus" [disabled]="weeklyAndDailyDataLoader"
+                <button class="button-add main_Div_Basic_Plus" [disabled]="weeklyAndDailyDataLoader || campaignDetails.role ==5"
                   (click)="addRecipientsWeekly()">
                   <div *ngIf="weeklyAndDailyDataLoader" class="spinner"></div>
 
@@ -245,7 +247,7 @@
         <table class="w-full">
           <tr class="h-80 text-description weekly-toggle-text">
             <div class="matslider-container">
-              <mat-slider class="example-margin" [max]="100" [min]="0" [step]="1" 
+              <mat-slider [disabled] = 'campaignDetails.role ==5' class="example-margin" [max]="100" [min]="0" [step]="1" 
               [displayWith]="formatLabel.bind(this)">
               <input matSliderThumb [formControl]="openRateFormControl" 
                 (input)="onSliderChange($event,'openrate')" 
@@ -313,7 +315,7 @@
             <div class="matslider-container">
              
 
-              <mat-slider class="example-margin" [max]="100" [min]="0" [step]="1" 
+              <mat-slider [disabled] = 'campaignDetails.role ==5' class="example-margin" [max]="100" [min]="0" [step]="1" 
             [displayWith]="formatLabel.bind(this)">
             <input matSliderThumb  [formControl]="replyRateFormControl"
             (input)="onSliderChange($event,'replyrate')"
@@ -375,7 +377,7 @@
   
               <div class="matslider-container">
                 
-                <mat-slider class="example-margin" [max]="100" [min]="0" [step]="1" 
+                <mat-slider [disabled] = 'campaignDetails.role ==5'  class="example-margin" [max]="100" [min]="0" [step]="1" 
                   [displayWith]="formatLabel.bind(this)">
                   <input matSliderThumb [formControl]="spamProtectionControl" 
                   (input)="onSliderChange($event,'spamProtection')"
@@ -437,7 +439,7 @@
             <div class="matslider-container">
             
 
-              <mat-slider class="example-margin" [max]="100" [min]="0" [step]="1" 
+              <mat-slider class="example-margin" [disabled] = 'campaignDetails.role ==5' [max]="100" [min]="0" [step]="1" 
               [displayWith]="formatLabel.bind(this)">
               <input matSliderThumb [formControl]="importantRateFormControl" 
               (input)="onSliderChange($event,'markImportant')"

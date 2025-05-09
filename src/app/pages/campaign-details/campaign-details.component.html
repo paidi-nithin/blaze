@@ -1,24 +1,27 @@
 <!-- <p>campaign-details works!</p>
 <p>{{this.currentsource}}</p> -->
 
-<div class="campaign-details-container"  *ngIf="!loader">
+<div class="campaign-details-container" *ngIf="!loader">
   <div class="header">
     <div class=" header-title-container">
-      <div class="heading-holder medium_Primary_Tooltip">
+      <!-- <span class="info_icon" >
+      <img src="../../../../assets/icons/info_About_Time_Zone.svg" alt="">
+  </span> -->
+      <div class="heading-holder">
         <ng-container>
           <ngx-emoji [size]=28 emoji={{this.campaignDetails.emoji}} class="emoji-icon"></ngx-emoji>
           <ng-container>
-          <h1  class="header-title " [contentEditable]="true" (keydown.enter)="onEnterKey($event)"
-            [textContent]="this.campaignDetails.campaignName" (blur)="renameCampaignValidation($event)"></h1>
-           
+            <h1 class="header-title " [contentEditable]="true" (keydown.enter)="onEnterKey($event)"
+              [textContent]="this.campaignDetails.campaignName" (blur)="renameCampaignValidation($event)"></h1>
+
           </ng-container>
-          </ng-container>
+        </ng-container>
         <div *ngIf="integrationFound" class='state {{getCampaignStatus(this.campaignDetails.status)}}'>
           <span>{{getCampaignStatus(this.campaignDetails.status)}}</span>
           <!-- <h1>{{this.campaignDetails.status}}</h1> -->
 
         </div>
-        <span class="medium_Primary_TooltipText">{{campaignDetails.campaignName}}</span>
+
       </div>
 
       <app-breadcrumb [data]="breadcrumbData"></app-breadcrumb>
@@ -27,49 +30,59 @@
 
     </div>
     <div class="action-container">
-      <button *ngIf="(campaignDetails?.status === 0 || campaignDetails.status === 5) && integrationFound" class="circular-button blue-action small_Primary_Tooltip" (click)="updateCampaignStatus(3)">
+      <button [disabled]="campaignDetails?.role === 5"
+        *ngIf="(campaignDetails?.status === 0 || campaignDetails.status === 5) && integrationFound"
+        class="circular-button blue-action small_Primary_Tooltip" (click)="updateCampaignStatus(3)">
         <img *ngIf="!pause_playloader" src="../../../assets/mat-icons/pause-icon.svg" />
         <div *ngIf="pause_playloader" style="
         width: 34px;
         height: 15px;
     " class="spinner"></div>
-        <span class="small_Primary_TooltipText">Pause</span>
+        <span class="small_Primary_TooltipText"> {{ campaignDetails?.role === 5 ? 'Viewers cannot pause campaigns' :
+          'Pause' }}</span>
 
       </button>
-      <button class="circular-button blue-action small_Primary_Tooltip" (click)="updateCampaignStatus(0)"
-        *ngIf="campaignDetails?.status === 3 &&integrationFound">
-        <img *ngIf="!pause_playloader" src="../../../assets/mat-icons/play-icon.svg" style="margin-right: -3px;" />
+      <button [disabled]="campaignDetails?.role === 5" class="circular-button blue-action small_Primary_Tooltip"
+        (click)="updateCampaignStatus(0)" *ngIf="campaignDetails?.status === 3 &&integrationFound">
+        <img *ngIf="!pause_playloader" src="../../../assets/mat-icons/play-icon.svg" style="margin-right: -5px;" />
         <div *ngIf="pause_playloader" style="
         width: 34px;
         height: 15px;
     " class="spinner"></div>
-        <span class="small_Primary_TooltipText"> Start</span>
+        <span class="small_Primary_TooltipText"> {{ campaignDetails?.role === 5 ? 'Viewers cannot start campaigns' :
+          'Start' }}</span>
 
       </button>
-      <button class="circular-button blue-action small_Primary_Tooltip" *ngIf=" integrationFound"
-        (click)="resetdialog()">
+      <button [disabled]="campaignDetails?.role === 5 || campaignDetails?.role === 4"
+        class="circular-button blue-action small_Primary_Tooltip" *ngIf=" integrationFound" (click)="resetdialog()">
         <img *ngIf="!resetLoader" src="../../../assets/mat-icons/reset.svg" />
         <div *ngIf="resetLoader" style="
         width: 34px;
         height: 15px;
     " class="spinner"></div>
-        <span class="small_Primary_TooltipText">Reset</span>
+        <span class="small_Primary_TooltipText "> {{ campaignDetails?.role === 5 || campaignDetails?.role === 4 ?
+          'Only Admins can reset campaigns' : 'Reset' }}</span>
 
       </button>
-      <button class="circular-button blue-action small_Primary_Tooltip sht-tip" *ngIf=" integrationFound"
-        (click)="openshareModal()">
+      <button [disabled]="campaignDetails?.role === 5" class="circular-button blue-action small_Primary_Tooltip sht-tip"
+        *ngIf=" integrationFound" (click)="openshareModal()">
         <img src="../../../assets/mat-icons/sahare-icon.svg" />
 
-        <span class="small_Primary_TooltipText" style="width:215px !important;">Share with team-mates or guest</span>
+        <span class="small_Primary_TooltipText" style="width:215px !important;">{{ campaignDetails?.role === 5 ?
+          'Viewers cannot share campaigns' :
+          'Share with team-mates or guest' }}</span>
 
       </button>
-      <button class="circular-button red-action small_Alert_Tooltip" (click)="openDeleteAlert()">
+      <button [disabled]="campaignDetails?.role !== 1" class="circular-button red-action small_Alert_Tooltip"
+        (click)="openDeleteAlert()">
         <img src="../../../assets/mat-icons/mat-red-delete.svg" *ngIf="!deleteLoader" />
         <div *ngIf="deleteLoader" style="
         width: 25px;
         height: 25px;
     " class="spinner"></div>
-        <span class="small_Alert_TooltipText">Delete </span>
+        <span class="small_Alert_TooltipText">{{ campaignDetails?.role !== 1 ?
+          'Only Super Admins  can delete campaigns' :
+          'Delete' }} </span>
 
       </button>
 
@@ -99,17 +112,17 @@
       </div>
     </div>
     <div [ngSwitch]="activeTab" *ngIf="integrationFound==true">
-      <app-warmup-health-check [campaignId]="campaignId"         
+      <app-warmup-health-check [campaignId]="campaignId"
         *ngSwitchCase="'warm-up-health-check'"></app-warmup-health-check>
 
 
-      <app-domain-health-check [integrationData]="integrationData" [campaignId]="campaignId" [campaignDetails]="campaignDetails"
-        *ngSwitchCase="'domain-health-check'"></app-domain-health-check>
+      <app-domain-health-check [integrationData]="integrationData" [campaignId]="campaignId"
+        [campaignDetails]="campaignDetails" *ngSwitchCase="'domain-health-check'"></app-domain-health-check>
 
 
       <app-campaign-activity [campaignId]="campaignId" *ngSwitchCase="'activity'"></app-campaign-activity>
 
-      <app-campaign-settings [campaignId]="campaignId" (reintegrate)="executeReintergation()" 
+      <app-campaign-settings [campaignId]="campaignId" (reintegrate)="executeReintergation()"
         [campaignStatus]="getCampaignStatus(campaignDetails.status).toLowerCase()" [campaignDetails]="campaignDetails"
         [integrationData]="integrationData" *ngSwitchCase="'setting'"></app-campaign-settings>
 

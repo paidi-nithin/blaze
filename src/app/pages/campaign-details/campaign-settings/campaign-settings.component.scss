@@ -236,12 +236,21 @@
     padding: 0;
   }
   
-  .main_Div_Basic_Plus:hover {
+  .main_Div_Basic_Plus:not([disabled]):hover {
     background: #334BFA33;
     border: 1px solid #334BFA
   }
+
+  .main_Div_Basic_Plus:disabled{
+    cursor: not-allowed;
+    background: rgba(56, 54, 54, 0.1);
+    .icon-add{
+      color: #181818 !important;
+      opacity: 0.5;
+    }
+  }
   
-  .main_Div_Basic_Plus:active {
+  .main_Div_Basic_Plus:not([disabled]):active {
     box-shadow: 0px 4px 4px 0px #00000080 inset;
     background-color: #334bfa;
   
@@ -445,6 +454,8 @@
       height: 25px;
     }
   }
+
+  
   
   
   @media only screen and (max-width:1366px) {

@@ -43,8 +43,7 @@ export class HttpConfigInterceptor implements HttpInterceptor {
     return next.handle(authReq).pipe(
       map((event: HttpEvent<any>) => {
         return event;
-      }),
-      catchError((error: HttpErrorResponse) => {
+      }),      catchError((error: HttpErrorResponse) => {
         console.log(error);
         if (error.error.status == 403 && error.error.error == 'Forbidden') {
           (window as any).fcWidget.user.clear()

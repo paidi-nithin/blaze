@@ -9,6 +9,7 @@
         display: flex;
         flex-direction: row;
         justify-content: space-between;
+        flex-wrap: wrap;
 
         .alt_Button_Blue_With_Icon_Left {
             width: 260px !important;
@@ -42,7 +43,7 @@
     column-gap: 44px;
     max-height: calc(-299px + 100vh);
     @media screen and (min-width: 1900px) {
-        max-height: calc(-229px + 100vh);
+        max-height: calc(-243px + 100vh);
 
 
         
@@ -243,6 +244,15 @@
         top: -24px;
     }
 }
+
+.mat-icon-vert:active{
+    mat-icon{
+    color: white !important;
+    }
+}
+
+
+
 .emoji-icon{
     margin-top: -37px;
 }
@@ -367,8 +377,9 @@
 
   }
   .alt_Button_Blue_With_Icon_Left_Text:disabled{
-    mat-icon{
-        color: rgba(24, 24, 24, 0.7) !important;
+    .mat-icon{
+        fill: rgba(24, 24, 24, 0.7) !important;
+        color: #181818 !important;
     }
 
   }

@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, OnInit, OnDestroy, ViewChild } from '@angular/core';
 import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
 import { CommonService } from 'src/app/service/common.service';
 import { Subscription, filter } from 'rxjs';
@@ -14,6 +14,9 @@ import { CampaignIntegrationSetUpComponent } from '../pop-ups/campaign-integrati
 import { LimitExcededComponent } from '../pop-ups/limit-exceded/limit-exceded.component';
 import { WelcomeDialogComponent } from '../pop-ups/welcome-dialog/welcome-dialog.component';
 import { ResetModalComponent } from '../pop-ups/reset-modal/reset-modal.component';
+import { CampaignActivityComponent } from './campaign-activity/campaign-activity.component';
+import { CollectDetailsComponent } from '../pop-ups/collect-details/collect-details.component';
+import { SelectConnectOptionComponent } from '../pop-ups/select-connect-option/select-connect-option.component';
 
 @Component({
   selector: 'app-campaign-details',
@@ -22,6 +25,8 @@ import { ResetModalComponent } from '../pop-ups/reset-modal/reset-modal.componen
 })
 export class CampaignDetailsComponent implements OnInit, OnDestroy {
   storageEventListener: ((event: StorageEvent) => void) | any = null;
+  @ViewChild(CampaignActivityComponent) activityComponent!: CampaignActivityComponent;
+
   isDialogOpen:any =false;
   sharedCampaignsData:any=[]
   campaignId: any;
@@ -81,6 +86,7 @@ export class CampaignDetailsComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     
+   
 
     
 
@@ -123,12 +129,11 @@ export class CampaignDetailsComponent implements OnInit, OnDestroy {
     // Get the campaign ID from the current route
     this.loader = true;
     this.campaignId = this.activatedRoute.snapshot.params['campaignid'];
-    this.currentsource = this.activatedRoute.snapshot.params['source'] || '';
+    this.currentsource = this.activatedRoute.snapshot.params['source'] || 'work-campaign-base';
     // Update the campaign ID in the common service
     
     this.commonService.currentCampaignId = this.campaignId;
     this.commonService.currentSource = this.currentsource;
-    console.log('Campaign ID updated:', this.currentsource)
     this.extractCampaignDetails()
   }
 
@@ -139,6 +144,8 @@ export class CampaignDetailsComponent implements OnInit, OnDestroy {
 
       if (res.responseCodeJson.code == 200) {
         this.campaignDetails = res.object;
+
+        
         this.updateBreadcrumbData()
         this.getIntegrationData()
       }
@@ -154,7 +161,7 @@ export class CampaignDetailsComponent implements OnInit, OnDestroy {
       },
       {
         name: formattedSourceName,
-        link: `#/${this.currentsource}`,
+        link: `#/${this.currentsource || 'work-campaign-base'}`,
       },
       {
         name: this.campaignDetails.campaignName,
@@ -162,7 +169,6 @@ export class CampaignDetailsComponent implements OnInit, OnDestroy {
       },
     ];
 
-    console.log('Breadcrumb Data:', this.breadcrumbData);
   }
 
   getCampaignStatus(status: number) {
@@ -286,11 +292,38 @@ getSharedCampaignsData(){
     })
   }
   openIntegrationModal(){
-      const screenHeight = window.innerHeight;
-      const connectEmailUrl = this.router.serializeUrl(
-        this.router.createUrlTree(['/connect-email'])
-      );
-      window.open(connectEmailUrl, '_blank', `toolbar=no,menubar=no,location=no,height=${screenHeight+10},width=533,scrollbars=yes,status=yes`);
+      // const screenHeight = window.innerHeight;
+      // const connectEmailUrl = this.router.serializeUrl(
+      //   this.router.createUrlTree(['/verify-code'])
+      // );
+      // window.open(connectEmailUrl, '_blank', `toolbar=no,menubar=no,location=no,height=${screenHeight+10},width=533,scrollbars=yes,status=yes`);
+  
+      this.openIntergationsetup()
+
+     
+  }
+
+
+
+  openIntergationsetup(){
+   const dailogref =  this.dialog.open(CollectDetailsComponent, {
+      backdropClass: 'backdrop-background',
+      data: {
+        campaignId: this.campaignId
+        
+      }
+    });
+
+    dailogref.afterClosed().subscribe(result => {
+      if (result) {
+         const screenHeight = window.innerHeight;
+         setTimeout(() => {
+          window.open(result, '_blank', `toolbar=no,menubar=no,location=no,height=${screenHeight+10},width=533,scrollbars=yes,status=yes`);
+        });
+      }
+    });
+
+
 
   }
 
@@ -330,7 +363,6 @@ getSharedCampaignsData(){
         ...this.campaignDetails
     }
 
-    console.log(this.campaignDetails)
 
     this.campaignService.updateCampaignStatus(payload).subscribe((res: any) => {
       this.pause_playloader = false;
@@ -366,6 +398,9 @@ getSharedCampaignsData(){
     }
     })
     this.campaignService.activityBadgeCount(this.campaignId);
+    if (this.activeTab === 'activity' && this.activityComponent) {
+      this.activityComponent.refreshActivityData();
+    }
   }
 
   openDeleteAlert(){

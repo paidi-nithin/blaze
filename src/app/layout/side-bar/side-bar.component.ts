@@ -1,7 +1,7 @@
 import { Component, HostListener, OnDestroy, OnInit } from '@angular/core';
 import { LayoutService } from 'src/app/service/layout.service';
 import { Store } from '@ngrx/store';
-import { addNewCampaign, addToArchives, addToFavorites, addToTrash, deleteCampaign, loadData, removeFromFavorites } from 'src/app/store/actions/data.actions';
+import { addNewCampaign, addToArchives, addToFavorites, addToTrash, deleteCampaign, loadData, removeFromFavorites, updateCampaign } from 'src/app/store/actions/data.actions';
 import { selectWorkCampaigns, selectMyCampaigns, selectFavoriteCampaigns, 
          selectSharedByMeCampaigns, selectSharedWithMeCampaigns, 
          selectLoading,
@@ -11,13 +11,13 @@ import { Router, ActivatedRoute, ActivatedRouteSnapshot } from '@angular/router'
 import { CommonService } from 'src/app/service/common.service';
 import { MatDialog } from '@angular/material/dialog';
 import { DeleteAlertComponent } from 'src/app/pages/pop-ups/delete-alert/delete-alert.component';
-import { RenameCampaignComponent } from 'src/app/pages/pop-ups/rename-campaign/rename-campaign.component';
 import { CreateCampaignComponent } from 'src/app/pages/pop-ups/create-campaign/create-campaign.component';
 import { CampaignService } from 'src/app/service/campaign-service';
 import { MatMenu } from '@angular/material/menu';
 import { NotificationEnum } from 'src/app/model/enum/notification-enum';
 import { ToastNotificationService } from 'src/app/service/toast-notification.service';
 import { SearchCampaignDailogComponent } from 'src/app/pages/pop-ups/search-campaign-dailog/search-campaign-dailog.component';
+import { UpdateCampaignComponent } from 'src/app/pages/pop-ups/update-campaign/update-campaign.component';
 
 
 @Component({
@@ -99,9 +99,7 @@ export class SideBarComponent implements OnInit, OnDestroy {
 
     this.subscriptions.push(
       this.store.select(selectDataState).subscribe((state: any) => {
-        console.log('Current state:', state);
         if(state){
-          console.log('Current state:', state.workCampaignbasedata);
           this.treeData[0].childrens = state.workCampaignbasedata.map((campaign: any) => ({
             name: campaign.campaignName,
             id: campaign.campaignId,
@@ -137,14 +135,12 @@ export class SideBarComponent implements OnInit, OnDestroy {
     this.subscriptions.push(
       this.store.select(selectLoading).subscribe(isLoading => {
         this.loading = isLoading;
-        console.log('Loading state:', isLoading);
       })
     );
     
     // Subscribe to the Work Campaign Base data
     this.subscriptions.push(
       this.store.select(selectWorkCampaigns).subscribe((data:any) => {
-        console.log('Work Campaign Base data:', data);
 
         if (data) {
           this.treeData[0].childrens = data.map((campaign: any) => ({
@@ -224,7 +220,6 @@ export class SideBarComponent implements OnInit, OnDestroy {
     );
 
 
-    console.log("treeData",this.treeData)
 
   } 
   ngOnDestroy(): void {
@@ -322,7 +317,6 @@ addToFavorites(campaignDetails: any,menu:MatMenu,event: any) {
 archive(campaignDetails: any,menu:MatMenu,event: any) {
   this.archiveloader=true;
   event.stopPropagation();
-  console.log('campaignDetails', campaignDetails)
   this.campaignService.addToArchive(campaignDetails.id).subscribe((res: any) => {
     this.archiveloader=false;
     if(res.code ==200){
@@ -340,14 +334,13 @@ archive(campaignDetails: any,menu:MatMenu,event: any) {
 trash(campaignDetails: any,menu:MatMenu,event: any,source: any) {
   this.trashloader=true;
   event.stopPropagation();
-  console.log('campaignDetails', campaignDetails)
   this.campaignService.addToTrash(campaignDetails.id).subscribe((res: any) => {
     this.trashloader=false;
     if(res.responseCodeJson.code ==200){
       menu.closed.emit();
       this.store.dispatch(addToTrash({ campaignDetails }));
       this.store.dispatch(deleteCampaign({ source, campaignDetails }));
-      this.commonService.updateCampaignData(campaignDetails.id)
+      this.commonService.removeCampaign(campaignDetails.id)
       this.toastNotification.addNotification(
         "Campaign Trashed",
         "",
@@ -393,13 +386,12 @@ removeIntegration(campaignDetails: any, menu: MatMenu, event: any, source: any) 
 
 
 deleteCampaign(campaignDetails: any, menu: MatMenu, event: any, source: any) {
- 
-  
+
   this.campaignService.deleteCampaign(campaignDetails.id).subscribe((res: any) => {
     this.deleteloader = false;
     if(res.responseCodeJson.code == 200) {
       menu.closed.emit();
-      this.commonService.updateCampaignData(campaignDetails.id);
+      this.commonService.removeCampaign(campaignDetails.id);
 
       // Pass the source parameter to the action
       this.store.dispatch(deleteCampaign({ source, campaignDetails }));
@@ -414,6 +406,7 @@ deleteCampaign(campaignDetails: any, menu: MatMenu, event: any, source: any) {
       );
     }
   });
+
 }
 
 removeFromFavorites(campaignDetails: any, menu: MatMenu, event: any) {
@@ -460,7 +453,7 @@ removefrombase(campaignDetails: any, menu: MatMenu, event: any,source:string) {
     this.removebaseloader=false;
     if(res.responseCodeJson.code ==200){
       this.store.dispatch(deleteCampaign({ source, campaignDetails }));
-      this.commonService.updateCampaignData(campaignDetails.id);
+      this.commonService.removeCampaign(campaignDetails.id);
       menu.closed.emit();
       this.toastNotification.addNotification(
         "Removed from workbase",
@@ -470,6 +463,41 @@ removefrombase(campaignDetails: any, menu: MatMenu, event: any,source:string) {
     }
   })
 }
+
+ UpdateCampaign(campaignDetails: any, menu: MatMenu, event: any,source:string) {
+   
+   const dialogref =  this.dialog.open(UpdateCampaignComponent, {
+      backdropClass: 'backdrop-background',
+      data: {
+        campaignDetails: campaignDetails
+      }
+    })
+
+    dialogref.afterClosed().subscribe((result:any) => {
+      if (result) {
+
+        let updatedItem = {}
+       updatedItem = {
+          ...campaignDetails,
+          ...result
+        }
+        if(source === 'my-campaign-base'|| source =='work-campaign-base'){
+          this.commonService.UpdateCampaign(updatedItem)
+      
+        }
+
+        this.store.dispatch(updateCampaign({
+                  source: source,
+                  campaignDetails: updatedItem
+                }));
+
+
+
+        
+      }
+    });
+    
+  }
 
 opensearchdialog(){
   this.dialog.open(SearchCampaignDailogComponent, {

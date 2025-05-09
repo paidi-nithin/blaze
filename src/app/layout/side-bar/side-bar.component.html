@@ -11,11 +11,11 @@
         </button>
 
         
-        
+        <!-- (click)="opensearchdialog()"  -->
     </div>
-    <mat-form-field class="search-input search-campaign" appearance="outline">
-        <input (click)="opensearchdialog()" matInput readonly="true" placeholder="Search campaign "/>
-        <img src ="../../../assets/icons/search_icon.svg"/>
+    <mat-form-field class="search-input search-campaign" appearance="outline" >
+        <input matInput readonly="true" placeholder="Search campaign" (click)="opensearchdialog()"/>
+        <img src ="../../../assets/icons/dark-search-icon.svg"/>
 
     </mat-form-field>
 </div>
@@ -56,6 +56,10 @@
 
                             <mat-icon style="height: 21px;" [matMenuTriggerFor]="menu"  class="three-dots" (click)="$event.stopPropagation()">more_vert</mat-icon>
                             <mat-menu #menu="matMenu" class="moreOption side-bar-options">
+                                <button class="menu-button" (click)="UpdateCampaign(sub,menu,$event,each.path)" >
+                                    <img src="../../../assets//mat-icons/mat-edit-icon.svg" />
+                                    <span>Update campaign</span>
+                                </button>
                                 <button class="menu-button"   (click)="openInNewTab(sub,menu,$event,each.path)">
 
                                     <img src="../../../assets/icons/open-in-new-tab.svg" />

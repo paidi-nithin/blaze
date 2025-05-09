@@ -20,6 +20,7 @@ export class VerifyCodeComponent implements OnInit{
   ngOnInit(): void {
 
     if (window.opener) {
+      
       const parentUrl = window.opener.location.href;
       const parts = parentUrl.split('/');
       const campaignId = parts[parts.length - 1];  // Get the last part of the URL

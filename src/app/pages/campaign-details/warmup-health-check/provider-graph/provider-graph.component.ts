@@ -224,6 +224,8 @@ export class ProviderGraphComponent implements OnInit {
     this.calculatingDiffDay('getCampaignReportInRange', this.startDate, this.endDate);
     this.calculatingDiffDay('getCampaignReplyReportInRange', this.startDate, this.endDate);
 
+    
+
 
   }
 
@@ -253,17 +255,7 @@ export class ProviderGraphComponent implements OnInit {
       case 0:
         this.getGraphData('getSentReportGmail', startDate, endDate);
         this.getGraphData('getReplyReportGmail', startDate, endDate);
-        // this.layoutService.emailIntegrationStatus
-        //   .pipe(first())
-        //   .subscribe((data: any) => {
-        //     if (data) {
-        //       this.layoutService.landingPageLoader.next(
-        //         this.treeService.activeCampaign.campaignId
-        //       );
-        //       this.getGraphData('getSentReportGmail', startDate, endDate);
-        //       this.getGraphData('getReplyReportGmail', startDate, endDate);
-        //     }
-        //   });
+        
 
         break;
 
@@ -496,30 +488,43 @@ export class ProviderGraphComponent implements OnInit {
     const startDate = new Date(event.start);
     this.filterData = new DateRange(startDate, endDate);
 
-    // calculating diff day
-    this.calculatingDiffDay(type, startDate, endDate);
+    
     this.findMaxima(startDate, endDate)
 
     switch (this.providerIndex) {
       case 0:
-        if (type !== 'getCampaignReportInRange')
-          type = 'getSentReportGmail'
-        else
+        if (type !== 'getCampaignReportInRange'){
+           type = 'getSentReportGmail'
+        }
+        else{
           type = 'getReplyReportGmail'
+
+        }
+          
         break;
 
       case 1:
-        if (type !== 'getCampaignReportInRange')
+        if (type !== 'getCampaignReportInRange'){
           type = 'getSentReportOutlook'
-        else
+        }
+          
+        else{
+
+       
           type = 'getReplyReportOutlook'
+        }
         break;
 
       case 2:
-        if (type !== 'getCampaignReportInRange')
-          type = 'getSentReportOther'
-        else
+        if (type !== 'getCampaignReportInRange'){
+           type = 'getSentReportOther'
+
+        }
+         
+        else{
           type = 'getReplyReportOther'
+        }
+          
 
         break;
 
@@ -537,19 +542,19 @@ export class ProviderGraphComponent implements OnInit {
 
 
   calculatingDiffDay(type: string, startDate: Date, endDate: Date) {
-    var diff = Math.floor(endDate.getTime() - startDate.getTime());
-    var day = 1000 * 60 * 60 * 24;
-
-    if (type === 'getCampaignReportInRange' || type == 'getSentReportOutlook' || type == 'getSentReportOther' || type == 'getSentReportGmail') {
-      this.diffDay2 = Math.floor(diff / day);
-      this.diffMonth2 = Math.floor(this.diffDay / 31);
-    }
-
-    if (type == 'getCampaignReplyReportInRange' || type == 'getReplyReportGmail' || type == 'getReplyReportOutlook' || type == 'getReplyReportOther') {
-      this.diffDay = Math.floor(diff / day);
-      this.diffMonth = Math.floor(this.diffDay / 31);
-    }
+  var diff = Math.floor(endDate.getTime() - startDate.getTime());
+  var day = 1000 * 60 * 60 * 24;
+  if (type === 'getCampaignReportInRange' || type == 'getSentReportOutlook' || type == 'getSentReportOther' || type == 'getSentReportGmail') {
+    this.diffDay2 = Math.floor(diff / day);
+    this.diffMonth2 = Math.floor(this.diffDay2 / 31); // Fixed: using diffDay2 instead of diffDay
   }
+
+  if (type == 'getCampaignReplyReportInRange' || type == 'getReplyReportGmail' || type == 'getReplyReportOutlook' || type == 'getReplyReportOther') {
+    this.diffDay = Math.floor(diff / day);
+    this.diffMonth = Math.floor(this.diffDay / 31);
+  }
+}
+
 
   checkTwoDigitNumber(num: number) {
     if (num <= 9) {

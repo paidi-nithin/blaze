@@ -41,7 +41,7 @@ export class ProfileComponent {
     this.breadcrumbData = [
       {
         name: 'Home',
-        link: '/',
+        link: '#/work-campaign-base',
       },
       {
         name: 'Profile',

@@ -30,7 +30,6 @@ export class WeeklyReportsComponent implements OnInit {
   
     ngOnInit(): void {
       // Extract existing emails from data
-      console.log(this.data);
      
      
     }

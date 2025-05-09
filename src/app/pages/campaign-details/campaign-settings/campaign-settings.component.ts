@@ -161,7 +161,6 @@ export class CampaignSettingsComponent {
 
   ngOnInit(): void {
     this.emailIntegrationData = this.integrationData
-    console.log(this.emailIntegrationData)
     this.openRateFormControl = new FormControl(this.openRateMailCOunt);
     this.spamProtectionControl = new FormControl(this.spamProtectionMailCOunt);
     this.replyRateFormControl = new FormControl(this.ReplyRateMailCOunt);
@@ -643,15 +642,14 @@ export class CampaignSettingsComponent {
     const campaignId = this.campaignId
     this.campaignService.retrivesettingsData(campaignId).subscribe((resp: any) => {
       if (resp.responseCodeJson.code = 200) {
-        console.log("warmpup data", resp.object)
         this.wampuSettingsObject = resp.object
-        this.openRateFormControl.setValue(resp.object.openRate, {emitEvent: false})
+        this.openRateFormControl.setValue(resp.object.openRate, { emitEvent: false })
         this.spamProtectionControl.setValue(resp.object.spamRate, { emitEvent: false })
         this.importantRateFormControl.setValue(resp.object.importantRate, { emitEvent: false })
         this.replyRateFormControl.setValue(resp.object.replyRate, { emitEvent: false })
         this.starredRateFormControl.setValue(resp.object.starredRate, { emitEvent: false })
-        
-        this.openRateMailCOunt= resp.object.openRate
+
+        this.openRateMailCOunt = resp.object.openRate
 
         this.spamProtectionMailCOunt = resp.object.spamRate
         this.MarkImportantMailCOunt = resp.object.importantRate
@@ -712,7 +710,7 @@ export class CampaignSettingsComponent {
         if (source) {
           this.notificationService.addNotification(
             `${source} updated successfully`,
-           '',
+            '',
             NotificationEnum.SUCCESS
           );
 
@@ -771,7 +769,9 @@ export class CampaignSettingsComponent {
   }
 
   onSliderChange(event: any, source: any): void {
-   
+
+  
+
     switch (source) {
       case 'openrate':
 
@@ -793,10 +793,11 @@ export class CampaignSettingsComponent {
 
 
   updateRate(source: any, event: any, range?: any) {
+
     switch (source) {
       case 'openrate':
         // this.openRateMailCOuntloader = true
-        
+
         this.addSetttings(source)
 
         break;
@@ -955,7 +956,7 @@ export class CampaignSettingsComponent {
 
 
   disablebutton() {
-    const result = !this.controlWarmupSetting.valid || !this.submitButton || this.dailyLimit
+    const result = !this.controlWarmupSetting.valid || !this.submitButton || this.dailyLimit || this.campaignDetails.role ==5
 
     return result
   }

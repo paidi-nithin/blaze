@@ -88,9 +88,9 @@
         </div>
     </div>
 
-    <!-- Action Buttons -->
+    <!-- Action Buttons  [disabled]="!settingsForm.valid || loader || detailsLoader" -->
     <div class="actionButtons">
-        <button  *ngIf="!detailsLoader" type="submit" (click)="submit()" class="popup_Primary_Extra_Small_Button width_ex_sm">
+        <button  *ngIf="!detailsLoader" type="submit" (click)="submit()"   class="popup_Primary_Extra_Small_Button width_ex_sm">
             <div class="spinner localSpinner" *ngIf="loader"></div>
             <span *ngIf="!loader">Save and start the campaign </span>
         </button>

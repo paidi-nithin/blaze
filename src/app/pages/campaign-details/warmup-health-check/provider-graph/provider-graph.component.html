@@ -7,8 +7,11 @@
         <header class="chart-header">
           <span class="chart-header-title">Mail Sent</span>
           <button [matMenuTriggerFor]="dateRangePicker" class="chart-dropdown" (click)="arrowRotate()">
-            <span class="chart-dropdown-text">
+            <!-- <span class="chart-dropdown-text">
               {{diffMonth || diffDay}} {{diffMonth === 0 ? 'Days' : 'Months'}}
+            </span> -->
+             <span class="chart-dropdown-text">
+              {{diffMonth2 || diffDay2}} {{diffMonth2 === 0 ? 'Days' : 'Months'}}
             </span>
             <div class="rotateImg">
                <img src ="../../../../assets/icons/drop-down.svg" />
@@ -66,11 +69,16 @@
         <header class="chart-header">
           <span class="chart-header-title">Reply Sent</span>
           <button [matMenuTriggerFor]="dateRangePicker2" class="chart-dropdown">
-            <span class="chart-dropdown-text">
+            <!-- <span class="chart-dropdown-text">
               {{diffMonth2 || diffDay2}} {{diffMonth2 === 0 ? 'Days' : 'Months'}}
+            </span> -->
+            <span class="chart-dropdown-text">
+              {{diffMonth || diffDay}} {{diffMonth === 0 ? 'Days' : 'Months'}}
             </span>
              <img src ="../../../../assets/icons/drop-down.svg" />
           </button>
+
+          
         </header>
         <div class="empty_Msg_Reply_Sent_Div" *ngIf="!chart2EmptyState">
           <section class="empy_Msg_Inside_Div">
@@ -119,12 +127,13 @@
   </div>
   
   
-  <mat-menu #dateRangePicker="matMenu">
-    <!-- <app-date-range-picker (selectedRangeValueChange)="onDateChanged($event, 'getCampaignReplyReportInRange')">
-    </app-date-range-picker> -->
+  <mat-menu #dateRangePicker2="matMenu">
+    <app-date-range-picker (selectedRangeValueChange)="onDateChanged($event, 'getCampaignReportInRange')">
+    </app-date-range-picker>
+   
   </mat-menu>
   
-  <mat-menu #dateRangePicker2="matMenu">
-    <!-- <app-date-range-picker (selectedRangeValueChange)="onDateChanged($event, 'getCampaignReportInRange')">
-    </app-date-range-picker> -->
+  <mat-menu #dateRangePicker="matMenu">
+    <app-date-range-picker (selectedRangeValueChange)="onDateChanged($event, 'getCampaignReplyReportInRange')">
+    </app-date-range-picker> 
   </mat-menu>

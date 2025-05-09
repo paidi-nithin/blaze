@@ -170,7 +170,6 @@ export class WarmupHealthCheckComponent implements OnInit {
       endDate
     );
 
-    console.log("campAnalytics", 'Nithin');
 
     this.getGraphData('getCampaignReportInRange', startDate, endDate);
     this.getGraphData(

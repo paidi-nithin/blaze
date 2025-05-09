@@ -668,12 +668,12 @@ button {
 
 
 //mat-icon
-.mat-icon,
-mat-icon.mat-primary,
-mat-icon.mat-accent,
-mat-icon.mat-warn {
-  color: #334BFA;
-}
+// .mat-icon,
+// mat-icon.mat-primary,
+// mat-icon.mat-accent,
+// mat-icon.mat-warn {
+//   // color: #334BFA;
+// }
 
 // mat-form-field
 .mdc-text-field--outlined .mdc-notched-outline .mdc-notched-outline__leading {
@@ -1452,4 +1452,11 @@ mat-radio-button {
         cursor: no-drop !important;
 
       }
+  }
+
+  @media screen and (max-width: 1400px) {
+    .alert-container{
+      row-gap: 40px !important;
+    }
+    
   }

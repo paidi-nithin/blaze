@@ -1,0 +1,219 @@
+<section class="alert-container" *ngIf="selecetedOption == null">
+    <div class="alert-header">
+    <div class="header_Customize_Days">
+      <section class="icon_And_Header">
+        <div class="icon_Inside_Header">
+            <svg height="20px" width="25px" xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 488 512">
+            <path fill="#334BFA"
+                d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z" />
+        </svg>
+        </div>
+        <div class="Text_Inside_Header">
+            <p>Connect your Google Account</p>
+            <span>Select a connection option</span>
+        </div>
+      </section>
+
+      <button class="alore_blue_Close_Button"  (click)="colseAlldialogs()">
+        <img src="../../../../assets/icons/alore_Blue_Close.svg" alt="" />
+      </button>
+
+
+    </div>
+    <div class="separator"></div>
+    </div>
+
+    <div class="alternateText ">
+
+        <div class="outer-holders">
+            <div class="card" *ngFor="let item of connectOptions" (click)="selectOption(item.tittle)">
+
+                <h1>{{item.tittle}}</h1>
+                <div class="description-data" >
+
+                    <div *ngFor="let data of item.data">
+                        <p>
+                            <span><img [src]="'../../../../assets/icons/' + data.img" alt=""></span>
+                            {{data.text}}
+                        </p>
+                    </div>
+                    
+
+                </div>
+               
+                <img class="recommeded-badge" *ngIf="item.tittle == 'oAuth'" src="../../../../assets/mat-icons/recommended_Badge.svg" alt="">
+                <div style="height: 22px;" *ngIf="item.tittle != 'oAuth'">
+
+                </div>
+
+            </div>
+
+           
+          
+
+        </div>
+
+    
+        
+        
+    </div>
+
+    <div class="actionButtons" >
+        <button type="submit"  
+            class="popup_Primary_Extra_Small_Button width_ex_sm" (click)="dialogRef.close()">
+           
+                <span> Back </span>
+        </button>
+        <button
+            class="secondary_Normal_Button_Blue cancel-button" (click)="colseAlldialogs()">
+                Cancel
+        </button>
+        
+    </div>
+</section>
+
+<!-- =================================  OAuth =============================================-->
+
+<section class="alert-container Enable-imap" *ngIf="selecetedOption == 'oAuth'">
+    <div class="alert-header">
+    <div class="header_Customize_Days">
+      <section class="icon_And_Header">
+        <div class="icon_Inside_Header">
+            <svg height="20px" width="25px" xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 488 512">
+            <path fill="#334BFA"
+                d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z" />
+        </svg>
+        </div>
+        <div class="Text_Inside_Header">
+            <p>Connect your Google Account</p>
+            <span>Allow Blaze to access your Google workspace</span>
+        </div>
+      </section>
+
+      <button class="alore_blue_Close_Button" (click)="colseAlldialogs()">
+        <img src="../../../../assets/icons/alore_Blue_Close.svg" alt="" />
+      </button>
+
+
+    </div>
+    <p class="custom-info">You only need to do this once per domain</p>
+    <div class="separator"></div>
+    </div>
+
+    <div class="alternateText ">
+
+        <div class="outer-holders">
+            <ol class="mt-4 unordered-data-items">
+                <li class="mb-4">
+                    Go to your <a href="https://admin.google.com/u/1/ac/owl/list?tab=configuredApps" target="blank" class="custom-link">Google Workspace Admin Panel</a>
+                </li>
+                <li class="mb-4">
+                    Click <span class="font-weight-bold">"Add App"</span><br>and then select <span class="font-weight-bold">"OAuth App Name or Client ID"</span>
+                </li>
+                <li class="mb-3">
+                    Use the following Client-ID to search for Blaze:
+                    <br>
+                    <div class="custom-code-box my-2" (click)="CopyClientId()"> {{ClentId}}</div>
+                    <button class="custom-button " tabindex="0" type="button" (click)="CopyClientId()"> copy<img src = "../../../../assets/icons/copy.svg"/></button>
+                </li>
+                <li class="mb-4">Select and approve Blaze to access your Google Workspace</li>
+            </ol>
+           
+
+           
+          
+
+        </div>
+
+    
+        
+        
+    </div>
+
+    <div class="actionButtons">
+        <button type="submit" (click)="connectEmail()"  [disabled]="loading"
+            class="popup_Primary_Extra_Small_Button width_ex_sm">
+           
+            <div class="spinner" *ngIf="loading"></div>
+            <span *ngIf="!loading" > Login </span>
+        </button>
+        <button
+            class="secondary_Normal_Button_Blue cancel-button" (click)="selecetedOption = null;loading = false">
+                Back
+        </button>
+        
+    </div>
+</section>
+
+
+<!-- ====================================== App Paaswords =========================================== -->
+
+
+<section class="alert-container Enable-imap" *ngIf="selecetedOption == 'App password'">
+    <div class="alert-header">
+    <div class="header_Customize_Days">
+      <section class="icon_And_Header">
+        <div class="icon_Inside_Header">
+            <svg height="20px" width="25px" xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 488 512">
+            <path fill="#334BFA"
+                d="M488 261.8C488 403.3 391.1 504 248 504 110.8 504 0 393.2 0 256S110.8 8 248 8c66.8 0 123 24.5 166.3 64.9l-67.5 64.9C258.5 52.6 94.3 116.6 94.3 256c0 86.5 69.1 156.6 153.7 156.6 98.2 0 135-70.4 140.8-106.9H248v-85.3h236.1c2.3 12.7 3.9 24.9 3.9 41.4z" />
+        </svg>
+        </div>
+        <div class="Text_Inside_Header">
+            <p>Connect your Google Account</p>
+            <span>Enable 2-step verification & generate App password</span>
+        </div>
+      </section>
+
+      <button class="alore_blue_Close_Button"  (click)="colseAlldialogs()">
+        <img src="../../../../assets/icons/alore_Blue_Close.svg" alt="" />
+      </button>
+
+
+    </div>
+    <div class="separator"></div>
+    </div>
+
+    <div class="alternateText ">
+
+        <div class="outer-holders">
+            <ol class="mt-4 unordered-data-items">
+                <li class="mb-4 margin-adj">
+                    Sign in to your Google Account's <a href="https://myaccount.google.com/security" target="blank" class="custom-link">Security Settings</a>
+                </li>
+                <li class="mb-4 margin-adj">
+                    Enable <a href="https://myaccount.google.com/signinoptions/two-step-verification" target="blank" class="custom-link">2-step verification</a>
+                </li>
+                <li class="mb-3 margin-adj">
+                    Create an <a href="https://myaccount.google.com/apppasswords" target="blank" class="custom-link">App password</a>
+                    <p class="text-muted">Select 'Other' for both App and Device</p>
+                </li>
+            </ol>
+           
+
+           
+          
+
+        </div>
+
+    
+        
+        
+    </div>
+
+    <div class="actionButtons">
+        <button type="submit"   (click)="connectEmail()" [disabled]="loading"
+            class="popup_Primary_Extra_Small_Button width_ex_sm">
+                <div class="spinner" *ngIf="loading"></div>
+                <span *ngIf="!loading" > Login </span>
+        </button>
+        <button
+            class="secondary_Normal_Button_Blue cancel-button" (click)="selecetedOption = null;loading = false">
+                Back
+        </button>
+        
+    </div>
+</section>

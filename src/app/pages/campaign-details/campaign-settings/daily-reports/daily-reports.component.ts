@@ -1,5 +1,4 @@
 import { Component, Inject, OnInit } from '@angular/core';
-import '../../../pop-ups/rename-campaign/rename-campaign.component.scss'
 import { MAT_DIALOG_DATA, MatDialog, MatDialogRef } from '@angular/material/dialog';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { CampaignService } from 'src/app/service/campaign-service';

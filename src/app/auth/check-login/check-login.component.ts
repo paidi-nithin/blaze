@@ -25,7 +25,6 @@ export class CheckLoginComponent implements OnInit {
 
   ngOnInit(): void {
    const tokenParam = this.route.snapshot.queryParamMap.get('token');
-   console.log(tokenParam)
    if(tokenParam){
     this.verifyUser(tokenParam )
 

@@ -72,6 +72,7 @@
     font-family: "Inter";
 
     ::ng-deep{
+
       .mat-mdc-form-field-subscript-wrapper{
         display: none;
       }
@@ -156,6 +157,10 @@ display: none;
     display: flex;
     flex-direction: row;
     gap: 50px;
+
+    mat-form-field{
+      height: 30px;
+    }
     
 }
 .campaign-list-container{
@@ -166,6 +171,7 @@ display: none;
     // align-items: center;
     height:30vh;
     overflow-y: scroll;
+    margin-top: 33px;
 }
 .body-section{
     display: flex;
@@ -249,4 +255,29 @@ display: none;
   span{
     color: white !important;
   }
+}
+.search-campaign-containe-holder{
+  ::ng-deep{
+    .mat-form-field-disabled{
+      cursor: not-allowed;
+      border-radius: 8px;
+      .mat-mdc-text-field-wrapper{
+        background: rgba(24, 24, 24, .05) !important;
+        border-radius: 8px;
+
+      }
+    }
+  }
+
+  ::ng-deep{
+    .mat-mdc-form-field-infix{
+        display: flex !important;
+    }
+
+    .mat-mdc-text-field-wrapper.mdc-text-field--outlined .mat-mdc-form-field-infix {
+      padding-top: 12px !important;
+      padding-bottom: 16px;
+  
+}
+}
 }

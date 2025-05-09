@@ -1,6 +1,7 @@
-import { Component, Inject, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, ViewChild } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
+import { MatMenuTrigger } from '@angular/material/menu';
 import { Router } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { CampaignService } from 'src/app/service/campaign-service';
@@ -10,9 +11,10 @@ import { addNewCampaign } from 'src/app/store/actions/data.actions';
 @Component({
   selector: 'app-create-campaign',
   templateUrl: './create-campaign.component.html',
-  styleUrls: ['./create-campaign.component.scss', '../rename-campaign/rename-campaign.component.scss']
+  styleUrls: ['./create-campaign.component.scss']
 })
 export class CreateCampaignComponent implements OnInit {
+    @ViewChild('emojiMenuTrigger') emojiMenuTrigger: MatMenuTrigger|any;
   campaignForm: FormGroup | any;
   loader = false;
   showEmoji = false;
@@ -111,6 +113,10 @@ export class CreateCampaignComponent implements OnInit {
     this.campaignForm.get('campaign_icon_unicode')?.setValue(
       event.emoji.unified
     );
+
+    if (this.emojiMenuTrigger) {
+      this.emojiMenuTrigger.closeMenu();
+    }
     this.showEmoji = false;
   }
 

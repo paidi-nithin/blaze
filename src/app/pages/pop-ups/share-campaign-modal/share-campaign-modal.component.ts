@@ -44,7 +44,7 @@ export class ShareCampaignModalComponent  implements OnInit {
     },
     {
       label: 'Viewer',
-      access:'can read am=nd comment',
+      access:'can read and comment',
       value: 5
     },
    

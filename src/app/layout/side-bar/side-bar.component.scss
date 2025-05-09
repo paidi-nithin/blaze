@@ -13,6 +13,10 @@
     width: 290px !important;
 
   }
+  @media screen and (max-width:600px) {
+    position: absolute;
+    
+  }
 
   .header {
     align-items: center;
@@ -554,6 +558,7 @@
     margin-bottom: 5px;
     @media screen and (max-width:1400px) {
       padding: 8px !important;
+      margin-bottom: 2px !important;
       svg{
         height: 20px !important;
         width: 20px !important;
@@ -1032,7 +1037,7 @@
   flex-direction: column;
   gap: 6px;
   @media screen and (max-width:1500px) {
-    gap: 4px;
+    gap: 1px;
 
   }
 
@@ -1072,6 +1077,15 @@
         padding-bottom: 16px;
         display: flex;
     }
+
+    .mdc-text-field--outlined:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline .mdc-notched-outline__leading, .mdc-text-field--outlined:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline .mdc-notched-outline__notch, .mdc-text-field--outlined:not(.mdc-text-field--disabled):not(.mdc-text-field--focused):hover .mdc-notched-outline .mdc-notched-outline__trailing {
+      border-color: rgba(0, 0, 0, 0.38) !important;
+  }
+
+  .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__leading, .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__notch, .mdc-text-field--outlined:not(.mdc-text-field--disabled) .mdc-notched-outline__trailing {
+    border-color: var(--mdc-outlined-text-field-outline-color) !important;
+    border-width: 1px !important;
+}
     }
 }
 .header-top{

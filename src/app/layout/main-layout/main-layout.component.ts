@@ -60,7 +60,6 @@ export class MainLayoutComponent implements OnInit {
   }
   setUrl(){
     this.WindowUrl = window.location.href
-    console.log(this.WindowUrl)
   }
 
 

@@ -56,7 +56,6 @@ export class CampaignService {
   
   getuserCampaignList(): Observable<any> {
     let userData = JSON.parse(localStorage.getItem('usrCompObj') || '');
-    console.log(userData);
     let  params =  new HttpParams()
       .set('userId', userData.userId)
       .set('companyId', userData.companyId);
@@ -442,7 +441,7 @@ export class CampaignService {
 
 
   getEmailType():Observable<any>{
-    return this.httpClient.get(environment.coreBackendUrl + '/promptTypes/getAllTypes');
+    return this.httpClient.get( 'https://blaze.alore.io:9098' + '/promptTypes/getAllTypes');
   }
 
   verifyAccount(accountId: any, campaignId: any) {
@@ -639,6 +638,12 @@ export class CampaignService {
     return this.httpClient.get(
       `${environment.coreBackendUrl}/archive/restore?${removeArch}`
       , {});
+  }
+
+  getProvider(email:any){
+    return this.httpClient.get(
+      'https://blaze.alore.io:9098' + '/emailEngine/provider?email='+email
+    );
   }
 
 

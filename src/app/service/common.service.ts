@@ -16,6 +16,9 @@ export class CommonService implements OnInit {
   private callForRemovethecampaign = new Subject<any>();
   callForRemovethecampaignObservable$ = this.callForRemovethecampaign.asObservable();
 
+  private callForUpdatethecampaign = new Subject<any>();
+  callForUpdatethecampaignObservable$ = this.callForUpdatethecampaign.asObservable();
+
   private callForgetData = new Subject<any>();
   callForretrivingthecampaignObservable$ = this.callForgetData.asObservable();
 
@@ -86,16 +89,21 @@ getUserProfileImage(){
       'Bearer ' +
       token,
   )};
-  console.log(token)
 
   return this.httpClient.get("https://auth.alore.io:9090/user/getUserImage",customHeader )
 }
 
-updateCampaignData(campaignId: any) {
+removeCampaign(campaignId: any) {
   this.callForRemovethecampaign.next(campaignId);
 
 
 
+}
+
+
+UpdateCampaign(campaignDetails:any) {
+  this.callForUpdatethecampaign.next(campaignDetails);
+  
 }
 
 callCampaignData(status:any) {

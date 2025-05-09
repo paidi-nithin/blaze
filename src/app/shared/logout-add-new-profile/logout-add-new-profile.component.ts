@@ -104,7 +104,6 @@ export class LogoutAddNewProfileComponent implements OnInit {
       }
     })
 
-    console.log("this.userListData",this.userListData)
   }
 
 
@@ -112,7 +111,6 @@ export class LogoutAddNewProfileComponent implements OnInit {
   doLogout(userDetails: any) {
     this.layoutService.saveLogOutActivity(1).subscribe((resp: any) => {
       if (resp.responseCodeJson.code === 200) {
-        console.log("resp",resp)
        
         const userId = userDetails.userId;
   
@@ -167,7 +165,7 @@ export class LogoutAddNewProfileComponent implements OnInit {
         localStorage.clear();
         // this.router.navigateByUrl('login')
         this.dialogRef.close();
-        const urlLink: string = `https://auth.alore.io/?credsDeletions=camp-test.alore.io`;
+        const urlLink: string = `https://auth.alore.io/?credsDeletions=blaze.alore.io`;
         this.document.location.href = urlLink;
         
       }

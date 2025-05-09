@@ -64,10 +64,10 @@
                     <img src="../../../../assets/icons/info_About_Time_Zone.svg" alt="">
                 </span>
             </h3>
-            <button [matMenuTriggerFor]="emojiSelection" type="button" (click)="emojiHandler()" class="text_Input_Extra_Small" style="margin-top: 0px;">
+            <button [matMenuTriggerFor]="emojiSelection" #emojiMenuTrigger="matMenuTrigger" type="button" (click)="emojiHandler()" class="text_Input_Extra_Small" style="margin-top: 0px;">
                 <ngx-emoji input [size]=24 [emoji]="campaignForm.get('campaign_icon_unicode')?.value" set="apple">
                 </ngx-emoji>
-                <img src="../../../../assets/icon/more_Dropdown.svg" alt="" />
+                <!-- <img src="../../../../assets/icon/more_Dropdown.svg" alt="" /> -->
             </button>
              <!-- Emoji Picker -->
     
@@ -84,7 +84,7 @@
                 [matMenuTriggerFor]="colorSelection" class="text_Input_Extra_Small" style="margin-top: 0px;">
                 <section class="inside_Button_Div">
                     <div class="backgroundColor" id="backgroundColor" [style.backgroundColor]="color"></div>
-                    <img src="../../../../assets/icon/more_Dropdown.svg" alt="" />
+                    <!-- <img src="../../../../assets/icon/more_Dropdown.svg" alt="" /> -->
                 </section>
             </button>
         </div>
@@ -115,7 +115,7 @@
 </mat-menu>
 
 <mat-menu  #emojiSelection="matMenu" [hasBackdrop]="false">
-    <emoji-mart class="emojiPicker emoji-selection custom-emoji-select-box"  set="apple" [totalFrequentLines]=1
+    <emoji-mart  (click)="$event.stopPropagation()" class="emojiPicker emoji-selection custom-emoji-select-box"  set="apple" [totalFrequentLines]=1
     [showPreview]=false (emojiSelect)="onSelectEmoji($event)" [darkMode]="false" [style]="{
         position: 'relative',
         width: '100%',

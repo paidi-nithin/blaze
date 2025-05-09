@@ -23,9 +23,17 @@
         <div class="campaign-outer-holder" *ngFor="let campaign of campaignData" (click)="openCampaign(campaign)">
             <div class="campaign-top-section" [style.background-color]="campaign.color || '#334BFA'">
                 <div class="mat-icon-vert">
-                    <mat-icon icon [matMenuTriggerFor]="menu" (click)="$event.stopPropagation()">more_vert</mat-icon>
+                    <mat-icon icon [matMenuTriggerFor]="menu" (click)="$event.stopPropagation()" class="more-dots">more_vert</mat-icon>
 
                     <mat-menu #menu="matMenu" class="moreOption side-bar-options">
+
+                        <button class="menu-button" (click)="UpdateCampaign(campaign,menu,$event)" >
+                            <img src="../../../assets//mat-icons/mat-edit-icon.svg" />
+                            <span>Update campaign</span>
+                        </button>
+
+
+
                         <!-- Open in new tab - always visible for all sources -->
                         <button *ngIf="source != 'trash'" class="menu-button" (click)="openInNewTab(campaign,menu,$event)">
                             <img src="../../../assets/icons/open-in-new-tab.svg" />

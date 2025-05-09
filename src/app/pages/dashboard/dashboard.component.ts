@@ -7,13 +7,14 @@ import { filter } from 'rxjs/operators';
 import { Store } from '@ngrx/store';
 import { selectArchiveCampaigns, selectFavoriteCampaigns, selectLoading, selectSharedByMeCampaigns, selectSharedWithMeCampaigns, selectTrashCampaigns } from 'src/app/store/selectors/data.selectors';
 import { MatMenu } from '@angular/material/menu';
-import { addNewCampaign, addToArchives, addToFavorites, addToTrash, deleteCampaign, loadData, removeFromFavorites } from 'src/app/store/actions/data.actions';
+import { addNewCampaign, addToArchives, addToFavorites, addToTrash, deleteCampaign, loadData, removeFromFavorites, updateCampaign } from 'src/app/store/actions/data.actions';
 import { ToastNotificationService } from 'src/app/service/toast-notification.service';
 import { NotificationEnum } from 'src/app/model/enum/notification-enum';
 import { CreateCampaignComponent } from '../pop-ups/create-campaign/create-campaign.component';
 import { MatDialog } from '@angular/material/dialog';
 import { SearchCampaignDailogComponent } from '../pop-ups/search-campaign-dailog/search-campaign-dailog.component';
 import { DeleteAlertComponent } from '../pop-ups/delete-alert/delete-alert.component';
+import { UpdateCampaignComponent } from '../pop-ups/update-campaign/update-campaign.component';
 
 @Component({
   selector: 'app-dashboard',
@@ -70,6 +71,34 @@ export class DashboardComponent implements OnInit, OnDestroy {
       this.commonService.callForretrivingthecampaignObservable$.subscribe((res: any) => {
         this.updateSourceFromRoute();
       })
+
+
+    )
+
+    this.subscriptions.push(
+      this.commonService.callForUpdatethecampaignObservable$.subscribe((campaigndetails: any) => {
+        if(campaigndetails){
+          let updatedItem={}
+          this.campaignData = this.campaignData.map((item: any) => {
+            if (item.campaignId === campaigndetails.campaignId) {
+               updatedItem = {
+                ...item,
+                campaignName: campaigndetails.campaignName,
+                color: campaigndetails.color,
+                emoji: campaigndetails.emoji
+              };
+              
+              // Log the updated item to console
+              
+              
+              return updatedItem;
+            }
+            return item;
+          });
+
+        }
+        
+      })
     )
 
 
@@ -92,7 +121,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
       this.updateSourceFromRoute();
     });
 
-    console.log('Source updated:', this.campaignData);
   }
 
   ngOnDestroy(): void {
@@ -109,12 +137,10 @@ export class DashboardComponent implements OnInit, OnDestroy {
     // Get source from current route parameters
     this.loader = true;
     this.source = this.activateroute.snapshot.params['source'];
-    console.log(`Source updated from route: ${this.source}`);
     this.commonService.currentSource = this.source;
     this.commonService.currentCampaignId = '';
     this.shiftProfile()
 
-    console.log('Source updated:', this.source);
     this.loader = true;
     // Reset data and load based on new source
     this.resetData();
@@ -221,7 +247,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
       if (res.responseCodeJson.code == 200) {
         if (res.list && res.list.length > 0) {
           res.list.forEach((item: any) => this.campaignData.push(item));
-          console.log("this.campaign-data", this.campaignData);
         } else {
           // No more data to load
           this.hasMoreData = false;
@@ -390,7 +415,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
   addToFavorites(campaignDetails: any, menu: MatMenu, event: any) {
     this.favloader = true;
     event.stopPropagation();
-    console.log(campaignDetails.campaignId)
     this.campaignService.addToFav(campaignDetails.campaignId).subscribe((res: any) => {
       this.favloader = false;
       if (res.responseCodeJson.code == 200) {
@@ -420,7 +444,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
   archive(campaignDetails: any, menu: MatMenu, event: any) {
     this.archiveloader = true;
     event.stopPropagation();
-    console.log('campaignDetails', campaignDetails)
     this.campaignService.addToArchive(campaignDetails.campaignId).subscribe((res: any) => {
       this.archiveloader = false;
       if (res.code == 200) {
@@ -439,7 +462,6 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
   trash(campaignDetails: any, menu: MatMenu, event: any) {
     this.trashloader = true;
-    console.log('campaignDetails', campaignDetails)
     event.stopPropagation();
     this.campaignService.addToTrash(campaignDetails.campaignId).subscribe((res: any) => {
       this.trashloader = false;
@@ -504,8 +526,59 @@ export class DashboardComponent implements OnInit, OnDestroy {
     })
   }
 
+  UpdateCampaign(campaignDetails: any, menu: MatMenu, event: any) {
+   const dialogref =  this.dialog.open(UpdateCampaignComponent, {
+      backdropClass: 'backdrop-background',
+      data: {
+        campaignDetails: campaignDetails
+      }
+    })
+
+    dialogref.afterClosed().subscribe((result:any) => {
+      if (result) {
+        let updatedItem = {}
+        this.campaignData = this.campaignData.map((item: any) => {
+          if (item.campaignId === result.campaignId) {
+             updatedItem = {
+              ...item,
+              campaignName: result.campaignName,
+              color: result.color,
+              emoji: result.emoji
+            };
+            
+            // Log the updated item to console
+            
+            
+            return updatedItem;
+          }
+          return item;
+        });
+
+        this.store.dispatch(updateCampaign({
+                  source: this.source,
+                  campaignDetails: updatedItem
+                }));
+
+
+
+        
+      }
+    });
+    
+  }
+
   openCampaign(campaignDetails: any) {
-    this.router.navigate([`${this.source}/campaign-details/${campaignDetails.campaignId}`]);
+    if(this.source =='trash'){
+      this.toastNotification.addNotification(
+        "Trashed",
+        "Campaign is trashed , please restore it to view",
+        NotificationEnum.DANGER
+      );
+    } else{
+      this.router.navigate([`${this.source}/campaign-details/${campaignDetails.campaignId}`]);
+
+
+    }
 
 
   }

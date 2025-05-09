@@ -1,20 +1,21 @@
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, ViewChild, ElementRef, OnDestroy } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { MatDialogRef } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { SearchCampaignService } from 'src/app/service/search-campaign.service';
-import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
+import { debounceTime, distinctUntilChanged, tap } from 'rxjs/operators';
+import { Subscription, merge } from 'rxjs';
 
 @Component({
   selector: 'app-search-campaign-dailog',
   templateUrl: './search-campaign-dailog.component.html',
   styleUrls: ['./search-campaign-dailog.component.scss']
 })
-export class SearchCampaignDailogComponent implements OnInit {
+export class SearchCampaignDailogComponent implements OnInit, OnDestroy {
   @ViewChild('listnameInput') listnameInput: ElementRef | undefined;
 
   // Form controls for filters
-  searchCamp = new FormControl('');
+  searchCamp = new FormControl();
   createdByControl = new FormControl();
   senderControl = new FormControl();
   teamspaceControl = new FormControl();
@@ -29,7 +30,7 @@ export class SearchCampaignDailogComponent implements OnInit {
   searchResults: any[] = [];
   isLoading = false;
   searchLength: number = 0;
-  disabledButton: boolean = false;
+  disabledButton: boolean = true;
 
   // Selected filter values
   selectedCreatedBy: string = '';
@@ -50,6 +51,9 @@ export class SearchCampaignDailogComponent implements OnInit {
   todayDate = new Date();
   dateNotFound: boolean = false;
 
+  // Subscription for cleanup
+  private subscription: Subscription = new Subscription();
+
   constructor(
     public dialogRef: MatDialogRef<SearchCampaignDailogComponent>,
     private searchService: SearchCampaignService,
@@ -59,48 +63,51 @@ export class SearchCampaignDailogComponent implements OnInit {
   ngOnInit(): void {
     // Initialize data for dropdowns
     this.loadFilterData();
-    
-    // Subscribe to search input changes with debounce
-    this.searchCamp.valueChanges
-      .pipe(
+    this.updateControlsState();
+    this.teamspaceControl.setValue(0, { emitEvent: false });
+    // Create a combined observable for all filter changes
+    const searchTrigger$ = merge(
+      this.searchCamp.valueChanges.pipe(
         debounceTime(300),
-        distinctUntilChanged()
-      )
-      .subscribe((value) => {
-        this.searchInputValue = value || '';
-        
-        if (this.searchInputValue.length > 3) {
-          this.disabledButton = true;
-        } else {
-          this.disabledButton = false;
-        }
-        
-        this.getSearchResults();
-      });
+        distinctUntilChanged(),
+        tap(value => {
+          this.searchInputValue = value || '';
+          if (this.searchInputValue.length > 3) {
+            this.disabledButton = true;
+            this.updateControlsState();
+          } else {
+            this.disabledButton = false;
+          }
+          
+        })
+      ),
+      this.createdByControl.valueChanges,
+      this.senderControl.valueChanges,
+      this.teamspaceControl.valueChanges.pipe(
+        tap(value => {
+          if (value !== null && value !== undefined) {
+            this.teamspaceIndex = value;
+            this.selectedTeamspace = this.teamspaceList[value];
+            this.updateControlsState();
+          }
+        })
+      ),
+      this.dateControl.valueChanges
+    ).pipe(
+      debounceTime(300)
+    );
     
-    // Subscribe to filter changes
-    this.createdByControl.valueChanges.subscribe(() => {
-      if (this.searchInputValue.length > 3 || this.hasActiveFilters()) {
-        this.getSearchResults();
-      }
-    });
-    
-    this.senderControl.valueChanges.subscribe(() => {
-      if (this.searchInputValue.length > 3 || this.hasActiveFilters()) {
-        this.getSearchResults();
-      }
-    });
-    
-    this.teamspaceControl.valueChanges.subscribe((value) => {
-      if (value !== null && value !== undefined) {
-        this.teamspaceIndex = value;
-        this.selectedTeamspace = this.teamspaceList[value];
-        
+    // Subscribe to the combined observable
+    this.subscription.add(
+      searchTrigger$.subscribe(() => {
         if (this.searchInputValue.length > 3 || this.hasActiveFilters()) {
           this.getSearchResults();
+        } else {
+          this.searchResults = [];
+          this.searchLength = 0;
         }
-      }
-    });
+      })
+    );
     
     // Focus on search input when component initializes
     setTimeout(() => {
@@ -110,6 +117,33 @@ export class SearchCampaignDailogComponent implements OnInit {
     }, 300);
   }
 
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
+  }
+
+  // Method to determine if controls should be disabled based on teamspace
+  private shouldDisableControls(): boolean {
+    return this.teamspaceIndex === 5 || this.teamspaceIndex === 6;
+  }
+
+  // Update form controls when teamspace changes
+  private updateControlsState(): void {
+   
+    if (this.shouldDisableControls()) {
+      this.createdByControl.disable({ emitEvent: false });
+      this.senderControl.disable({ emitEvent: false });
+      this.dateControl.disable({ emitEvent: false });
+    } else if (this.disabledButton) {
+      this.createdByControl.disable({ emitEvent: false });
+      this.senderControl.disable({ emitEvent: false });
+      this.dateControl.disable({ emitEvent: false });
+    } else {
+      this.createdByControl.enable({ emitEvent: false });
+      this.senderControl.enable({ emitEvent: false });
+      this.dateControl.enable({ emitEvent: false });
+    }
+  }
+
   hasActiveFilters(): boolean {
     return !!(this.selectedCreatedBy || this.selectedSender || 
               this.selectedTeamspace || this.startDate || this.endDate);
@@ -117,31 +151,37 @@ export class SearchCampaignDailogComponent implements OnInit {
 
   loadFilterData() {
     // Load teamspace list
-    this.searchService.getTeamSpaceList().subscribe((resp: any) => {
-      if (resp && resp.list) {
-        this.teamspaceList = resp.list;
-      }
-    }, error => {
-      console.error('Error loading teamspace list:', error);
-    });
+    this.subscription.add(
+      this.searchService.getTeamSpaceList().subscribe((resp: any) => {
+        if (resp && resp.list) {
+          this.teamspaceList = resp.list;
+        }
+      }, error => {
+        console.error('Error loading teamspace list:', error);
+      })
+    );
     
     // Load creators list
-    this.searchService.getCreatedByList().subscribe((resp: any) => {
-      if (resp && resp.responseCodeJson && resp.responseCodeJson.code === 200) {
-        this.creatorsList = resp.list;
-      }
-    }, error => {
-      console.error('Error loading creators list:', error);
-    });
+    this.subscription.add(
+      this.searchService.getCreatedByList().subscribe((resp: any) => {
+        if (resp && resp.responseCodeJson && resp.responseCodeJson.code === 200) {
+          this.creatorsList = resp.list;
+        }
+      }, error => {
+        console.error('Error loading creators list:', error);
+      })
+    );
     
     // Load senders list
-    this.searchService.getSenderList().subscribe((resp: any) => {
-      if (resp && resp.responseCodeJson && resp.responseCodeJson.code === 200) {
-        this.sendersList = resp.list;
-      }
-    }, error => {
-      console.error('Error loading senders list:', error);
-    });
+    this.subscription.add(
+      this.searchService.getSenderList().subscribe((resp: any) => {
+        if (resp && resp.responseCodeJson && resp.responseCodeJson.code === 200) {
+          this.sendersList = resp.list;
+        }
+      }, error => {
+        console.error('Error loading senders list:', error);
+      })
+    );
   }
 
   selectCreatedBy(index: number) {
@@ -149,10 +189,7 @@ export class SearchCampaignDailogComponent implements OnInit {
     if (creator) {
       this.selectedCreatedBy = creator.userId;
       this.selectedCreatedByValue = `${creator.firstname} ${creator.lastname}`;
-      
-      if (this.searchInputValue.length > 3 || this.hasActiveFilters()) {
-        this.getSearchResults();
-      }
+      // The search will be triggered by the valueChanges subscription
     }
   }
 
@@ -160,10 +197,7 @@ export class SearchCampaignDailogComponent implements OnInit {
     const sender = this.sendersList[index];
     if (sender && sender.useremailid) {
       this.selectedSender = sender.useremailid;
-      
-      if (this.searchInputValue.length > 3 || this.hasActiveFilters()) {
-        this.getSearchResults();
-      }
+      // The search will be triggered by the valueChanges subscription
     }
   }
 
@@ -171,44 +205,29 @@ export class SearchCampaignDailogComponent implements OnInit {
     if (this.teamspaceList && this.teamspaceList.length > index) {
       this.teamspaceIndex = index;
       this.selectedTeamspace = this.teamspaceList[index];
-      
-      if (this.searchInputValue.length > 3 || this.hasActiveFilters()) {
-        this.getSearchResults();
-      }
+      // The search will be triggered by the valueChanges subscription
     }
   }
 
   clearCreatedByValue(event?: Event) {
     if (event) event.stopPropagation();
-    this.createdByControl.setValue(null);
     this.selectedCreatedBy = '';
     this.selectedCreatedByValue = '';
-    
-    if (this.searchInputValue.length > 3 || this.hasActiveFilters()) {
-      this.getSearchResults();
-    }
+    this.createdByControl.setValue(null);
   }
 
   clearSenderValue(event?: Event) {
     if (event) event.stopPropagation();
-    this.senderControl.setValue(null);
     this.selectedSender = '';
-    
-    if (this.searchInputValue.length > 3 || this.hasActiveFilters()) {
-      this.getSearchResults();
-    }
+    this.senderControl.setValue(null);
   }
 
   clearDateValue(event?: Event) {
     if (event) event.stopPropagation();
-    this.dateControl.setValue(null);
     this.selectedDateValue = '';
     this.startDate = '';
     this.endDate = '';
-    
-    if (this.searchInputValue.length > 3 || this.hasActiveFilters()) {
-      this.getSearchResults();
-    }
+    this.dateControl.setValue(null);
   }
   
   receivedDate(event: any) {
@@ -216,7 +235,11 @@ export class SearchCampaignDailogComponent implements OnInit {
       this.startDate = '';
       this.endDate = '';
       this.selectedDateValue = '';
-      this.dateControl.setValue(null);
+      this.dateControl.setValue(null, { emitEvent: false });
+      
+      if (this.searchInputValue.length > 3 || this.hasActiveFilters()) {
+        this.getSearchResults();
+      }
     } else {
       const startDate = new Date(event.start);
       const endDate = new Date(event.end);
@@ -225,14 +248,14 @@ export class SearchCampaignDailogComponent implements OnInit {
       const formattedEndDate = endDate.toLocaleDateString();
 
       this.selectedDateValue = `${formattedStartDate} - ${formattedEndDate}`;
-      this.dateControl.setValue(this.selectedDateValue);
-      
       this.startDate = startDate.toISOString().slice(0, 10) + ' 00:00:00';
       this.endDate = endDate.toISOString().slice(0, 10) + ' 23:59:59';
-    }
-    
-    if (this.searchInputValue.length > 3 || this.hasActiveFilters()) {
-      this.getSearchResults();
+      
+      this.dateControl.setValue(this.selectedDateValue, { emitEvent: false });
+      
+      if (this.searchInputValue.length > 3 || this.hasActiveFilters()) {
+        this.getSearchResults();
+      }
     }
   }
   
@@ -241,6 +264,11 @@ export class SearchCampaignDailogComponent implements OnInit {
     if (this.searchInputValue.length <= 3 && !this.hasActiveFilters()) {
       this.searchResults = [];
       this.searchLength = 0;
+      return;
+    }
+    
+    // Prevent duplicate API calls if already loading
+    if (this.isLoading) {
       return;
     }
     
@@ -255,45 +283,48 @@ export class SearchCampaignDailogComponent implements OnInit {
       endDate: this.endDate
     };
     
-    this.searchService.getCampaignList(searchParams).subscribe(
-      (resp: any) => {
-        this.isLoading = false;
-        if (resp && resp.responseCodeJson && resp.responseCodeJson.code === 200) {
-          this.searchResults = resp.list || [];
-          this.searchLength = this.searchResults.length;
-        } else {
+    this.subscription.add(
+      this.searchService.getCampaignList(searchParams).subscribe(
+        (resp: any) => {
+          this.isLoading = false;
+          if (resp && resp.responseCodeJson && resp.responseCodeJson.code === 200) {
+            this.searchResults = resp.list || [];
+            this.searchLength = this.searchResults.length;
+            this.disabledButton = false;
+          this.updateControlsState();
+          } else {
+            this.searchResults = [];
+            this.searchLength = 0;
+            this.disabledButton = true;
+          this.updateControlsState();
+
+          }
+          
+        }, 
+        error => {
+          this.isLoading = false;
+          console.error('Error fetching search results:', error);
           this.searchResults = [];
           this.searchLength = 0;
         }
-      }, 
-      error => {
-        this.isLoading = false;
-        console.error('Error fetching search results:', error);
-        this.searchResults = [];
-        this.searchLength = 0;
-      }
+      )
     );
   }
   
-  redirectToCampaign(index: number,campaignId:string) {
-  
-   const path= [
-       'work-campaign-base'
-      ,'my-fav',
+  redirectToCampaign(index: number, campaignId: string) {
+    const path = [
+      'work-campaign-base',
+      'my-fav',
       'shared-by-me',
       'shared-with-me',
       'my-campaign-base',
-       "archive",
-        "trash",
-
-      
+      "archive",
+      "trash",
     ];
 
-    const redirectionpath=path[this.teamspaceIndex];
+    const redirectionpath = path[this.teamspaceIndex];
     this.router.navigate([`${redirectionpath}/campaign-details/${campaignId}`]);
     this.dialogRef.close();
-
-    
   }
   
   getDateInString(date: any): string {
@@ -311,7 +342,7 @@ export class SearchCampaignDailogComponent implements OnInit {
     }
   }
 
-  isDisabled(){
-    return true
+  isDisabled() {
+    return this.shouldDisableControls() || !this.disabledButton;
   }
 }

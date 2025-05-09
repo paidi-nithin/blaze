@@ -26,9 +26,8 @@
         </div>
         <div class="body-section">
             <div class="filter-container">
-                <!-- Created By Filter -->
-                <mat-form-field appearance="outline" [ngClass]="{'disable-selector-button': disabledButton == false, 'disable-selector-button-archive' : teamspaceIndex == 5, 'disable-selector-button-trash' : teamspaceIndex == 6}">
-                    <mat-select [formControl]="createdByControl" placeholder="Created by"  [disabled]="isDisabled()">
+                <mat-form-field appearance="outline">
+                    <mat-select [formControl]="createdByControl" placeholder="Created by"  >
                         <mat-option *ngFor="let creator of creatorsList; let i = index" [value]="creator.id"
                             (click)="selectCreatedBy(i)">
                             {{creator.firstname}} {{creator.lastname}}
@@ -40,8 +39,7 @@
                     </button>
                 </mat-form-field>
 
-                <!-- Sender Filter -->
-                <mat-form-field appearance="outline" [ngClass]="{'disable-selector-button': disabledButton == false, 'disable-selector-button-archive' : teamspaceIndex == 5, 'disable-selector-button-trash' : teamspaceIndex == 6}">
+                <mat-form-field appearance="outline" >
                     <mat-select [formControl]="senderControl" placeholder="Sender" >
                         <mat-option *ngFor="let sender of sendersList; let i = index" [value]="sender.id"
                             (click)="selectSender(i)">
@@ -54,7 +52,6 @@
                     </button>
                 </mat-form-field>
 
-                <!-- Campaign Base Filter -->
                 <mat-form-field appearance="outline">
                     <mat-select [formControl]="teamspaceControl" placeholder="Campaign Base">
                         <mat-option *ngFor="let base of teamspaceList; let i = index" [value]="i"
@@ -64,8 +61,7 @@
                     </mat-select>
                 </mat-form-field>
 
-                <!-- Date Filter -->
-                <mat-form-field appearance="outline" [ngClass]="{'disable-selector-button': disabledButton == false, 'disable-selector-button-archive' : teamspaceIndex == 5, 'disable-selector-button-trash' : teamspaceIndex == 6}">
+                <mat-form-field appearance="outline">
                     <input matInput [matMenuTriggerFor]="datePicker" [formControl]="dateControl" placeholder="Choose a date">
                     <button *ngIf="dateControl.value" matSuffix mat-icon-button aria-label="Clear" style="background-color: white; border: none; margin-left: -35px;"
                         (click)="clearDateValue($event)">
@@ -88,7 +84,6 @@
                     <div class="skeleton-box"></div>
                    <div class="skeleton-box"></div>
                    <div class="skeleton-box"></div>
-                    <!-- <div *ngIf="isLoading" class="spinner"></div> -->
                 </section>
 
                 <section>
@@ -113,7 +108,6 @@
         </div>
     </div>
 
-    <!-- Search Results Section -->
 
     <section class="count-section">
         <span>Total: {{ searchLength }}</span>

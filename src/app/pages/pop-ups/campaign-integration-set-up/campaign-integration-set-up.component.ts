@@ -53,7 +53,6 @@ export class CampaignIntegrationSetUpComponent implements OnInit {
     this.getEmailType();
     this.retriveSettings();
     this.getPlanDailyAndMaximumSendingLimit();
-    console.log('Data from intergation',this.data)
 
     setTimeout(() => {
       this.hideSlider = false;
@@ -124,7 +123,6 @@ validateDailyLimit(value: any): void {
   retriveSettings(){
     this.campaignService.retrivesettingsData(this.data.campaignId).subscribe((resp: any) => {
       if (resp.responseCodeJson.code = 200) {
-        console.log("warmpup data", resp.object)
         this.retriveSettingsDetails = resp.object
         this.value = resp.object.maxRangeFrom
         this.highValue = resp.object.maxRangeTo
@@ -164,16 +162,16 @@ validateDailyLimit(value: any): void {
   }
 
   submit() {
-    if (!this.settingsForm.valid) {
-      this.toastNotification.addNotification(
+    // if (!this.settingsForm.valid) {
+    //   this.toastNotification.addNotification(
        
-        "Please fill all required fields correctly",
-        "",
-        NotificationEnum.DANGER
+    //     "Please fill all required fields correctly",
+    //     "",
+    //     NotificationEnum.DANGER
 
-      );
-      return;
-    }
+    //   );
+    //   return;
+    // }
     
     this.loader = true;
     
@@ -186,7 +184,7 @@ validateDailyLimit(value: any): void {
       dailyIncFactor: this.settingsForm.value.dialyIncreaseInvolume,
       maxMailToBeSend:  this.highValue,
       campaignStatus: 0,
-      promptSubTypeId: this.settingsForm.value.typeofmail
+      promptSubTypeId: this.settingsForm.value.typeofmail || 1,
   }
 
   this.campaignService.updateCampaignStatus(payload).subscribe((res:any)=>{
@@ -201,7 +199,6 @@ validateDailyLimit(value: any): void {
 
     // this.campaignService.
     
-    console.log('Submitting warmup settings:', payload);
     
      
       this.toastNotification.addNotification(
@@ -255,7 +252,6 @@ validateDailyLimit(value: any): void {
     // Final values after user finishes moving the slider
     this.value = changeContext.value;
     this.highValue = changeContext.highValue;
-    console.log(`Slider range updated: ${this.value} - ${this.highValue}`);
   }
 
   getEmailType() {

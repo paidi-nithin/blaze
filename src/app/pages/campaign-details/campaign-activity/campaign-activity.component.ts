@@ -12,6 +12,7 @@ export class CampaignActivityComponent {
    
   @Output() changeToDatabaseTab = new EventEmitter<boolean>(false);
 
+
   loader: boolean = true;
   activityItem: any[] = []
   campId: any = '';
@@ -34,6 +35,14 @@ export class CampaignActivityComponent {
     this.getActivtyList();
 
   }
+
+    // Add this method to refresh activity data
+    refreshActivityData() {
+      this.page = 0; // Reset page counter
+      this.activityItem = []; // Clear existing items
+      this.loader = true;
+      this.getActivtyList(); // Fetch fresh data
+    }
 
 
   getActivtyList() {

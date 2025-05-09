@@ -25,7 +25,6 @@ export class DeleteAlertComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    console.log(this.data.campaignId);
   }
 
 }

@@ -103,6 +103,35 @@
 
         }
 
+        .circular-button:disabled{
+            cursor: not-allowed;
+            opacity: 0.5;
+            background: rgba(24, 24, 24, .1);
+            color: #18181880;
+            box-shadow: none;
+            cursor: no-drop;
+
+            .small_Primary_TooltipText{
+                width: 215px !important;
+                left: -106px ;
+            }
+            .tip-adj{
+                left: -185px !important;
+            }
+            .small_Alert_TooltipText{
+                width: 215px !important;
+                left: -201px;
+                top: 103px;
+
+            }
+            .small_Alert_TooltipText[_ngcontent-ng-c2867878088]::before {
+                content: "";
+                position: absolute;
+                left: 85%;
+                top: -37%;}
+
+        }
+
         .blue-action:active {
             background: var(--alore-main-blue) !important;
             box-shadow: inset 0 4px 4px #00000080;

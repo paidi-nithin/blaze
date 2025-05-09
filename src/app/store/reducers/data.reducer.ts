@@ -92,13 +92,9 @@ export const dataReducer = createReducer(
     // Get the corresponding state property for the source
     const stateProperty = sourceToStateMap[source];
     const iterationlist:any[] = state[stateProperty];
-    console.log('State Property:', state[stateProperty]);
-    console.log('Source:', source);
-    console.log('Campaign Details:', campaignDetails);
     
     if (stateProperty !== undefined) {
       // Create a new state object with the filtered array
-      console.log('Iteration List:', iterationlist);
       return {
         ...state,
         [sourceToStateMap[source]]: state[stateProperty].filter((item:any) => item.campaignId !== campaignDetails.campaignId),
@@ -120,7 +116,6 @@ export const dataReducer = createReducer(
   
     // Get the corresponding state property for the source
     const stateProperty = sourceToStateMap[source];
-    console.log("campaigndetaisl",campaignDetails)
     if (stateProperty) {
       // Create a new state object with the updated array
       return {
@@ -150,7 +145,6 @@ export const dataReducer = createReducer(
     
     // Get the corresponding state property for the source
     const stateProperty = sourceToStateMap[source];
-    console.log("campaigndetails", campaignDetails);
     
     if (stateProperty && state[stateProperty]) {
       // Create a new state object with the updated array
@@ -161,7 +155,9 @@ export const dataReducer = createReducer(
             // Create a completely new object with all properties
             return {
               ...item,
-              campaignName: campaignDetails.campaignName
+              campaignName: campaignDetails.campaignName,
+              color: campaignDetails.color,
+              emoji : campaignDetails.emoji,
             };
           }
           return item;
@@ -196,9 +192,7 @@ export const dataReducer = createReducer(
         [stateProperty]: state[stateProperty].map((item: any) => {
           if (item.campaignId == campaignDetails.campaignId) {
             // Create a completely new object with all properties
-            console.log("item",item)
-            console.log("campaignDetails",campaignDetails)
-            console.log("stateProperty",stateProperty)
+           
 
             return {
               ...item,

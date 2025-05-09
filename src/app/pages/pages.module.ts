@@ -41,7 +41,6 @@ import { NotFoundComponent } from './not-found/not-found.component';
 import { MatIconModule } from '@angular/material/icon';
 import { DeleteAccountdialogComponent } from './pop-ups/delete-accountdialog/delete-accountdialog.component';
 import { CampaignDetailsComponent } from './campaign-details/campaign-details.component';
-import { RenameCampaignComponent } from './pop-ups/rename-campaign/rename-campaign.component';
 import { CreateCampaignComponent } from './pop-ups/create-campaign/create-campaign.component';
 import { NgChartsModule } from 'ng2-charts';
 import { WarmupHealthCheckComponent } from './campaign-details/warmup-health-check/warmup-health-check.component';
@@ -70,7 +69,11 @@ import { WelcomeDialogComponent } from './pop-ups/welcome-dialog/welcome-dialog.
 import { SearchCampaignDailogComponent } from './pop-ups/search-campaign-dailog/search-campaign-dailog.component';
 import { DateTimePickerComponent } from '../shared/date-time-picker/date-time-picker.component';
 import { MatTooltipModule } from '@angular/material/tooltip';
-
+import { CollectDetailsComponent } from './pop-ups/collect-details/collect-details.component';
+import { SelectConnectOptionComponent } from './pop-ups/select-connect-option/select-connect-option.component';
+import { OauthComponent } from './pop-ups/select-connect-option/oauth/oauth.component';
+import { AppPasswordsComponent } from './pop-ups/select-connect-option/app-passwords/app-passwords.component';
+import { UpdateCampaignComponent } from './pop-ups/update-campaign/update-campaign.component';
 
 let materialModule = [
   MatDialogModule,
@@ -123,7 +126,6 @@ let materialModule = [
     NotFoundComponent,
     DeleteAccountdialogComponent,
     CampaignDetailsComponent,
-    RenameCampaignComponent,
     CreateCampaignComponent,
     WarmupHealthCheckComponent,
     ProviderGraphComponent,
@@ -142,6 +144,11 @@ let materialModule = [
     LimitExcededComponent,
     WelcomeDialogComponent,
     SearchCampaignDailogComponent,
+    CollectDetailsComponent,
+    SelectConnectOptionComponent,
+    OauthComponent,
+    AppPasswordsComponent,
+    UpdateCampaignComponent,
   ], 
    imports: [
     CommonModule,

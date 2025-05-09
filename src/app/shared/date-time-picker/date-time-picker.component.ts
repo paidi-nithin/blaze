@@ -66,7 +66,6 @@ export class DateTimePickerComponent implements OnInit {
         this.minDate.getDate(),
       )
 
-      console.log("this.selectedDateRange",this.selectedDateRange)
 
       
   }
@@ -89,11 +88,9 @@ export class DateTimePickerComponent implements OnInit {
       this.selectedDateRange = new DateRange(date, null);
     }
 
-    console.log("this.selectedDateRange",this.selectedDateRange)
   }
 
   applyFilter(){
-   console.log( this.getMatchingDateRangeOption())
     this.selectedRangeValueChange.emit(
       this.selectedDateRange
     )
@@ -115,9 +112,6 @@ export class DateTimePickerComponent implements OnInit {
     const sameQuarter =
       Math.floor(startDate.getMonth() / 3) === Math.floor(endDate.getMonth() / 3) &&
       startDate.getFullYear() === endDate.getFullYear();
-    console.log('diffDays', diffDays);
-    console.log("sameMonth",sameMonth)
-    console.log("sameQuarter",sameQuarter)
 
     // Match logic
     if (diffDays === 7) { 
