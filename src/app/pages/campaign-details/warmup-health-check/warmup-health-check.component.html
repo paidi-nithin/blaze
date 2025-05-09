@@ -1,12 +1,15 @@
 <div class="parent-chart-wrapper">
     <div class="charts-container" >
-      <app-graph-loader class="equalwithskelton" *ngIf="emailLoader"></app-graph-loader>
+      <app-graph-loader class="equalwithskelton" *ngIf="emailLoader" [sectionTittle]="'Mail Sent'"></app-graph-loader>
       <div class="chart" *ngIf="!emailLoader" id = "mail-sent-guide-tip-trigger">
         <div class="chart-first-tier">
           <header class="chart-header">
             <span class="chart-header-title">Mail Sent</span>
-            <button [matMenuTriggerFor]="dateRangePicker" class="chart-dropdown" (click)="arrowRotate()">
+            
+            <button [matMenuTriggerFor]="dateRangePicker" [disabled]="sentrangeLoader" class="chart-dropdown" (click)="arrowRotate()">
+              <div class="spinner" *ngIf="sentrangeLoader"></div>
               <span class="chart-dropdown-text">
+
                 {{diffMonth || diffDay}} {{diffMonth === 0 ? 'Days' : 'Months'}}
               </span>
               <div class="rotateImg">
@@ -66,12 +69,13 @@
         </div>
       </div>
   
-      <app-graph-loader class="equalwithskelton" *ngIf="replyLoader"></app-graph-loader>
+      <app-graph-loader class="equalwithskelton" *ngIf="replyLoader" [sectionTittle]="'Reply Sent'"></app-graph-loader>
       <div class="chart" *ngIf="!replyLoader" id = "reply-sent-guide-tip-trigger">
         <div class="chart-first-tier">
           <header class="chart-header">
             <span class="chart-header-title">Reply Sent</span>
-            <button [matMenuTriggerFor]="dateRangePicker2" class="chart-dropdown">
+            <button [matMenuTriggerFor]="dateRangePicker2" [disabled]="replyrangeLoader" class="chart-dropdown" >
+               <div class="spinner" *ngIf="replyrangeLoader"></div>
               <span class="chart-dropdown-text">
                 {{diffMonth2 || diffDay2}} {{diffMonth2 === 0 ? 'Days' : 'Months'}}
               </span>

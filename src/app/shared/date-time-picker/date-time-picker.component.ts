@@ -52,7 +52,7 @@ export class DateTimePickerComponent implements OnInit {
   ) { }
 
   ngOnInit(): void {
-
+    
     this.campaignId =  this.activatedRoute.snapshot.params['campaignid'];
     // this.getDefaultDateRange();
       this.maxDate = new  Date(

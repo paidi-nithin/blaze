@@ -197,6 +197,16 @@
   letter-spacing: 0.01em;
   padding-right: 20px;
 }
+
+  .chart-dropdown:disabled{
+    background-color: #F5F5F5;
+   
+    background: rgba(24, 24, 24, 0.1);
+    color: #18181880;
+    box-shadow: none;
+    cursor: no-drop;
+    border: 0px;
+  }
 .chart-dropdown {
   background: #FFFFFF;
   border: 1px solid rgba(24, 24, 24,0.5);
@@ -431,3 +441,10 @@ color: #181818;
   flex-direction: column;
   gap:32px;
 }
+
+  .spinner{
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    right: 9%;
+  }

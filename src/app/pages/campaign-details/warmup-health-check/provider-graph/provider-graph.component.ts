@@ -44,7 +44,8 @@ export interface IDateRangePicker {
   styleUrls: ['./provider-graph.component.scss']
 })
 export class ProviderGraphComponent implements OnInit {
-
+  sentrangeLoader: boolean = false;
+  replyrangeLoader: boolean = false;
   @Input() providerIndex: number = 0;
 
   sentLoader: boolean = true;
@@ -299,6 +300,8 @@ export class ProviderGraphComponent implements OnInit {
       .getCampaignGraph(payload, endpoint,this.campaignId)
       .subscribe((resp) => {
         // this.layoutService.landingPageLoader.next('');
+        this.sentrangeLoader=false;
+        this.replyrangeLoader=false;
         if (resp.responseCodeJson.code === 200) {
           // sort chart data
           const respDateArray = Object.keys(resp.object.mapResponse);
@@ -534,6 +537,12 @@ export class ProviderGraphComponent implements OnInit {
 
 
     }
+
+    // if(type == 'getCampaignReportInRange'){
+    //   this.replyrangeLoader = true;
+    // } else{
+    //   this.sentrangeLoader= true;
+    // }
 
 
     // calling api

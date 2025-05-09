@@ -148,6 +148,8 @@ export class CampaignDetailsComponent implements OnInit, OnDestroy {
         
         this.updateBreadcrumbData()
         this.getIntegrationData()
+      } else if (res.responseCodeJson.code == 409) {
+        this.router.navigate(['/404']);
       }
     })
   }

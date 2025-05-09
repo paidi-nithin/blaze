@@ -27,7 +27,7 @@
 
                     <mat-menu #menu="matMenu" class="moreOption side-bar-options">
 
-                        <button class="menu-button" (click)="UpdateCampaign(campaign,menu,$event)" >
+                        <button class="menu-button" *ngIf="source != 'trash'" (click)="UpdateCampaign(campaign,menu,$event)" >
                             <img src="../../../assets//mat-icons/mat-edit-icon.svg" />
                             <span>Update campaign</span>
                         </button>

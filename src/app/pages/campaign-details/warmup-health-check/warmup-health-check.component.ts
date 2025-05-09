@@ -13,7 +13,8 @@ import { LayoutService } from 'src/app/service/layout.service';
 })
 export class WarmupHealthCheckComponent implements OnInit {
   // this variable supposed to handle loading
-
+  sentrangeLoader: boolean = false;
+  replyrangeLoader: boolean = false;
   emailLoader: boolean = true;
   replyLoader: boolean = true;
   arrowImg: boolean = false;
@@ -202,6 +203,8 @@ export class WarmupHealthCheckComponent implements OnInit {
       .getCampaignGraph(payload, endpoint,this.campaignId)
       .subscribe((resp) => {
         if (resp.responseCodeJson.code === 200) {
+          this.sentrangeLoader=false;
+          this.replyrangeLoader=false;
           // sort chart data
           const respDateArray = Object.keys(resp.object);
           respDateArray.sort(
@@ -413,7 +416,7 @@ export class WarmupHealthCheckComponent implements OnInit {
 
     // calculating diff day
     this.calculatingDiffDay(type, startDate, endDate);
-
+    
     // calling api
     this.getGraphData(type, startDate, endDate);
   }
@@ -422,9 +425,11 @@ export class WarmupHealthCheckComponent implements OnInit {
     var diff = Math.floor(endDate.getTime() - startDate.getTime());
     var day = 1000 * 60 * 60 * 24;
     if (type === 'getCampaignReportInRange') {
+      this.sentrangeLoader = true
       this.diffDay = Math.floor(diff / day);
       this.diffMonth = Math.floor(this.diffDay / 31);
     } else {
+      this.replyrangeLoader = true
       this.diffDay2 = Math.floor(diff / day);
       this.diffMonth2 = Math.floor(this.diffDay / 31);
     }

@@ -12,7 +12,7 @@
             </div>
             <div class="body">
                 <div class="nav-item">
-                    <span [routerLink]="''">
+                    <span (click)="navigateToHome()">
                         Home <mat-icon inline>arrow_forward</mat-icon>
                     </span>
                     <p>
@@ -20,29 +20,29 @@
                     </p>
                 </div>
                 <div class="nav-item">
-                    <span>
+                    <span (click)="navigateToDocumentation()">
                         Documentation <mat-icon inline>arrow_forward</mat-icon>
                     </span>
                     <p>
                         Dive in to learn all about our product.
                     </p>
                 </div>
-                <div class="nav-item">
-                    <span>
+                <div class="nav-item" >
+                    <span   (click)="navigateToBlog()">
                         Our blog <mat-icon inline>arrow_forward</mat-icon>
                     </span>
                     <p>
                         Read the latest posts on our blog.
                     </p>
                 </div>
-                <div class="nav-item">
+                <!-- <div class="nav-item">
                     <span>
                         Chat to support <mat-icon inline>arrow_forward</mat-icon>
                     </span>
                     <p>
                         Our friendly team is here to help.
                     </p>
-                </div>
+                </div> -->
             </div>
         </div>
         <div class="right-side">
