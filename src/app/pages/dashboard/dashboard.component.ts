@@ -402,6 +402,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
 
 
   openInNewTab(campaignDetails: any, menu: MatMenu, event: any) {
+    localStorage.removeItem('campaignTab')
     const url = this.router.serializeUrl(
       this.router.createUrlTree([`${this.source}/campaign-details/${campaignDetails.campaignId}`])
     );
@@ -575,6 +576,7 @@ export class DashboardComponent implements OnInit, OnDestroy {
         NotificationEnum.DANGER
       );
     } else{
+      localStorage.removeItem('campaignTab')
       this.router.navigate([`${this.source}/campaign-details/${campaignDetails.campaignId}`]);
 
 

@@ -21,6 +21,7 @@ export class ProfileComponent {
   isActivityLoaded: boolean = false;
   isUserInfoLoaded: boolean = false;
   lastPasswordChangeDate: string = "";
+  loader: boolean = true;
   
   constructor(
     private userInfoService: UserInfoService,
@@ -48,7 +49,7 @@ export class ProfileComponent {
         link: '/userProfile'
       },
     ];
-
+    this.loader = true
     this.getActivityData();
     this.getUserProfile();
   }
@@ -83,6 +84,7 @@ export class ProfileComponent {
 
   getUserProfile(){
     this.userInfoService.getUserProfile().subscribe((resp: any)=>{
+      this.loader = false;
       if(resp.responseCodeJson.code === 200){
         
         this.userInfo = {

@@ -74,6 +74,7 @@ import { SelectConnectOptionComponent } from './pop-ups/select-connect-option/se
 import { OauthComponent } from './pop-ups/select-connect-option/oauth/oauth.component';
 import { AppPasswordsComponent } from './pop-ups/select-connect-option/app-passwords/app-passwords.component';
 import { UpdateCampaignComponent } from './pop-ups/update-campaign/update-campaign.component';
+import { TabelLoaderComponent } from './tabel-loader/tabel-loader.component';
 
 let materialModule = [
   MatDialogModule,
@@ -149,6 +150,7 @@ let materialModule = [
     OauthComponent,
     AppPasswordsComponent,
     UpdateCampaignComponent,
+    TabelLoaderComponent,
   ], 
    imports: [
     CommonModule,

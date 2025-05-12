@@ -65,6 +65,26 @@ export class SearchCampaignDailogComponent implements OnInit, OnDestroy {
     this.loadFilterData();
     this.updateControlsState();
     this.teamspaceControl.setValue(0, { emitEvent: false });
+    
+    // Add selectionChange event handlers
+    this.createdByControl.valueChanges.subscribe(value => {
+      if (value !== null) {
+        const index = this.creatorsList.findIndex(creator => creator.id === value);
+        if (index !== -1) {
+          this.selectCreatedBy(index);
+        }
+      }
+    });
+    
+    this.senderControl.valueChanges.subscribe(value => {
+      if (value !== null) {
+        const index = this.sendersList.findIndex(sender => sender.id === value);
+        if (index !== -1) {
+          this.selectSender(index);
+        }
+      }
+    });
+    
     // Create a combined observable for all filter changes
     const searchTrigger$ = merge(
       this.searchCamp.valueChanges.pipe(
@@ -189,7 +209,8 @@ export class SearchCampaignDailogComponent implements OnInit, OnDestroy {
     if (creator) {
       this.selectedCreatedBy = creator.userId;
       this.selectedCreatedByValue = `${creator.firstname} ${creator.lastname}`;
-      // The search will be triggered by the valueChanges subscription
+      // Explicitly trigger the search after setting the value
+      this.getSearchResults();
     }
   }
 
@@ -197,7 +218,8 @@ export class SearchCampaignDailogComponent implements OnInit, OnDestroy {
     const sender = this.sendersList[index];
     if (sender && sender.useremailid) {
       this.selectedSender = sender.useremailid;
-      // The search will be triggered by the valueChanges subscription
+      // Explicitly trigger the search after setting the value
+      this.getSearchResults();
     }
   }
 

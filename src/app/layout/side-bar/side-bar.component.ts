@@ -120,6 +120,14 @@ export class SideBarComponent implements OnInit, OnDestroy {
       this.router.events.subscribe(() => {
         this.currentRoute = this.router.url;
         this.currentRoute = this.router.url.split('/')[1];
+        // console.log("this.current route",this.currentRoute)
+        this.treeData.map((item: any) => {
+          if (item.path === this.commonService.currentSource) {
+            item.expanded = true;
+          } else {
+            item.expanded = false;
+          }
+        });
        
       })
     );

@@ -707,9 +707,16 @@ export class CampaignSettingsComponent {
             this.starredMailCountLoader = false;
             break;
         }
-        if (source) {
+        if (source != 'weekly') {
           this.notificationService.addNotification(
-            `${source} updated successfully`,
+            `${source}  updated successfully`,
+            '',
+            NotificationEnum.SUCCESS
+          );
+
+        } else{
+           this.notificationService.addNotification(
+            `${source} status updated successfully`,
             '',
             NotificationEnum.SUCCESS
           );

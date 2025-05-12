@@ -27,29 +27,28 @@
         <div class="body-section">
             <div class="filter-container">
                 <mat-form-field appearance="outline">
-                    <mat-select [formControl]="createdByControl" placeholder="Created by"  >
-                        <mat-option *ngFor="let creator of creatorsList; let i = index" [value]="creator.id"
-                            (click)="selectCreatedBy(i)">
+                    <mat-select [formControl]="createdByControl" placeholder="Created by">
+                        <mat-option *ngFor="let creator of creatorsList; let i = index" [value]="creator.firstname + creator.lastname">
                             {{creator.firstname}} {{creator.lastname}}
                         </mat-option>
                     </mat-select>
-                    <button  *ngIf="createdByControl.value" matSuffix mat-icon-button aria-label="Clear"
+                    <!-- <button *ngIf="createdByControl.value" matSuffix mat-icon-button aria-label="Clear"
                         (click)="clearCreatedByValue($event)">
                         <img src="../../../../assets/icons/alore_Blue_Close.svg" alt="" />
-                    </button>
+                    </button> -->
                 </mat-form-field>
 
                 <mat-form-field appearance="outline" >
                     <mat-select [formControl]="senderControl" placeholder="Sender" >
-                        <mat-option *ngFor="let sender of sendersList; let i = index" [value]="sender.id"
+                        <mat-option *ngFor="let sender of sendersList; let i = index" [value]="sender.useremailid"
                             (click)="selectSender(i)">
                             {{sender.useremailid}}
                         </mat-option>
                     </mat-select>
-                    <button *ngIf="senderControl.value" matSuffix mat-icon-button aria-label="Clear"
+                    <!-- <button *ngIf="senderControl.value" matSuffix mat-icon-button aria-label="Clear"
                         (click)="clearSenderValue($event)">
                         <img src="../../../../assets/icons/alore_Blue_Close.svg" alt="" />
-                    </button>
+                    </button> -->
                 </mat-form-field>
 
                 <mat-form-field appearance="outline">

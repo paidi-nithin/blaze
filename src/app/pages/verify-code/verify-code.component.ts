@@ -57,12 +57,19 @@ export class VerifyCodeComponent implements OnInit{
           message = resp.responseCodeJson.message;
         }
         this.message = message;
+        console.log({
+            type: 'verification',
+          status: status,
+          message: message,
+          campaignId: this.campaignId,
+          EmailId:resp.object?.emailId ||''
+        })
         window.opener.postMessage({
           type: 'verification',
           status: status,
           message: message,
           campaignId: this.campaignId,
-          EmailId:resp.object.emailId
+          EmailId:resp.object?.emailId ||''
         }, '*');
   
         setTimeout(() => {
